@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="116" fill="#075E54"/>
-  <circle cx="256" cy="256" r="168" fill="#25D366"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="180">ي</text>
+  <rect width="512" height="512" rx="116" fill="#128C7E"/>
+  <circle cx="256" cy="256" r="168" fill="#FFFFFF"/>
+  <path d="M196 164c-8-14-24-18-38-10l-18 10c-14 8-20 25-14 40 24 62 74 112 136 136 15 6 32 0 40-14l10-18c8-14 4-30-10-38l-34-20c-12-7-27-4-36 7l-12 15c-22-14-40-32-54-54l15-12c11-9 14-24 7-36l-20-34z" fill="#111111"/>
 </svg>
