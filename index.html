@@ -319,7 +319,6 @@
       gap: 12px;
       padding: 10px 14px;
       cursor: pointer;
-      transition: background 0.12s;
     }
 
     .chat-row:active {
@@ -808,16 +807,17 @@
       display: flex;
     }
 
-    /* Attachment sheet matching circled 3-column colorful icon style */
+    /* Attachment sheet styled close to WhatsApp video_2.mp4 */
     .attach-sheet {
       display: none;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px 10px;
-      background: var(--bubble-in);
-      border-radius: 18px;
-      padding: 16px 12px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px 8px;
+      background: var(--bg);
+      border-radius: 20px;
+      padding: 16px 10px 12px;
       margin-top: 8px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+      border: 1px solid var(--border);
     }
 
     .attach-sheet.open {
@@ -832,33 +832,36 @@
       align-items: center;
       gap: 6px;
       font-family: var(--font);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--text);
       cursor: pointer;
+      padding: 0;
     }
 
     .attach-icon {
       width: 50px;
-      height: 50px;
-      border-radius: 50%;
+      height: 42px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      font-size: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
     }
 
     .picker-tray {
       display: none;
       flex-direction: column;
-      background: var(--bubble-in);
+      background: var(--bg);
       border-radius: 16px;
       margin-top: 8px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+      border: 1px solid var(--border);
       overflow: hidden;
-      max-height: 250px;
+      max-height: 235px;
     }
 
     .picker-tray.open {
@@ -875,28 +878,35 @@
     }
 
     .picker-body {
-      padding: 10px;
+      padding: 8px 10px;
       overflow-y: auto;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
     }
 
     .picker-body.stickers-grid {
       grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
     }
 
     .picker-body.gifs-grid {
       grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
 
     .emoji-btn {
       border: none;
       background: transparent;
-      font-size: 24px;
+      font-size: 23px;
       cursor: pointer;
-      padding: 4px;
+      padding: 4px 2px;
       border-radius: 8px;
+      line-height: 1.2;
+    }
+
+    .emoji-btn:active {
+      background: var(--surface-2);
     }
 
     .sticker-tile {
@@ -910,13 +920,13 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      min-height: 64px;
-      font-size: 32px;
+      min-height: 60px;
+      font-size: 30px;
     }
 
     .sticker-tile img {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       object-fit: contain;
     }
 
@@ -940,7 +950,7 @@
       background: var(--surface);
       color: var(--text);
       border-radius: 10px;
-      padding: 12px 8px;
+      padding: 11px 8px;
       font-family: var(--font);
       font-size: 13px;
       font-weight: 700;
@@ -948,19 +958,19 @@
       text-align: center;
     }
 
-    /* Call Screen matching circled top & bottom controls */
+    /* Call Screen styled closely to video_2.mp4 */
     .call-screen {
       position: fixed;
       inset: 0;
       max-width: 480px;
       margin: 0 auto;
-      background: #101d24;
+      background: #0d171d;
       color: #fff;
       z-index: 70;
       display: none;
       flex-direction: column;
       justify-content: space-between;
-      padding: 16px 14px 24px;
+      padding: 18px 14px 24px;
       overflow: hidden;
     }
 
@@ -992,11 +1002,11 @@
     }
 
     .call-round-top-btn {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(30, 42, 50, 0.88);
       color: #fff;
       font-size: 18px;
       display: inline-flex;
@@ -1016,12 +1026,12 @@
     }
 
     .call-big-avatar {
-      width: 116px;
-      height: 116px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       background: #223038;
       color: #fff;
-      font-size: 42px;
+      font-size: 40px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -1032,12 +1042,12 @@
     .call-controls {
       position: relative;
       z-index: 2;
-      background: rgba(24, 34, 41, 0.95);
-      border-radius: 24px;
-      padding: 18px 12px;
+      background: rgba(24, 34, 41, 0.94);
+      border-radius: 26px;
+      padding: 16px 10px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px 10px;
+      gap: 14px 8px;
     }
 
     .call-btn {
@@ -1047,21 +1057,21 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       font-family: var(--font);
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
     }
 
     .call-circle {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.13);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      font-size: 20px;
     }
 
     .call-circle.active-state {
@@ -1074,7 +1084,6 @@
       color: #fff;
     }
 
-    /* Theme Grid Cards */
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1091,7 +1100,6 @@
       justify-content: space-between;
       cursor: pointer;
       border: 2px solid transparent;
-      position: relative;
     }
 
     .theme-card.selected {
@@ -1545,7 +1553,7 @@
         <button class="icon-btn" style="width:32px;height:32px;font-size:15px;" onclick="closeInChatSearch()">✕</button>
       </div>
 
-      <!-- Chat Room Three-Dot Menu matching video_1.mp4 -->
+      <!-- Chat Room Three-Dot Menu -->
       <div id="chatRoomMenu" class="dropdown-menu" style="left:10px;top:56px;">
         <button class="dropdown-item" onclick="closeChatRoomMenu(); openGroupPickerModal()">مجموعة جديدة</button>
         <button class="dropdown-item" onclick="closeChatRoomMenu(); openContactProfileScreen()">عرض جهة الاتصال</button>
@@ -1557,7 +1565,7 @@
         <button class="dropdown-item" onclick="toggleMoreSubmenu(event)"><span>المزيد</span><span>▸</span></button>
       </div>
 
-      <!-- Submenu for "المزيد" matching video_1.mp4 -->
+      <!-- Submenu for "المزيد" -->
       <div id="chatMoreSubmenu" class="dropdown-menu" style="left:18px;top:96px;z-index:50;">
         <button class="dropdown-item" onclick="closeAllMenus(); reportActiveContact()">إبلاغ</button>
         <button class="dropdown-item" id="blockMenuBtn" onclick="closeAllMenus(); toggleBlockActiveContact()">حظر</button>
@@ -1567,7 +1575,7 @@
         <button class="dropdown-item" onclick="closeAllMenus(); toggleFavoriteActiveChat()">إضافة إلى القائمة</button>
       </div>
 
-      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-messages" id="chatMessages" onclick="closePickersOnTap()"></div>
 
       <!-- Bottom Composer -->
       <div class="composer-wrap" id="chatComposerWrap">
@@ -1589,7 +1597,7 @@
               <button class="icon-btn" style="width:34px;height:34px;" title="الملصقات والرموز" onclick="togglePickerTray('emoji')">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
               </button>
-              <input id="msgInput" type="text" placeholder="مراسلة" oninput="updateMicSendIcon()" onkeydown="handleComposerKey(event)" />
+              <input id="msgInput" type="text" placeholder="مراسلة" onfocus="closePickersForTyping()" oninput="onComposerInput()" onkeydown="handleComposerKey(event)" />
               <button class="icon-btn" style="width:34px;height:34px;" title="إرفاق" onclick="toggleAttachSheet()">
                 <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
               </button>
@@ -1615,46 +1623,46 @@
             <div id="pickerBody" class="picker-body"></div>
           </div>
 
-          <!-- Attachment Sheet matching circled colorful circular icons -->
+          <!-- Attachment Sheet styled like WhatsApp video_2.mp4 -->
           <div id="attachSheet" class="attach-sheet">
             <button class="attach-item" onclick="document.getElementById('chatDocInput').click()">
-              <div class="attach-icon" style="background:#5c6bc0;">📄</div>
+              <div class="attach-icon" style="color:#5c6bc0;">📄</div>
               <span>مستند</span>
             </button>
             <button class="attach-item" onclick="triggerGalleryOrCamera()">
-              <div class="attach-icon" style="background:#ec407a;">📷</div>
+              <div class="attach-icon" style="color:#ec407a;">📷</div>
               <span>الكاميرا</span>
             </button>
             <button class="attach-item" onclick="triggerGalleryOrCamera()">
-              <div class="attach-icon" style="background:#ab47bc;">🖼️</div>
+              <div class="attach-icon" style="color:#1e88e5;">🖼️</div>
               <span>المعرض</span>
             </button>
             <button class="attach-item" onclick="sendLocationMessage()">
-              <div class="attach-icon" style="background:#26a69a;">📍</div>
+              <div class="attach-icon" style="color:#26a69a;">📍</div>
               <span>الموقع</span>
             </button>
             <button class="attach-item" onclick="sendContactCardMessage()">
-              <div class="attach-icon" style="background:#29b6f6;">👤</div>
+              <div class="attach-icon" style="color:#0288d1;">👤</div>
               <span>جهة اتصال</span>
             </button>
             <button class="attach-item" onclick="sendPollMessage()">
-              <div class="attach-icon" style="background:#ffa726;">📊</div>
+              <div class="attach-icon" style="color:#fb8c00;">📊</div>
               <span>استطلاع رأي</span>
             </button>
             <button class="attach-item" onclick="sendEventMessage()">
-              <div class="attach-icon" style="background:#ef5350;">📅</div>
+              <div class="attach-icon" style="color:#e53935;">📅</div>
               <span>مناسبة</span>
             </button>
-            <button class="attach-item" onclick="togglePickerTray('sticker')">
-              <div class="attach-icon" style="background:#66bb6a;">🏷️</div>
-              <span>الملصقات</span>
+            <button class="attach-item" onclick="sendAiImageCard()">
+              <div class="attach-icon" style="color:#8e24aa;">✨</div>
+              <span>صور AI</span>
             </button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- CHAT THEME SCREEN (from video_1.mp4) -->
+    <!-- CHAT THEME SCREEN -->
     <div id="chatThemeScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right" onclick="showScreen('chatRoomScreen')">
@@ -1670,9 +1678,9 @@
 
       <div class="scroll-area" style="padding-top:12px;">
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px 12px;">
-          <button class="attach-item" onclick="showToast('تم اختيار نمط الفقاعة')"><div class="attach-icon" style="background:var(--surface);color:var(--text);border:1px solid var(--border);">💬</div><span>فقاعة الدردشة</span></button>
-          <button class="attach-item" onclick="document.getElementById('customWallpaperInput').click()"><div class="attach-icon" style="background:var(--surface);color:var(--text);border:1px solid var(--border);">🖼️</div><span>خلفية الشاشة</span></button>
-          <button class="attach-item" onclick="applyAiThemePreset()"><div class="attach-icon" style="background:var(--surface);color:var(--text);border:1px solid var(--border);">✨</div><span>الذكاء الاصطناعي</span></button>
+          <button class="attach-item" onclick="showToast('تم اختيار نمط الفقاعة')"><div class="attach-icon">💬</div><span>فقاعة الدردشة</span></button>
+          <button class="attach-item" onclick="document.getElementById('customWallpaperInput').click()"><div class="attach-icon">🖼️</div><span>خلفية الشاشة</span></button>
+          <button class="attach-item" onclick="applyAiThemePreset()"><div class="attach-icon">✨</div><span>الذكاء الاصطناعي</span></button>
         </div>
 
         <div class="section-heading"><span>مميزة</span></div>
@@ -1683,7 +1691,7 @@
       </div>
     </div>
 
-    <!-- MEDIA, LINKS & DOCS SCREEN (from video_1.mp4) -->
+    <!-- MEDIA, LINKS & DOCS SCREEN -->
     <div id="mediaDocsScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right" onclick="showScreen('chatRoomScreen')">
@@ -1704,7 +1712,7 @@
       <div class="scroll-area" id="mediaDocsList" style="padding:10px 14px;"></div>
     </div>
 
-    <!-- DISAPPEARING MESSAGES SCREEN (from video_1.mp4) -->
+    <!-- DISAPPEARING MESSAGES SCREEN -->
     <div id="disappearingScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right" onclick="showScreen('chatRoomScreen')">
@@ -1789,10 +1797,10 @@
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 16px;">
-        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('حالة صوتية 🎤')"><div class="attach-icon" style="background:#263036;">🎤</div><span>صوتية</span></button>
-        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مخطط منظم 📋')"><div class="attach-icon" style="background:#263036;">📋</div><span>مخطط</span></button>
-        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مقطع صوتي / موسيقى 🎵')"><div class="attach-icon" style="background:#263036;">🎵</div><span>موسيقى</span></button>
-        <button class="attach-item" style="color:#fff;" onclick="document.getElementById('statusTextInput').focus()"><div class="attach-icon" style="background:#263036;">T</div><span>نص</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('حالة صوتية 🎤')"><div class="attach-icon" style="background:#263036;color:#fff;border-color:#39444a;">🎤</div><span>صوتية</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مخطط منظم 📋')"><div class="attach-icon" style="background:#263036;color:#fff;border-color:#39444a;">📋</div><span>مخطط</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مقطع صوتي / موسيقى 🎵')"><div class="attach-icon" style="background:#263036;color:#fff;border-color:#39444a;">🎵</div><span>موسيقى</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="document.getElementById('statusTextInput').focus()"><div class="attach-icon" style="background:#263036;color:#fff;border-color:#39444a;">T</div><span>نص</span></button>
       </div>
 
       <div style="padding:8px 14px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;">
@@ -1999,17 +2007,17 @@
       </div>
     </div>
 
-    <!-- CALL SCREEN OVERLAY (matching circled top & bottom layout) -->
+    <!-- CALL SCREEN OVERLAY -->
     <div id="callScreen" class="call-screen">
       <video id="callCameraVideo" class="call-video-bg" autoplay playsinline muted></video>
 
       <div class="call-top-bar">
-        <button class="call-round-top-btn" title="تصغير / رجوع" onclick="minimizeCallOverlay()">↙</button>
+        <button class="call-round-top-btn" title="إضافة مشارك" onclick="showToast('إضافة مشارك للمكالمة')">👤+</button>
         <div style="text-align:center;">
           <div id="callPeerName" style="font-size:19px;font-weight:700;">مروى</div>
           <div style="font-size:11.5px;color:#cfd6da;">🔒 مشفّرة تماماً بين الطرفين</div>
         </div>
-        <button class="call-round-top-btn" title="إضافة مشارك / تبديل" onclick="switchCallCamera()">👤+</button>
+        <button class="call-round-top-btn" title="تبديل الكاميرا" onclick="switchCallCamera()">📷↻</button>
       </div>
 
       <div class="call-content" id="callCenterInfo">
@@ -2019,25 +2027,25 @@
       </div>
 
       <div class="call-controls">
-        <button class="call-btn" onclick="toggleCallSpeaker()">
-          <div class="call-circle" id="callSpeakerCircle">🔊</div>
-          <span>السماعة</span>
-        </button>
-        <button class="call-btn" onclick="toggleCallVideoMode()">
-          <div class="call-circle" id="callVideoCircle">📹</div>
-          <span>فيديو</span>
+        <button class="call-btn" onclick="endActiveCall()">
+          <div class="call-circle end">📞</div>
+          <span>إنهاء المكالمة</span>
         </button>
         <button class="call-btn" onclick="toggleCallMute()">
           <div class="call-circle" id="callMuteCircle">🎙️</div>
           <span>كتم</span>
         </button>
-        <button class="call-btn" onclick="endActiveCall()">
-          <div class="call-circle end">📞</div>
-          <span>إنهاء المكالمة</span>
+        <button class="call-btn" onclick="toggleCallVideoMode()">
+          <div class="call-circle" id="callVideoCircle">📹</div>
+          <span>فيديو</span>
         </button>
-        <button class="call-btn" onclick="showToast('مشاركة الشاشة غير مدعومة في هذا المتصفح')">
-          <div class="call-circle">⬆️</div>
-          <span>المشاركة</span>
+        <button class="call-btn" onclick="toggleCallSpeaker()">
+          <div class="call-circle" id="callSpeakerCircle">🔊</div>
+          <span>السماعة</span>
+        </button>
+        <button class="call-btn" onclick="minimizeCallOverlay()">
+          <div class="call-circle">↙</div>
+          <span>تصغير</span>
         </button>
         <button class="call-btn" onclick="showToast('خيارات المكالمة')">
           <div class="call-circle">•••</div>
@@ -2081,7 +2089,7 @@
 
   <script>
     const FIREBASE_CONFIG = null;
-    const STORAGE_KEY = "whatsapp_replica_youssef_v5";
+    const STORAGE_KEY = "whatsapp_replica_youssef_v6";
 
     const EMOJI_LIST = [
       "😊","😂","🤣","❤️","😍","🥰","😘","👍","🙏","🔥","✨","🎉",
@@ -2258,7 +2266,6 @@
     let groupSelectMode = false;
     let selectedGroupIds = new Set();
 
-    // Call state
     let callTimerInterval = null;
     let callSeconds = 0;
     let callMode = "audio";
@@ -2299,7 +2306,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 1950);
+      el._t = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
     function showScreen(id) {
@@ -2344,6 +2351,16 @@
     function closeAllMenus() {
       closeDropdown();
       closeChatMenus();
+    }
+
+    function closePickersForTyping() {
+      document.getElementById("pickerTray").classList.remove("open");
+      document.getElementById("attachSheet").classList.remove("open");
+    }
+
+    function closePickersOnTap() {
+      closePickersForTyping();
+      closeAllMenus();
     }
 
     document.addEventListener("click", () => {
@@ -2676,8 +2693,7 @@
       document.getElementById("roomAvatar").textContent = chat.name.trim()[0];
       document.getElementById("roomTitle").textContent = chat.name;
       document.getElementById("roomSub").textContent = chat.blocked ? "محظور" : (chat.lastSeen || "متصل");
-      document.getElementById("pickerTray").classList.remove("open");
-      document.getElementById("attachSheet").classList.remove("open");
+      closePickersForTyping();
       closeInChatSearch();
       syncBlockComposer(chat);
       applyChatThemeToRoom(chat);
@@ -2784,6 +2800,11 @@
       }
     }
 
+    function onComposerInput() {
+      closePickersForTyping();
+      updateMicSendIcon();
+    }
+
     function handleComposerKey(e) {
       if (e.key === "Enter" && state.settings.enterToSend) {
         e.preventDefault();
@@ -2813,10 +2834,9 @@
       const text = input.value.trim();
       if (!text) return;
       input.value = "";
+      closePickersForTyping();
       updateMicSendIcon();
-      document.getElementById("attachSheet").classList.remove("open");
       pushMessageToActiveChat({ text }, text);
-      if (state.settings.notifications) showToast("تم إرسال الرسالة");
     }
 
     function toggleAttachSheet() {
@@ -2880,6 +2900,12 @@
       pushMessageToActiveChat({ kind: "card", cardTitle: `📅 ${ev.trim()}`, text: "اليوم • دعوة فعّالة" }, `📅 ${ev.trim()}`);
     }
 
+    function sendAiImageCard() {
+      document.getElementById("attachSheet").classList.remove("open");
+      const idea = prompt("وصف صورة الذكاء الاصطناعي:", "منظر غروب هادئ ✨") || "صورة AI ✨";
+      pushMessageToActiveChat({ kind: "card", cardTitle: "✨ صور AI", text: idea.trim() }, `✨ ${idea.trim()}`);
+    }
+
     function togglePickerTray(initialTab) {
       document.getElementById("attachSheet").classList.remove("open");
       const tray = document.getElementById("pickerTray");
@@ -2900,15 +2926,15 @@
       body.className = "picker-body";
 
       if (tab === "emoji") {
-        body.innerHTML = EMOJI_LIST.map((em) => `<button class="emoji-btn" onclick="insertEmojiToInput('${em}')">${em}</button>`).join("");
+        body.innerHTML = EMOJI_LIST.map((em) => `<button type="button" class="emoji-btn" onclick="insertEmojiToInput('${em}')">${em}</button>`).join("");
       } else if (tab === "gif") {
         body.classList.add("gifs-grid");
-        body.innerHTML = GIF_LIST.map((g) => `<button class="gif-tile" onclick="sendGifItem('${g.text}')">${g.label}</button>`).join("");
+        body.innerHTML = GIF_LIST.map((g) => `<button type="button" class="gif-tile" onclick="sendGifItem('${g.text}')">${g.label}</button>`).join("");
       } else {
         body.classList.add("stickers-grid");
         body.innerHTML = state.stickers.map((st) => `
           <div class="sticker-tile" onclick="sendStickerItem('${st.id}')">
-            <button class="sticker-del" title="حذف الملصق" onclick="event.stopPropagation(); deleteStickerItem('${st.id}')">✕</button>
+            <button type="button" class="sticker-del" title="حذف الملصق" onclick="event.stopPropagation(); deleteStickerItem('${st.id}')">✕</button>
             ${st.kind === "image" ? `<img src="${st.value}" alt="ملصق" />` : `<span>${st.value}</span>`}
           </div>
         `).join("");
@@ -2917,13 +2943,13 @@
 
     function insertEmojiToInput(em) {
       const inp = document.getElementById("msgInput");
-      inp.value = (inp.value || "") + em;
-      inp.focus();
+      if (!inp) return;
+      inp.value += em;
       updateMicSendIcon();
     }
 
     function sendGifItem(label) {
-      document.getElementById("pickerTray").classList.remove("open");
+      closePickersForTyping();
       pushMessageToActiveChat({ kind: "card", cardTitle: "GIF", text: label }, label);
     }
 
@@ -2955,7 +2981,7 @@
     function sendStickerItem(id) {
       const st = state.stickers.find((x) => x.id === id);
       if (!st) return;
-      document.getElementById("pickerTray").classList.remove("open");
+      closePickersForTyping();
       if (st.kind === "image") {
         pushMessageToActiveChat({ kind: "sticker", stickerImg: st.value, text: "ملصق" }, "🏷️ ملصق");
       } else {
@@ -3148,7 +3174,7 @@
     function switchCallCamera() {
       callFacingMode = callFacingMode === "user" ? "environment" : "user";
       if (callMode === "video") applyCallVideoStream();
-      else showToast("تم تبديل الكاميرا / المشارك");
+      else showToast("تم تبديل الكاميرا");
     }
 
     function toggleCallMute() {
@@ -3187,7 +3213,7 @@
       renderCalls();
     }
 
-    /* Chat Menu Actions (video_1.mp4) */
+    /* Chat Menu Actions */
     function openGroupPickerModal() {
       groupSelectMode = true;
       selectedGroupIds.clear();
@@ -3422,7 +3448,6 @@
       showToast(chat.fav ? "تمت الإضافة إلى المفضلة" : "تمت الإزالة من المفضلة");
     }
 
-    /* Contact Profile Screen */
     function openContactProfileScreen() {
       const chat = state.chats.find((c) => c.id === state.activeChatId);
       if (!chat) return;
