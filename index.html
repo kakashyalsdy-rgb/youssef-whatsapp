@@ -148,7 +148,7 @@
       height: 22px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.9;
+      stroke-width: 1.85;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -488,14 +488,14 @@
 
     .dropdown-menu {
       position: fixed;
-      top: 52px;
-      left: 12px;
-      width: 245px;
+      top: 54px;
+      left: 10px;
+      width: 240px;
       background: var(--bg);
       border-radius: 12px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
       padding: 6px 0;
-      z-index: 45;
+      z-index: 60;
       display: none;
       border: 1px solid var(--border);
     }
@@ -519,7 +519,8 @@
       justify-content: space-between;
     }
 
-    .dropdown-item:hover {
+    .dropdown-item:hover,
+    .dropdown-item:active {
       background: var(--surface);
     }
 
@@ -587,7 +588,6 @@
       outline: none;
     }
 
-    /* WhatsApp chat background & message bubbles */
     .chat-messages {
       flex: 1;
       overflow-y: auto;
@@ -653,7 +653,6 @@
       border-top-left-radius: 2px;
     }
 
-    /* Quoted reply box styled like WhatsApp screenshot */
     .quote-box {
       background: rgba(0, 0, 0, 0.055);
       border-right: 3.5px solid var(--green-bright);
@@ -782,17 +781,27 @@
       box-shadow: 0 1px 2px rgba(11, 20, 26, 0.13);
     }
 
-    .input-pill input {
+    .msg-editable {
       flex: 1 1 auto;
       min-width: 0;
-      width: 100%;
+      max-height: 92px;
+      overflow-y: auto;
       border: none;
       background: transparent;
       color: var(--text);
       outline: none;
       font-size: 15px;
       font-family: var(--font);
-      padding: 6px 4px;
+      padding: 8px 6px;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-editable:empty:before {
+      content: attr(data-placeholder);
+      color: var(--muted);
+      pointer-events: none;
     }
 
     .mic-fab {
@@ -832,7 +841,6 @@
       display: flex;
     }
 
-    /* Attachment sheet styled like WhatsApp video_1.mp4 */
     .attach-sheet {
       display: none;
       grid-template-columns: repeat(4, 1fr);
@@ -982,7 +990,7 @@
       text-align: center;
     }
 
-    /* Call Screen styled closely to video_1.mp4 */
+    /* Call Screen */
     .call-screen {
       position: fixed;
       inset: 0;
@@ -1499,16 +1507,16 @@
     </div>
 
     <!-- MAIN THREE DOT MENU -->
-    <div id="dropdownMenu" class="dropdown-menu">
-      <button class="dropdown-item" onclick="closeDropdown(); openGroupPickerModal()">مجموعة جديدة</button>
-      <button class="dropdown-item" onclick="closeDropdown(); createNewGroupOrCommunity(true)">مجتمع جديد</button>
-      <button class="dropdown-item" onclick="closeDropdown(); showToast('قوائم الرسائل الجماعية')">قوائم الرسائل الجماعية</button>
-      <button class="dropdown-item" onclick="closeDropdown(); showToast('الأجهزة المرتبطة')">الأجهزة المرتبطة</button>
-      <button class="dropdown-item" onclick="closeDropdown(); showToast('الرسائل المميزة بنجمة')">مميزة بنجمة</button>
-      <button class="dropdown-item" onclick="closeDropdown(); markAllRead()">قراءة الكل</button>
-      <button class="dropdown-item" onclick="closeDropdown(); openSubScreen('privacyScreen')">خصوصية الحالة</button>
-      <button class="dropdown-item" onclick="closeDropdown(); showToast('المناسبات')">المناسبات</button>
-      <button class="dropdown-item" onclick="closeDropdown(); openSubScreen('settingsScreen')">الإعدادات</button>
+    <div id="dropdownMenu" class="dropdown-menu" onclick="event.stopPropagation()">
+      <button type="button" class="dropdown-item" onclick="runMenuAction(openGroupPickerModal)">مجموعة جديدة</button>
+      <button type="button" class="dropdown-item" onclick="runMenuAction(() => createNewGroupOrCommunity(true))">مجتمع جديد</button>
+      <button type="button" class="dropdown-item" onclick="runMenuAction(() => showToast('قوائم الرسائل الجماعية'))">قوائم الرسائل الجماعية</button>
+      <button type="button" class="dropdown-item" onclick="runMenuAction(() => showToast('الأجهزة المرتبطة'))">الأجهزة المرتبطة</button>
+      <button type="button" class="dropdown-item" onclick="runMenuAction(() => showToast('الرسائل المميزة بنجمة'))">مميزة بنجمة</button>
+      <button type="button" class="dropdown-item" onclick="runMenuAction(markAllRead)">قراءة الكل</button>
+      <button type="button" class="dropdown-item" onclick="runMenuAction(() => openSubScreen('privacyScreen'))">خصوصية الحالة</button>
+      <button type="button" class="dropdown-item" onclick="runMenuAction(() => showToast('المناسبات'))">المناسبات</button>
+      <button type="button" class="dropdown-item" onclick="runMenuAction(() => openSubScreen('settingsScreen'))">الإعدادات</button>
     </div>
 
     <!-- CONTACTS / GROUP PICKER SCREEN -->
@@ -1578,25 +1586,25 @@
       </div>
 
       <!-- Chat Room Three-Dot Menu -->
-      <div id="chatRoomMenu" class="dropdown-menu" style="left:10px;top:56px;">
-        <button class="dropdown-item" onclick="closeChatRoomMenu(); openGroupPickerModal()">مجموعة جديدة</button>
-        <button class="dropdown-item" onclick="closeChatRoomMenu(); openContactProfileScreen()">عرض جهة الاتصال</button>
-        <button class="dropdown-item" onclick="closeChatRoomMenu(); openInChatSearch()">بحث</button>
-        <button class="dropdown-item" onclick="closeChatRoomMenu(); openMediaLinksDocsScreen()">وسائط وروابط ومستندات</button>
-        <button class="dropdown-item" onclick="closeChatRoomMenu(); openMutePrompt()">كتم الإشعارات</button>
-        <button class="dropdown-item" onclick="closeChatRoomMenu(); openSubScreen('disappearingScreen')">الرسائل ذاتية الاختفاء</button>
-        <button class="dropdown-item" onclick="closeChatRoomMenu(); openChatThemeScreen()">سمة الدردشة</button>
-        <button class="dropdown-item" onclick="toggleMoreSubmenu(event)"><span>المزيد</span><span>▸</span></button>
+      <div id="chatRoomMenu" class="dropdown-menu" style="left:10px;top:56px;" onclick="event.stopPropagation()">
+        <button type="button" class="dropdown-item" onclick="runChatMenuAction(openGroupPickerModal)">مجموعة جديدة</button>
+        <button type="button" class="dropdown-item" onclick="runChatMenuAction(openContactProfileScreen)">عرض جهة الاتصال</button>
+        <button type="button" class="dropdown-item" onclick="runChatMenuAction(openInChatSearch)">بحث</button>
+        <button type="button" class="dropdown-item" onclick="runChatMenuAction(openMediaLinksDocsScreen)">وسائط وروابط ومستندات</button>
+        <button type="button" class="dropdown-item" onclick="runChatMenuAction(openMutePrompt)">كتم الإشعارات</button>
+        <button type="button" class="dropdown-item" onclick="runChatMenuAction(() => openSubScreen('disappearingScreen'))">الرسائل ذاتية الاختفاء</button>
+        <button type="button" class="dropdown-item" onclick="runChatMenuAction(openChatThemeScreen)">سمة الدردشة</button>
+        <button type="button" class="dropdown-item" onclick="toggleMoreSubmenu(event)"><span>المزيد</span><span>▸</span></button>
       </div>
 
       <!-- Submenu for "المزيد" -->
-      <div id="chatMoreSubmenu" class="dropdown-menu" style="left:18px;top:96px;z-index:50;">
-        <button class="dropdown-item" onclick="closeAllMenus(); reportActiveContact()">إبلاغ</button>
-        <button class="dropdown-item" id="blockMenuBtn" onclick="closeAllMenus(); toggleBlockActiveContact()">حظر</button>
-        <button class="dropdown-item" onclick="closeAllMenus(); clearCurrentChat()">مسح محتوى الدردشة</button>
-        <button class="dropdown-item" onclick="closeAllMenus(); exportChatTranscript()">نقل الدردشة</button>
-        <button class="dropdown-item" onclick="closeAllMenus(); addChatShortcutToHome()">إضافة اختصار</button>
-        <button class="dropdown-item" onclick="closeAllMenus(); toggleFavoriteActiveChat()">إضافة إلى القائمة</button>
+      <div id="chatMoreSubmenu" class="dropdown-menu" style="left:18px;top:110px;z-index:70;" onclick="event.stopPropagation()">
+        <button type="button" class="dropdown-item" onclick="runChatMenuAction(reportActiveContact)">إبلاغ</button>
+        <button type="button" class="dropdown-item" id="blockMenuBtn" onclick="runChatMenuAction(toggleBlockActiveContact)">حظر</button>
+        <button type="button" class="dropdown-item" onclick="runChatMenuAction(clearCurrentChat)">مسح محتوى الدردشة</button>
+        <button type="button" class="dropdown-item" onclick="runChatMenuAction(exportChatTranscript)">نقل الدردشة</button>
+        <button type="button" class="dropdown-item" onclick="runChatMenuAction(addChatShortcutToHome)">إضافة اختصار</button>
+        <button type="button" class="dropdown-item" onclick="runChatMenuAction(toggleFavoriteActiveChat)">إضافة إلى القائمة</button>
       </div>
 
       <div class="chat-messages" id="chatMessages" onclick="closePickersOnTap()"></div>
@@ -1621,7 +1629,7 @@
               <button type="button" class="icon-btn" style="width:34px;height:34px;" title="الملصقات والرموز" onclick="togglePickerTray('emoji')">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
               </button>
-              <input id="msgInput" type="text" placeholder="مراسلة" onfocus="closePickersForTyping()" oninput="onComposerInput()" onkeydown="handleComposerKey(event)" />
+              <div id="msgInput" class="msg-editable" contenteditable="true" data-placeholder="مراسلة" onfocus="closePickersForTyping()" oninput="onComposerInput()" onkeydown="handleComposerKey(event)"></div>
               <button type="button" class="icon-btn" style="width:34px;height:34px;" title="إرفاق" onclick="toggleAttachSheet()">
                 <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
               </button>
@@ -1647,7 +1655,6 @@
             <div id="pickerBody" class="picker-body"></div>
           </div>
 
-          <!-- Attachment Sheet styled like WhatsApp video_1.mp4 -->
           <div id="attachSheet" class="attach-sheet">
             <button type="button" class="attach-item" onclick="document.getElementById('chatDocInput').click()">
               <div class="attach-icon" style="background:#7f66ff;">📄</div>
@@ -2113,7 +2120,7 @@
 
   <script>
     const FIREBASE_CONFIG = null;
-    const STORAGE_KEY = "whatsapp_replica_youssef_v7";
+    const STORAGE_KEY = "whatsapp_replica_youssef_v8";
 
     const EMOJI_LIST = [
       "😊","😂","🤣","❤️","😍","🥰","😘","👍","🙏","🔥","✨","🎉",
@@ -2344,7 +2351,6 @@
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
-      closeAllMenus();
     }
 
     function openSubScreen(id) {
@@ -2383,6 +2389,16 @@
     function closeAllMenus() {
       closeDropdown();
       closeChatMenus();
+    }
+
+    function runMenuAction(fn) {
+      closeDropdown();
+      if (typeof fn === "function") fn();
+    }
+
+    function runChatMenuAction(fn) {
+      closeChatMenus();
+      if (typeof fn === "function") fn();
     }
 
     function closePickersForTyping() {
@@ -2444,7 +2460,6 @@
       document.documentElement.style.setProperty("--green-soft", state.settings.darkMode ? "#005c4b" : (th.out || "#e7ffdb"));
     }
 
-    /* Crisp WhatsApp-style double/single check SVG */
     function renderTicksHtml(isOut, msgTicks) {
       if (!isOut) return "";
       const color = !state.settings.readReceipts
@@ -2838,8 +2853,19 @@
       return new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
     }
 
+    function getComposerText() {
+      const el = document.getElementById("msgInput");
+      return (el ? el.innerText : "").replace(/\u00A0/g, " ").trim();
+    }
+
+    function setComposerText(val) {
+      const el = document.getElementById("msgInput");
+      if (!el) return;
+      el.innerText = val || "";
+    }
+
     function updateMicSendIcon() {
-      const hasText = !!(document.getElementById("msgInput")?.value || "").trim();
+      const hasText = !!getComposerText();
       const svg = document.getElementById("micIconSvg");
       if (!svg) return;
       if (hasText) {
@@ -2857,7 +2883,7 @@
     }
 
     function handleComposerKey(e) {
-      if (e.key === "Enter" && state.settings.enterToSend) {
+      if (e.key === "Enter" && !e.shiftKey && state.settings.enterToSend) {
         e.preventDefault();
         sendTextMessage();
       }
@@ -2881,10 +2907,9 @@
     }
 
     function sendTextMessage() {
-      const input = document.getElementById("msgInput");
-      const text = input.value.trim();
+      const text = getComposerText();
       if (!text) return;
-      input.value = "";
+      setComposerText("");
       closePickersForTyping();
       updateMicSendIcon();
       pushMessageToActiveChat({ text }, text);
@@ -2995,7 +3020,7 @@
     function insertEmojiToInput(em) {
       const inp = document.getElementById("msgInput");
       if (!inp) return;
-      inp.value += em;
+      inp.innerText = (inp.innerText || "") + em;
       updateMicSendIcon();
     }
 
@@ -3048,8 +3073,7 @@
     }
 
     function handleMicOrSend() {
-      const txt = document.getElementById("msgInput").value.trim();
-      if (txt) {
+      if (getComposerText()) {
         sendTextMessage();
         return;
       }
@@ -3146,7 +3170,6 @@
       }
     }
 
-    /* Call Screen */
     async function openCallFromActive(mode) {
       const chat = state.chats.find((c) => c.id === state.activeChatId) || state.chats[0];
       if (!chat) return;
@@ -3264,7 +3287,6 @@
       renderCalls();
     }
 
-    /* Chat Menu Actions */
     function openGroupPickerModal() {
       groupSelectMode = true;
       selectedGroupIds.clear();
