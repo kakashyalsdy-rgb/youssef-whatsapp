@@ -3,39 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#108c52" />
+  <meta name="theme-color" content="#008069" />
   <title>واتساب</title>
   <style>
     :root {
-      --green: #108c52;
-      --green-dark: #0b6b3e;
-      --green-bright: #21c063;
-      --green-soft: #d9fdd3;
-      --green-tint: #e7f8ef;
+      --green: #008069;
+      --green-dark: #005c4b;
+      --green-bright: #00a884;
+      --green-soft: #e7ffdb;
+      --green-tint: #d9fdd3;
       --bg: #ffffff;
-      --surface: #f7f8fa;
-      --surface-2: #eff2f5;
+      --surface: #f0f2f5;
+      --surface-2: #e9edef;
       --chat-bg: #efeae2;
       --bubble-in: #ffffff;
       --text: #111b21;
       --muted: #667781;
       --border: #e9edef;
-      --blue-tick: #34b7f1;
-      --danger: #d93025;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      --blue-tick: #53bdeb;
+      --danger: #ea4335;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
       --chat-font-size: 14.5px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Naskh Arabic", "Cairo", Tahoma, sans-serif;
+      --font: "Segoe UI", Roboto, "Noto Naskh Arabic", "Cairo", Tahoma, sans-serif;
     }
 
     body.dark {
-      --green: #25d366;
+      --green: #00a884;
       --green-dark: #a3f7bf;
-      --green-bright: #21c063;
+      --green-bright: #00a884;
       --green-soft: #005c4b;
       --green-tint: #132c22;
-      --bg: #0b141a;
-      --surface: #111b21;
-      --surface-2: #202c33;
+      --bg: #111b21;
+      --surface: #202c33;
+      --surface-2: #2a3942;
       --chat-bg: #0b141a;
       --bubble-in: #202c33;
       --text: #e9edef;
@@ -103,10 +103,9 @@
     }
 
     .brand-title {
-      font-size: 23px;
-      font-weight: 800;
+      font-size: 22px;
+      font-weight: 700;
       color: var(--green);
-      letter-spacing: -0.3px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -114,12 +113,11 @@
 
     .mode-pill {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 2px 8px;
       border-radius: 999px;
       background: var(--green-tint);
       color: var(--green-dark);
-      border: 1px solid rgba(16, 140, 82, 0.22);
     }
 
     .top-actions {
@@ -138,7 +136,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--text);
+      color: var(--muted);
       font-size: 20px;
       cursor: pointer;
       position: relative;
@@ -253,7 +251,6 @@
       background: var(--surface);
       border-radius: 999px;
       padding: 9px 14px;
-      border: 1px solid var(--border);
     }
 
     .search-box input {
@@ -326,8 +323,8 @@
     }
 
     .avatar-circle {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: var(--surface-2);
       display: flex;
@@ -335,7 +332,7 @@
       justify-content: center;
       font-weight: 700;
       font-size: 18px;
-      color: var(--text);
+      color: var(--muted);
       flex-shrink: 0;
       overflow: hidden;
     }
@@ -388,11 +385,11 @@
       text-overflow: ellipsis;
     }
 
-    .ticks {
-      color: var(--blue-tick);
-      font-weight: 700;
+    .ticks-svg {
+      display: inline-block;
+      vertical-align: -2px;
       margin-left: 3px;
-      font-size: 13px;
+      flex-shrink: 0;
     }
 
     .unread-badge {
@@ -421,7 +418,7 @@
       background: var(--green-bright);
       color: #fff;
       font-size: 24px;
-      box-shadow: 0 4px 14px rgba(16, 140, 82, 0.35);
+      box-shadow: 0 4px 14px rgba(0, 168, 132, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -492,7 +489,7 @@
     .dropdown-menu {
       position: fixed;
       top: 52px;
-      left: 14px;
+      left: 12px;
       width: 245px;
       background: var(--bg);
       border-radius: 12px;
@@ -511,10 +508,10 @@
       width: 100%;
       border: none;
       background: transparent;
-      padding: 11px 16px;
+      padding: 12px 16px;
       text-align: right;
       font-family: var(--font);
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--text);
       cursor: pointer;
       display: flex;
@@ -590,15 +587,16 @@
       outline: none;
     }
 
+    /* WhatsApp chat background & message bubbles */
     .chat-messages {
       flex: 1;
       overflow-y: auto;
-      padding: 10px 12px 14px;
+      padding: 10px 10px 14px;
       background-color: var(--chat-bg);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238696a0' stroke-opacity='0.14' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 22h14v10H18zM21 22v-3h8v3'/%3E%3Ccircle cx='78' cy='24' r='8'/%3E%3Cpath d='M75 22h.01M81 22h.01M75 27c1.5 2 4.5 2 6 0'/%3E%3Cpath d='M22 76l8-8 5 5-8 8z'/%3E%3Cpath d='M68 72l6-4 6 4v10H68z'/%3E%3Cpath d='M98 54c2-4 8-4 10 0 2 4-5 9-5 9s-7-5-5-9z'/%3E%3Cpath d='M46 98c4-3 9-3 13 0'/%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%238696a0' stroke-opacity='0.13' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 22h14v10H18zM21 22v-3h8v3'/%3E%3Ccircle cx='80' cy='24' r='8'/%3E%3Cpath d='M77 22h.01M83 22h.01M77 27c1.5 2 4.5 2 6 0'/%3E%3Cpath d='M22 76l8-8 5 5-8 8z'/%3E%3Cpath d='M68 72l6-4 6 4v10H68z'/%3E%3Cpath d='M98 54c2-4 8-4 10 0 2 4-5 9-5 9s-7-5-5-9z'/%3E%3Cpath d='M46 98c4-3 9-3 13 0'/%3E%3C/g%3E%3C/svg%3E");
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 4px;
     }
 
     .date-chip {
@@ -609,8 +607,8 @@
       font-weight: 600;
       padding: 4px 11px;
       border-radius: 8px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-      margin: 4px 0;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+      margin: 5px 0;
     }
 
     .encryption-notice {
@@ -624,7 +622,7 @@
       padding: 8px 12px;
       border-radius: 10px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     body.dark .encryption-notice {
@@ -634,12 +632,12 @@
 
     .msg-bubble {
       max-width: 82%;
-      padding: 7px 10px 5px;
-      border-radius: 10px;
+      padding: 6px 9px 5px;
+      border-radius: 9px;
       font-size: var(--chat-font-size);
-      line-height: 1.45;
+      line-height: 1.42;
       position: relative;
-      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
       word-break: break-word;
     }
 
@@ -653,6 +651,31 @@
       align-self: flex-end;
       background: var(--green-soft);
       border-top-left-radius: 2px;
+    }
+
+    /* Quoted reply box styled like WhatsApp screenshot */
+    .quote-box {
+      background: rgba(0, 0, 0, 0.055);
+      border-right: 3.5px solid var(--green-bright);
+      border-radius: 6px;
+      padding: 5px 8px;
+      margin-bottom: 5px;
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+
+    body.dark .quote-box {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .quote-author {
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 1px;
+    }
+
+    .quote-text {
+      color: var(--muted);
     }
 
     .msg-media-img {
@@ -688,7 +711,7 @@
     }
 
     .msg-card-box {
-      background: rgba(0, 0, 0, 0.04);
+      background: rgba(0, 0, 0, 0.045);
       border-radius: 8px;
       padding: 8px 10px;
       margin-bottom: 4px;
@@ -705,13 +728,15 @@
     }
 
     .msg-meta {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 4px;
+      gap: 3px;
       font-size: 11px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
+      float: left;
+      margin-right: 8px;
     }
 
     .composer-wrap {
@@ -754,7 +779,7 @@
       padding: 3px 6px;
       gap: 1px;
       min-height: 46px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 1px 2px rgba(11, 20, 26, 0.13);
     }
 
     .input-pill input {
@@ -783,7 +808,7 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
     }
 
     .mic-fab svg {
@@ -807,14 +832,14 @@
       display: flex;
     }
 
-    /* Attachment sheet styled close to WhatsApp video_2.mp4 */
+    /* Attachment sheet styled like WhatsApp video_1.mp4 */
     .attach-sheet {
       display: none;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px 8px;
       background: var(--bg);
-      border-radius: 20px;
-      padding: 16px 10px 12px;
+      border-radius: 22px;
+      padding: 18px 12px 14px;
       margin-top: 8px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
       border: 1px solid var(--border);
@@ -841,15 +866,14 @@
 
     .attach-icon {
       width: 50px;
-      height: 42px;
-      border-radius: 14px;
+      height: 50px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
     }
 
     .picker-tray {
@@ -935,7 +959,7 @@
       top: 2px;
       left: 2px;
       border: none;
-      background: rgba(217, 48, 37, 0.88);
+      background: rgba(234, 67, 53, 0.9);
       color: #fff;
       width: 18px;
       height: 18px;
@@ -958,7 +982,7 @@
       text-align: center;
     }
 
-    /* Call Screen styled closely to video_2.mp4 */
+    /* Call Screen styled closely to video_1.mp4 */
     .call-screen {
       position: fixed;
       inset: 0;
@@ -1529,8 +1553,8 @@
           </button>
           <div class="avatar-circle" id="roomAvatar" style="width:40px;height:40px;font-size:16px;">م</div>
           <div style="min-width:0;">
-            <div class="sub-title" id="roomTitle">مروى</div>
-            <div class="sub-subtitle" id="roomSub">١١:٤٣ ص</div>
+            <div class="sub-title" id="roomTitle">ام نداء</div>
+            <div class="sub-subtitle" id="roomSub">آخر ظهور اليوم الساعة ٧:٠٤ م</div>
           </div>
         </div>
 
@@ -1594,19 +1618,19 @@
 
           <div class="composer-row">
             <div class="input-pill">
-              <button class="icon-btn" style="width:34px;height:34px;" title="الملصقات والرموز" onclick="togglePickerTray('emoji')">
+              <button type="button" class="icon-btn" style="width:34px;height:34px;" title="الملصقات والرموز" onclick="togglePickerTray('emoji')">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
               </button>
               <input id="msgInput" type="text" placeholder="مراسلة" onfocus="closePickersForTyping()" oninput="onComposerInput()" onkeydown="handleComposerKey(event)" />
-              <button class="icon-btn" style="width:34px;height:34px;" title="إرفاق" onclick="toggleAttachSheet()">
+              <button type="button" class="icon-btn" style="width:34px;height:34px;" title="إرفاق" onclick="toggleAttachSheet()">
                 <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
               </button>
-              <button class="icon-btn" style="width:34px;height:34px;" title="الكاميرا" onclick="triggerGalleryOrCamera()">
+              <button type="button" class="icon-btn" style="width:34px;height:34px;" title="الكاميرا" onclick="triggerGalleryOrCamera()">
                 <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
               </button>
             </div>
 
-            <button id="micOrSendBtn" class="mic-fab" title="تسجيل صوتي / إرسال" onclick="handleMicOrSend()">
+            <button type="button" id="micOrSendBtn" class="mic-fab" title="تسجيل صوتي / إرسال" onclick="handleMicOrSend()">
               <svg id="micIconSvg" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.92V21H8a1 1 0 0 0 0 2h8a1 1 0 0 0 0-2h-3v-3.08A7 7 0 0 0 19 11z"/></svg>
             </button>
           </div>
@@ -1614,47 +1638,47 @@
           <div id="pickerTray" class="picker-tray">
             <div class="picker-tabs">
               <div style="display:flex;gap:6px;">
-                <button id="ptabEmoji" class="chip active" onclick="switchPickerTab('emoji')">😊 إيموجي</button>
-                <button id="ptabGif" class="chip" onclick="switchPickerTab('gif')">GIF</button>
-                <button id="ptabSticker" class="chip" onclick="switchPickerTab('sticker')">🏷️ ملصقات</button>
+                <button type="button" id="ptabEmoji" class="chip active" onclick="switchPickerTab('emoji')">😊 إيموجي</button>
+                <button type="button" id="ptabGif" class="chip" onclick="switchPickerTab('gif')">GIF</button>
+                <button type="button" id="ptabSticker" class="chip" onclick="switchPickerTab('sticker')">🏷️ ملصقات</button>
               </div>
-              <button class="chip active" onclick="openSaveStickerPrompt()">+ حفظ ملصق</button>
+              <button type="button" class="chip active" onclick="openSaveStickerPrompt()">+ حفظ ملصق</button>
             </div>
             <div id="pickerBody" class="picker-body"></div>
           </div>
 
-          <!-- Attachment Sheet styled like WhatsApp video_2.mp4 -->
+          <!-- Attachment Sheet styled like WhatsApp video_1.mp4 -->
           <div id="attachSheet" class="attach-sheet">
-            <button class="attach-item" onclick="document.getElementById('chatDocInput').click()">
-              <div class="attach-icon" style="color:#5c6bc0;">📄</div>
+            <button type="button" class="attach-item" onclick="document.getElementById('chatDocInput').click()">
+              <div class="attach-icon" style="background:#7f66ff;">📄</div>
               <span>مستند</span>
             </button>
-            <button class="attach-item" onclick="triggerGalleryOrCamera()">
-              <div class="attach-icon" style="color:#ec407a;">📷</div>
+            <button type="button" class="attach-item" onclick="triggerGalleryOrCamera()">
+              <div class="attach-icon" style="background:#ff2e74;">📷</div>
               <span>الكاميرا</span>
             </button>
-            <button class="attach-item" onclick="triggerGalleryOrCamera()">
-              <div class="attach-icon" style="color:#1e88e5;">🖼️</div>
+            <button type="button" class="attach-item" onclick="triggerGalleryOrCamera()">
+              <div class="attach-icon" style="background:#c864ff;">🖼️</div>
               <span>المعرض</span>
             </button>
-            <button class="attach-item" onclick="sendLocationMessage()">
-              <div class="attach-icon" style="color:#26a69a;">📍</div>
+            <button type="button" class="attach-item" onclick="sendLocationMessage()">
+              <div class="attach-icon" style="background:#00a884;">📍</div>
               <span>الموقع</span>
             </button>
-            <button class="attach-item" onclick="sendContactCardMessage()">
-              <div class="attach-icon" style="color:#0288d1;">👤</div>
+            <button type="button" class="attach-item" onclick="sendContactCardMessage()">
+              <div class="attach-icon" style="background:#009de2;">👤</div>
               <span>جهة اتصال</span>
             </button>
-            <button class="attach-item" onclick="sendPollMessage()">
-              <div class="attach-icon" style="color:#fb8c00;">📊</div>
+            <button type="button" class="attach-item" onclick="sendPollMessage()">
+              <div class="attach-icon" style="background:#ff9f1c;">📊</div>
               <span>استطلاع رأي</span>
             </button>
-            <button class="attach-item" onclick="sendEventMessage()">
-              <div class="attach-icon" style="color:#e53935;">📅</div>
+            <button type="button" class="attach-item" onclick="sendEventMessage()">
+              <div class="attach-icon" style="background:#ff4d6d;">📅</div>
               <span>مناسبة</span>
             </button>
-            <button class="attach-item" onclick="sendAiImageCard()">
-              <div class="attach-icon" style="color:#8e24aa;">✨</div>
+            <button type="button" class="attach-item" onclick="sendAiImageCard()">
+              <div class="attach-icon" style="background:linear-gradient(135deg,#00c6ff,#9b5de5);">✨</div>
               <span>صور AI</span>
             </button>
           </div>
@@ -1678,9 +1702,9 @@
 
       <div class="scroll-area" style="padding-top:12px;">
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px 12px;">
-          <button class="attach-item" onclick="showToast('تم اختيار نمط الفقاعة')"><div class="attach-icon">💬</div><span>فقاعة الدردشة</span></button>
-          <button class="attach-item" onclick="document.getElementById('customWallpaperInput').click()"><div class="attach-icon">🖼️</div><span>خلفية الشاشة</span></button>
-          <button class="attach-item" onclick="applyAiThemePreset()"><div class="attach-icon">✨</div><span>الذكاء الاصطناعي</span></button>
+          <button class="attach-item" onclick="showToast('تم اختيار نمط الفقاعة')"><div class="attach-icon" style="background:#00a884;">💬</div><span>فقاعة الدردشة</span></button>
+          <button class="attach-item" onclick="document.getElementById('customWallpaperInput').click()"><div class="attach-icon" style="background:#009de2;">🖼️</div><span>خلفية الشاشة</span></button>
+          <button class="attach-item" onclick="applyAiThemePreset()"><div class="attach-icon" style="background:#9b5de5;">✨</div><span>الذكاء الاصطناعي</span></button>
         </div>
 
         <div class="section-heading"><span>مميزة</span></div>
@@ -1748,8 +1772,8 @@
       <div class="scroll-area" style="padding:18px 14px;">
         <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--border);">
           <div class="avatar-circle" id="profileDetailAvatar" style="width:92px;height:92px;font-size:34px;">م</div>
-          <div id="profileDetailName" style="font-size:20px;font-weight:700;">مروى</div>
-          <div id="profileDetailPhone" style="font-size:14px;color:var(--muted);">+967 771 222 333</div>
+          <div id="profileDetailName" style="font-size:20px;font-weight:700;">ام نداء</div>
+          <div id="profileDetailPhone" style="font-size:14px;color:var(--muted);">+967 770 000 111</div>
 
           <div style="display:flex;gap:14px;margin-top:8px;">
             <button class="chip active" onclick="openCallFromActive('audio')">📞 صوتي</button>
@@ -1797,10 +1821,10 @@
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 16px;">
-        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('حالة صوتية 🎤')"><div class="attach-icon" style="background:#263036;color:#fff;border-color:#39444a;">🎤</div><span>صوتية</span></button>
-        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مخطط منظم 📋')"><div class="attach-icon" style="background:#263036;color:#fff;border-color:#39444a;">📋</div><span>مخطط</span></button>
-        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مقطع صوتي / موسيقى 🎵')"><div class="attach-icon" style="background:#263036;color:#fff;border-color:#39444a;">🎵</div><span>موسيقى</span></button>
-        <button class="attach-item" style="color:#fff;" onclick="document.getElementById('statusTextInput').focus()"><div class="attach-icon" style="background:#263036;color:#fff;border-color:#39444a;">T</div><span>نص</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('حالة صوتية 🎤')"><div class="attach-icon" style="background:#263036;">🎤</div><span>صوتية</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مخطط منظم 📋')"><div class="attach-icon" style="background:#263036;">📋</div><span>مخطط</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مقطع صوتي / موسيقى 🎵')"><div class="attach-icon" style="background:#263036;">🎵</div><span>موسيقى</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="document.getElementById('statusTextInput').focus()"><div class="attach-icon" style="background:#263036;">T</div><span>نص</span></button>
       </div>
 
       <div style="padding:8px 14px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;">
@@ -2014,16 +2038,16 @@
       <div class="call-top-bar">
         <button class="call-round-top-btn" title="إضافة مشارك" onclick="showToast('إضافة مشارك للمكالمة')">👤+</button>
         <div style="text-align:center;">
-          <div id="callPeerName" style="font-size:19px;font-weight:700;">مروى</div>
+          <div id="callPeerName" style="font-size:19px;font-weight:700;">ام نداء</div>
           <div style="font-size:11.5px;color:#cfd6da;">🔒 مشفّرة تماماً بين الطرفين</div>
         </div>
         <button class="call-round-top-btn" title="تبديل الكاميرا" onclick="switchCallCamera()">📷↻</button>
       </div>
 
       <div class="call-content" id="callCenterInfo">
-        <div class="call-big-avatar" id="callBigAvatar">م</div>
+        <div class="call-big-avatar" id="callBigAvatar">ا</div>
         <div id="callStatusLabel" style="margin-top:14px;font-size:15px;color:#e9edef;">جار الاتصال...</div>
-        <div id="callTimerLabel" style="margin-top:4px;font-size:13px;color:#25d366;">00:00</div>
+        <div id="callTimerLabel" style="margin-top:4px;font-size:13px;color:#00a884;">00:00</div>
       </div>
 
       <div class="call-controls">
@@ -2089,7 +2113,7 @@
 
   <script>
     const FIREBASE_CONFIG = null;
-    const STORAGE_KEY = "whatsapp_replica_youssef_v6";
+    const STORAGE_KEY = "whatsapp_replica_youssef_v7";
 
     const EMOJI_LIST = [
       "😊","😂","🤣","❤️","😍","🥰","😘","👍","🙏","🔥","✨","🎉",
@@ -2105,20 +2129,20 @@
     ];
 
     const FEATURED_THEMES = [
-      { id: "default", name: "افتراضي", bg: "#efeae2", out: "#d9fdd3", cardBg: "#e9e5de" },
-      { id: "sage", name: "أخضر هادئ", bg: "#e6efe9", out: "#c8f2d4", cardBg: "#d8eadf" },
+      { id: "default", name: "افتراضي", bg: "#efeae2", out: "#e7ffdb", cardBg: "#e9e5de" },
+      { id: "sage", name: "أخضر هادئ", bg: "#e6efe9", out: "#d9fdd3", cardBg: "#d8eadf" },
       { id: "warm", name: "رملي دافئ", bg: "#f3eadf", out: "#ffe2bd", cardBg: "#e8d7c3" }
     ];
 
     const NATURE_THEMES = [
-      { id: "ocean", name: "أزرق بحري", bg: "#e3f2fd", out: "#b3e5fc", cardBg: "#bbdefb" },
+      { id: "ocean", name: "أزرق بحري", bg: "#e3f2fd", out: "#c2e7ff", cardBg: "#bbdefb" },
       { id: "sunset", name: "غروب", bg: "#fbe9e7", out: "#ffccbc", cardBg: "#ffccbc" },
       { id: "forest", name: "غابة", bg: "#e8f5e9", out: "#c8e6c9", cardBg: "#a5d6a7" }
     ];
 
     const defaultState = {
       filter: "all",
-      activeChatId: "marwa",
+      activeChatId: "um_nada",
       profile: {
         name: "يوسف",
         username: "@kakashyalsdy",
@@ -2152,6 +2176,35 @@
       ],
       chats: [
         {
+          id: "um_nada",
+          name: "ام نداء",
+          phone: "+967 770 000 111",
+          lastSeen: "آخر ظهور اليوم الساعة ٧:٠٤ م",
+          time: "١١:٤٦ م",
+          unread: 0,
+          fav: true,
+          isGroup: false,
+          blocked: false,
+          muted: "غير مكتوم",
+          disappearing: "إيقاف",
+          theme: { bg: "#efeae2", out: "#e7ffdb", wallpaperUrl: "" },
+          ticks: "blue",
+          snippet: "غدا عندكم",
+          showEncryptionNotice: false,
+          messages: [
+            { id: 1, from: "them", quoteAuthor: "أنت", quoteText: "ايوه", text: "كلمها الله يحفظك", time: "١١:٤٣ م" },
+            { id: 2, from: "me", quoteAuthor: "ام نداء", quoteText: "كلمها الله يحفظك", text: "تمام", time: "١١:٤٣ م", ticks: "blue" },
+            { id: 3, from: "me", text: "شوي", time: "١١:٤٣ م", ticks: "blue" },
+            { id: 4, from: "them", text: "قلها قد باسير بكره", time: "١١:٤٤ م" },
+            { id: 5, from: "them", text: "قد كلمت عبد الرحمن قال تمام وخالتي وعمي قالو عادي اسير", time: "١١:٤٤ م" },
+            { id: 6, from: "them", text: "زادت دتلي زلط اشتري غدا على الطريق", time: "١١:٤٤ م" },
+            { id: 7, from: "me", text: "السبت قالو الصباح", time: "١١:٤٥ م", ticks: "blue" },
+            { id: 8, from: "me", text: "مش غدوه جمعه", time: "١١:٤٥ م", ticks: "blue" },
+            { id: 9, from: "them", text: "طيب انا شسبق بكره", time: "١١:٤٦ م" },
+            { id: 10, from: "them", text: "غدا عندكم", time: "١١:٤٦ م" }
+          ]
+        },
+        {
           id: "marwa",
           name: "مروى",
           phone: "+967 771 222 333",
@@ -2163,7 +2216,7 @@
           blocked: false,
           muted: "غير مكتوم",
           disappearing: "إيقاف",
-          theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
+          theme: { bg: "#efeae2", out: "#e7ffdb", wallpaperUrl: "" },
           ticks: "",
           snippet: "لقد حذفت أنت هذه الرسالة",
           showEncryptionNotice: true,
@@ -2171,27 +2224,6 @@
             { id: 1, type: "date", text: "الاثنين" },
             { id: 2, type: "date", text: "اليوم" },
             { id: 3, from: "me", deleted: true, text: "لقد حذفت أنت هذه الرسالة", time: "٧:٤٤ ص", ticks: "blue" }
-          ]
-        },
-        {
-          id: "um_nada",
-          name: "ام نداء",
-          phone: "+967 770 000 111",
-          lastSeen: "آخر ظهور اليوم الساعة ٧:٠٤ م",
-          time: "٧:٢٨ م",
-          unread: 0,
-          fav: true,
-          isGroup: false,
-          blocked: false,
-          muted: "غير مكتوم",
-          disappearing: "إيقاف",
-          theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
-          ticks: "blue",
-          snippet: "يعني اثنين صح أزرق مقروءه",
-          messages: [
-            { id: 1, from: "them", text: "هلا شوي", time: "١١:٤٣ ص" },
-            { id: 2, from: "me", text: "قد كلمت عبد الرحمن قال تمام وخالتي وعمي قالو عادي أسير", time: "١١:٤٣ ص", ticks: "blue" },
-            { id: 3, from: "them", text: "يعني اثنين صح أزرق مقروءه", time: "٧:٢٨ م" }
           ]
         },
         {
@@ -2206,7 +2238,7 @@
           blocked: false,
           muted: "غير مكتوم",
           disappearing: "إيقاف",
-          theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
+          theme: { bg: "#efeae2", out: "#e7ffdb", wallpaperUrl: "" },
           ticks: "",
           snippet: "جديد: خطط لمناسبتك القادمة مباشرة عبر و...",
           messages: [
@@ -2225,7 +2257,7 @@
           blocked: false,
           muted: "غير مكتوم",
           disappearing: "إيقاف",
-          theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
+          theme: { bg: "#efeae2", out: "#e7ffdb", wallpaperUrl: "" },
           ticks: "",
           snippet: "أهلاً بالجميع 👋",
           messages: [
@@ -2393,7 +2425,7 @@
       const msgBox = document.getElementById("chatMessages");
       const compWrap = document.getElementById("chatComposerWrap");
       if (!msgBox || !compWrap || !chat) return;
-      const th = chat.theme || { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" };
+      const th = chat.theme || { bg: "#efeae2", out: "#e7ffdb", wallpaperUrl: "" };
       if (!state.settings.darkMode) {
         msgBox.style.backgroundColor = th.bg || "#efeae2";
         compWrap.style.backgroundColor = th.bg || "#efeae2";
@@ -2409,13 +2441,21 @@
         msgBox.style.backgroundImage = "";
         msgBox.style.backgroundSize = "";
       }
-      document.documentElement.style.setProperty("--green-soft", state.settings.darkMode ? "#005c4b" : (th.out || "#d9fdd3"));
+      document.documentElement.style.setProperty("--green-soft", state.settings.darkMode ? "#005c4b" : (th.out || "#e7ffdb"));
     }
 
+    /* Crisp WhatsApp-style double/single check SVG */
     function renderTicksHtml(isOut, msgTicks) {
       if (!isOut) return "";
-      if (!state.settings.readReceipts) return '<span style="color:var(--muted);font-size:12px;">✓✓</span>';
-      return `<span class="ticks">${msgTicks === "blue" ? "✓✓" : "✓"}</span>`;
+      const color = !state.settings.readReceipts
+        ? "#8696a0"
+        : (msgTicks === "blue" ? "#53bdeb" : "#8696a0");
+      return `
+        <svg class="ticks-svg" width="16" height="11" viewBox="0 0 16 11" fill="none">
+          <path d="M1.2 5.9L3.9 8.6L9.4 2.4" stroke="${color}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5.6 5.9L8.3 8.6L13.8 2.4" stroke="${color}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
     }
 
     function syncSettingsUI() {
@@ -2750,6 +2790,16 @@
           return `<div class="date-chip">${m.text}</div>`;
         }
         const isOut = m.from === "me";
+        let quoteHtml = "";
+        if (m.quoteText) {
+          quoteHtml = `
+            <div class="quote-box">
+              <div class="quote-author">${m.quoteAuthor || ""}</div>
+              <div class="quote-text">${m.quoteText}</div>
+            </div>
+          `;
+        }
+
         let bodyHtml = "";
         if (m.deleted) {
           bodyHtml = `<div class="msg-deleted"><span>🚫</span><span>${m.text}</span></div>`;
@@ -2766,11 +2816,12 @@
         } else if (m.kind === "card") {
           bodyHtml = `<div class="msg-card-box">${m.cardTitle ? `<div style="font-weight:700;">${m.cardTitle}</div>` : ""}<div>${m.text}</div></div>`;
         } else {
-          bodyHtml = `<div>${m.text}</div>`;
+          bodyHtml = `<span>${m.text}</span>`;
         }
 
         return `
           <div class="msg-bubble ${isOut ? "msg-out" : "msg-in"}">
+            ${quoteHtml}
             ${bodyHtml}
             <div class="msg-meta">
               <span>${m.time || ""}</span>
@@ -3249,7 +3300,7 @@
         blocked: false,
         muted: "غير مكتوم",
         disappearing: "إيقاف",
-        theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
+        theme: { bg: "#efeae2", out: "#e7ffdb", wallpaperUrl: "" },
         ticks: "",
         snippet: "تم إنشاء المجموعة",
         messages: [{ id: Date.now(), from: "them", text: `مرحباً بك في ${title.trim()}`, time: nowTimeStr() }]
@@ -3348,7 +3399,7 @@
     function resetChatTheme() {
       const chat = state.chats.find((c) => c.id === state.activeChatId);
       if (!chat) return;
-      chat.theme = { presetId: "default", bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" };
+      chat.theme = { presetId: "default", bg: "#efeae2", out: "#e7ffdb", wallpaperUrl: "" };
       saveState();
       applyChatThemeToRoom(chat);
       openChatThemeScreen();
@@ -3497,7 +3548,7 @@
         blocked: false,
         muted: "غير مكتوم",
         disappearing: "إيقاف",
-        theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
+        theme: { bg: "#efeae2", out: "#e7ffdb", wallpaperUrl: "" },
         ticks: "",
         snippet: isCommunity ? "تم إنشاء المجتمع" : "تم إنشاء المجموعة",
         messages: [{ id: Date.now(), from: "them", text: `مرحباً بك في ${title.trim()}`, time: nowTimeStr() }]
@@ -3607,7 +3658,7 @@
           blocked: false,
           muted: "غير مكتوم",
           disappearing: "إيقاف",
-          theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
+          theme: { bg: "#efeae2", out: "#e7ffdb", wallpaperUrl: "" },
           ticks: "",
           snippet: c.sub || "بدء محادثة",
           messages: []
