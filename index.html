@@ -341,12 +341,6 @@
       overflow: hidden;
     }
 
-    .avatar-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
     .chat-main {
       flex: 1;
       min-width: 0;
@@ -500,12 +494,12 @@
       position: fixed;
       top: 52px;
       left: 14px;
-      width: 230px;
+      width: 245px;
       background: var(--bg);
       border-radius: 12px;
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
       padding: 6px 0;
-      z-index: 40;
+      z-index: 45;
       display: none;
       border: 1px solid var(--border);
     }
@@ -524,7 +518,9 @@
       font-size: 14px;
       color: var(--text);
       cursor: pointer;
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .dropdown-item:hover {
@@ -567,6 +563,32 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .inchat-search-bar {
+      display: none;
+      padding: 6px 10px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .inchat-search-bar.open {
+      display: flex;
+    }
+
+    .inchat-search-bar input {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: var(--font);
+      font-size: 13.5px;
+      outline: none;
     }
 
     .chat-messages {
@@ -672,6 +694,7 @@
       padding: 8px 10px;
       margin-bottom: 4px;
       font-size: 13px;
+      white-space: pre-line;
     }
 
     .msg-deleted {
@@ -692,13 +715,26 @@
       margin-top: 3px;
     }
 
-    /* Composer always visible and unclipped */
     .composer-wrap {
       padding: 6px 8px 8px;
       background: var(--chat-bg);
       flex-shrink: 0;
       width: 100%;
       z-index: 12;
+    }
+
+    .blocked-banner {
+      background: var(--bubble-in);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .composer-row {
@@ -772,13 +808,14 @@
       display: flex;
     }
 
+    /* Attachment sheet matching circled 3-column colorful icon style */
     .attach-sheet {
       display: none;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 14px 10px;
       background: var(--bubble-in);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 18px;
+      padding: 16px 12px;
       margin-top: 8px;
       box-shadow: var(--shadow);
     }
@@ -795,24 +832,24 @@
       align-items: center;
       gap: 6px;
       font-family: var(--font);
-      font-size: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
       color: var(--text);
       cursor: pointer;
     }
 
     .attach-icon {
-      width: 46px;
-      height: 46px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background: var(--surface);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      border: 1px solid var(--border);
+      font-size: 22px;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
 
-    /* Emoji / GIF / Sticker Tray */
     .picker-tray {
       display: none;
       flex-direction: column;
@@ -860,10 +897,6 @@
       cursor: pointer;
       padding: 4px;
       border-radius: 8px;
-    }
-
-    .emoji-btn:hover {
-      background: var(--surface);
     }
 
     .sticker-tile {
@@ -915,19 +948,19 @@
       text-align: center;
     }
 
-    /* Call Screen Overlay */
+    /* Call Screen matching circled top & bottom controls */
     .call-screen {
       position: fixed;
       inset: 0;
       max-width: 480px;
       margin: 0 auto;
-      background: #0b141a;
+      background: #101d24;
       color: #fff;
       z-index: 70;
       display: none;
       flex-direction: column;
       justify-content: space-between;
-      padding: 18px 16px 26px;
+      padding: 16px 14px 24px;
       overflow: hidden;
     }
 
@@ -949,6 +982,30 @@
       display: block;
     }
 
+    .call-top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .call-round-top-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     .call-content {
       position: relative;
       z-index: 2;
@@ -956,33 +1013,31 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-top: 12px;
     }
 
     .call-big-avatar {
-      width: 112px;
-      height: 112px;
+      width: 116px;
+      height: 116px;
       border-radius: 50%;
-      background: #202c33;
+      background: #223038;
       color: #fff;
-      font-size: 40px;
+      font-size: 42px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 28px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .call-controls {
       position: relative;
       z-index: 2;
-      background: rgba(24, 34, 41, 0.92);
-      border-radius: 22px;
-      padding: 16px 12px;
+      background: rgba(24, 34, 41, 0.95);
+      border-radius: 24px;
+      padding: 18px 12px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 10px;
     }
 
     .call-btn {
@@ -992,21 +1047,21 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-family: var(--font);
-      font-size: 12px;
+      font-size: 12.5px;
       cursor: pointer;
     }
 
     .call-circle {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 21px;
     }
 
     .call-circle.active-state {
@@ -1017,6 +1072,45 @@
     .call-circle.end {
       background: #ea4335;
       color: #fff;
+    }
+
+    /* Theme Grid Cards */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 0 14px 14px;
+    }
+
+    .theme-card {
+      border-radius: 14px;
+      height: 116px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      border: 2px solid transparent;
+      position: relative;
+    }
+
+    .theme-card.selected {
+      border-color: var(--green-bright);
+    }
+
+    .theme-bubble-top {
+      width: 72%;
+      height: 22px;
+      border-radius: 8px;
+      background: #ffffff;
+      align-self: flex-start;
+    }
+
+    .theme-bubble-bot {
+      width: 72%;
+      height: 22px;
+      border-radius: 8px;
+      align-self: flex-end;
     }
 
     .section-heading {
@@ -1236,7 +1330,7 @@
       padding: 9px 16px;
       border-radius: 999px;
       font-size: 13px;
-      z-index: 90;
+      z-index: 95;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
@@ -1250,10 +1344,10 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Hidden Media File Inputs -->
     <input id="chatMediaInput" type="file" accept="image/*,video/*" style="display:none;" onchange="handleChatMediaFile(event)" />
     <input id="chatDocInput" type="file" style="display:none;" onchange="handleChatDocFile(event)" />
     <input id="stickerImageInput" type="file" accept="image/*" style="display:none;" onchange="handleCustomStickerImage(event)" />
+    <input id="customWallpaperInput" type="file" accept="image/*" style="display:none;" onchange="handleCustomWallpaperFile(event)" />
 
     <!-- MAIN SCREEN -->
     <div id="mainScreen" class="screen active">
@@ -1372,9 +1466,9 @@
       </div>
     </div>
 
-    <!-- THREE DOT MENU -->
+    <!-- MAIN THREE DOT MENU -->
     <div id="dropdownMenu" class="dropdown-menu">
-      <button class="dropdown-item" onclick="closeDropdown(); createNewGroupOrCommunity(false)">مجموعة جديدة</button>
+      <button class="dropdown-item" onclick="closeDropdown(); openGroupPickerModal()">مجموعة جديدة</button>
       <button class="dropdown-item" onclick="closeDropdown(); createNewGroupOrCommunity(true)">مجتمع جديد</button>
       <button class="dropdown-item" onclick="closeDropdown(); showToast('قوائم الرسائل الجماعية')">قوائم الرسائل الجماعية</button>
       <button class="dropdown-item" onclick="closeDropdown(); showToast('الأجهزة المرتبطة')">الأجهزة المرتبطة</button>
@@ -1385,7 +1479,7 @@
       <button class="dropdown-item" onclick="closeDropdown(); openSubScreen('settingsScreen')">الإعدادات</button>
     </div>
 
-    <!-- CONTACTS SCREEN -->
+    <!-- CONTACTS / GROUP PICKER SCREEN -->
     <div id="contactsScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right" onclick="showScreen('mainScreen')">
@@ -1393,16 +1487,13 @@
             <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
           <div>
-            <div class="sub-title">تحديد جهة اتصال</div>
+            <div class="sub-title" id="contactsScreenTitle">تحديد جهة اتصال</div>
             <div class="sub-subtitle" id="contactsCountLabel">5 جهات اتصال</div>
           </div>
         </div>
         <div class="top-actions">
           <button class="icon-btn" onclick="toggleContactSearch()">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          </button>
-          <button class="icon-btn" onclick="showToast('خيارات جهات الاتصال')">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg>
           </button>
         </div>
       </div>
@@ -1411,6 +1502,11 @@
         <div class="search-box">
           <input id="contactSearchInput" type="text" placeholder="ابحث بالاسم أو الرقم..." oninput="renderContacts()" />
         </div>
+      </div>
+
+      <div id="groupSelectionBar" style="display:none;padding:8px 14px;background:var(--green-tint);align-items:center;justify-content:space-between;gap:8px;">
+        <span id="selectedGroupCount" style="font-size:13px;font-weight:700;color:var(--green-dark);">تم تحديد 0</span>
+        <button class="chip active" onclick="confirmCreateGroupFromSelection()">إنشاء المجموعة ✓</button>
       </div>
 
       <div class="scroll-area" id="contactsList"></div>
@@ -1443,66 +1539,187 @@
         </div>
       </div>
 
+      <!-- In-chat search bar -->
+      <div id="inChatSearchBar" class="inchat-search-bar">
+        <input id="inChatSearchInput" type="text" placeholder="ابحث في هذه الدردشة..." oninput="renderActiveChatMessages()" />
+        <button class="icon-btn" style="width:32px;height:32px;font-size:15px;" onclick="closeInChatSearch()">✕</button>
+      </div>
+
+      <!-- Chat Room Three-Dot Menu matching video_1.mp4 -->
       <div id="chatRoomMenu" class="dropdown-menu" style="left:10px;top:56px;">
-        <button class="dropdown-item" onclick="closeChatRoomMenu(); openContactProfileScreen()">معلومات جهة الاتصال</button>
-        <button class="dropdown-item" onclick="closeChatRoomMenu(); clearCurrentChat()">مسح محتوى الدردشة</button>
-        <button class="dropdown-item" onclick="closeChatRoomMenu(); showScreen('mainScreen')">إغلاق الدردشة</button>
+        <button class="dropdown-item" onclick="closeChatRoomMenu(); openGroupPickerModal()">مجموعة جديدة</button>
+        <button class="dropdown-item" onclick="closeChatRoomMenu(); openContactProfileScreen()">عرض جهة الاتصال</button>
+        <button class="dropdown-item" onclick="closeChatRoomMenu(); openInChatSearch()">بحث</button>
+        <button class="dropdown-item" onclick="closeChatRoomMenu(); openMediaLinksDocsScreen()">وسائط وروابط ومستندات</button>
+        <button class="dropdown-item" onclick="closeChatRoomMenu(); openMutePrompt()">كتم الإشعارات</button>
+        <button class="dropdown-item" onclick="closeChatRoomMenu(); openSubScreen('disappearingScreen')">الرسائل ذاتية الاختفاء</button>
+        <button class="dropdown-item" onclick="closeChatRoomMenu(); openChatThemeScreen()">سمة الدردشة</button>
+        <button class="dropdown-item" onclick="toggleMoreSubmenu(event)"><span>المزيد</span><span>▸</span></button>
+      </div>
+
+      <!-- Submenu for "المزيد" matching video_1.mp4 -->
+      <div id="chatMoreSubmenu" class="dropdown-menu" style="left:18px;top:96px;z-index:50;">
+        <button class="dropdown-item" onclick="closeAllMenus(); reportActiveContact()">إبلاغ</button>
+        <button class="dropdown-item" id="blockMenuBtn" onclick="closeAllMenus(); toggleBlockActiveContact()">حظر</button>
+        <button class="dropdown-item" onclick="closeAllMenus(); clearCurrentChat()">مسح محتوى الدردشة</button>
+        <button class="dropdown-item" onclick="closeAllMenus(); exportChatTranscript()">نقل الدردشة</button>
+        <button class="dropdown-item" onclick="closeAllMenus(); addChatShortcutToHome()">إضافة اختصار</button>
+        <button class="dropdown-item" onclick="closeAllMenus(); toggleFavoriteActiveChat()">إضافة إلى القائمة</button>
       </div>
 
       <div class="chat-messages" id="chatMessages"></div>
 
       <!-- Bottom Composer -->
-      <div class="composer-wrap">
-        <div id="voiceBar" class="voice-bar">
-          <button class="icon-btn" style="color:var(--danger);" onclick="cancelVoice()">🗑️</button>
-          <span id="voiceTimer" style="font-weight:700;font-size:14px;">00:00</span>
-          <button class="chip active" onclick="togglePauseVoice()">إيقاف مؤقت</button>
-          <button class="mic-fab" style="width:38px;height:38px;font-size:16px;" onclick="sendVoice()">➤</button>
+      <div class="composer-wrap" id="chatComposerWrap">
+        <div id="blockedBanner" class="blocked-banner" style="display:none;">
+          <span>لقد قمت بحظر هذه جهة الاتصال.</span>
+          <button class="chip active" onclick="toggleBlockActiveContact()">إلغاء الحظر</button>
         </div>
 
-        <div class="composer-row">
-          <div class="input-pill">
-            <button class="icon-btn" style="width:34px;height:34px;" title="الملصقات والرموز" onclick="togglePickerTray('emoji')">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-            </button>
-            <input id="msgInput" type="text" placeholder="مراسلة" oninput="updateMicSendIcon()" onkeydown="handleComposerKey(event)" />
-            <button class="icon-btn" style="width:34px;height:34px;" title="إرفاق" onclick="toggleAttachSheet()">
-              <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-            </button>
-            <button class="icon-btn" style="width:34px;height:34px;" title="الكاميرا" onclick="triggerGalleryOrCamera()">
-              <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            </button>
+        <div id="normalComposerArea">
+          <div id="voiceBar" class="voice-bar">
+            <button class="icon-btn" style="color:var(--danger);" onclick="cancelVoice()">🗑️</button>
+            <span id="voiceTimer" style="font-weight:700;font-size:14px;">00:00</span>
+            <button class="chip active" onclick="togglePauseVoice()">إيقاف مؤقت</button>
+            <button class="mic-fab" style="width:38px;height:38px;font-size:16px;" onclick="sendVoice()">➤</button>
           </div>
 
-          <button id="micOrSendBtn" class="mic-fab" title="تسجيل صوتي / إرسال" onclick="handleMicOrSend()">
-            <svg id="micIconSvg" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.92V21H8a1 1 0 0 0 0 2h8a1 1 0 0 0 0-2h-3v-3.08A7 7 0 0 0 19 11z"/></svg>
-          </button>
-        </div>
-
-        <!-- Emoji / GIF / Stickers Tray -->
-        <div id="pickerTray" class="picker-tray">
-          <div class="picker-tabs">
-            <div style="display:flex;gap:6px;">
-              <button id="ptabEmoji" class="chip active" onclick="switchPickerTab('emoji')">😊 إيموجي</button>
-              <button id="ptabGif" class="chip" onclick="switchPickerTab('gif')">GIF</button>
-              <button id="ptabSticker" class="chip" onclick="switchPickerTab('sticker')">🏷️ ملصقات</button>
+          <div class="composer-row">
+            <div class="input-pill">
+              <button class="icon-btn" style="width:34px;height:34px;" title="الملصقات والرموز" onclick="togglePickerTray('emoji')">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              </button>
+              <input id="msgInput" type="text" placeholder="مراسلة" oninput="updateMicSendIcon()" onkeydown="handleComposerKey(event)" />
+              <button class="icon-btn" style="width:34px;height:34px;" title="إرفاق" onclick="toggleAttachSheet()">
+                <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              </button>
+              <button class="icon-btn" style="width:34px;height:34px;" title="الكاميرا" onclick="triggerGalleryOrCamera()">
+                <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </button>
             </div>
-            <button class="chip active" onclick="openSaveStickerPrompt()">+ حفظ ملصق</button>
+
+            <button id="micOrSendBtn" class="mic-fab" title="تسجيل صوتي / إرسال" onclick="handleMicOrSend()">
+              <svg id="micIconSvg" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.92V21H8a1 1 0 0 0 0 2h8a1 1 0 0 0 0-2h-3v-3.08A7 7 0 0 0 19 11z"/></svg>
+            </button>
           </div>
-          <div id="pickerBody" class="picker-body"></div>
+
+          <div id="pickerTray" class="picker-tray">
+            <div class="picker-tabs">
+              <div style="display:flex;gap:6px;">
+                <button id="ptabEmoji" class="chip active" onclick="switchPickerTab('emoji')">😊 إيموجي</button>
+                <button id="ptabGif" class="chip" onclick="switchPickerTab('gif')">GIF</button>
+                <button id="ptabSticker" class="chip" onclick="switchPickerTab('sticker')">🏷️ ملصقات</button>
+              </div>
+              <button class="chip active" onclick="openSaveStickerPrompt()">+ حفظ ملصق</button>
+            </div>
+            <div id="pickerBody" class="picker-body"></div>
+          </div>
+
+          <!-- Attachment Sheet matching circled colorful circular icons -->
+          <div id="attachSheet" class="attach-sheet">
+            <button class="attach-item" onclick="document.getElementById('chatDocInput').click()">
+              <div class="attach-icon" style="background:#5c6bc0;">📄</div>
+              <span>مستند</span>
+            </button>
+            <button class="attach-item" onclick="triggerGalleryOrCamera()">
+              <div class="attach-icon" style="background:#ec407a;">📷</div>
+              <span>الكاميرا</span>
+            </button>
+            <button class="attach-item" onclick="triggerGalleryOrCamera()">
+              <div class="attach-icon" style="background:#ab47bc;">🖼️</div>
+              <span>المعرض</span>
+            </button>
+            <button class="attach-item" onclick="sendLocationMessage()">
+              <div class="attach-icon" style="background:#26a69a;">📍</div>
+              <span>الموقع</span>
+            </button>
+            <button class="attach-item" onclick="sendContactCardMessage()">
+              <div class="attach-icon" style="background:#29b6f6;">👤</div>
+              <span>جهة اتصال</span>
+            </button>
+            <button class="attach-item" onclick="sendPollMessage()">
+              <div class="attach-icon" style="background:#ffa726;">📊</div>
+              <span>استطلاع رأي</span>
+            </button>
+            <button class="attach-item" onclick="sendEventMessage()">
+              <div class="attach-icon" style="background:#ef5350;">📅</div>
+              <span>مناسبة</span>
+            </button>
+            <button class="attach-item" onclick="togglePickerTray('sticker')">
+              <div class="attach-icon" style="background:#66bb6a;">🏷️</div>
+              <span>الملصقات</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT THEME SCREEN (from video_1.mp4) -->
+    <div id="chatThemeScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right" onclick="showScreen('chatRoomScreen')">
+          <button class="icon-btn" onclick="event.stopPropagation(); showScreen('chatRoomScreen')">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <div class="sub-title">سمة الدردشة</div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" title="إعادة تعيين السمة" onclick="resetChatTheme()">↺</button>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding-top:12px;">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px 12px;">
+          <button class="attach-item" onclick="showToast('تم اختيار نمط الفقاعة')"><div class="attach-icon" style="background:var(--surface);color:var(--text);border:1px solid var(--border);">💬</div><span>فقاعة الدردشة</span></button>
+          <button class="attach-item" onclick="document.getElementById('customWallpaperInput').click()"><div class="attach-icon" style="background:var(--surface);color:var(--text);border:1px solid var(--border);">🖼️</div><span>خلفية الشاشة</span></button>
+          <button class="attach-item" onclick="applyAiThemePreset()"><div class="attach-icon" style="background:var(--surface);color:var(--text);border:1px solid var(--border);">✨</div><span>الذكاء الاصطناعي</span></button>
         </div>
 
-        <!-- Attachments Sheet -->
-        <div id="attachSheet" class="attach-sheet">
-          <button class="attach-item" onclick="document.getElementById('chatDocInput').click()"><div class="attach-icon">📄</div><span>مستند</span></button>
-          <button class="attach-item" onclick="triggerGalleryOrCamera()"><div class="attach-icon">🖼️</div><span>المعرض</span></button>
-          <button class="attach-item" onclick="triggerGalleryOrCamera()"><div class="attach-icon">📷</div><span>الكاميرا</span></button>
-          <button class="attach-item" onclick="sendLocationMessage()"><div class="attach-icon">📍</div><span>الموقع</span></button>
-          <button class="attach-item" onclick="sendContactCardMessage()"><div class="attach-icon">👤</div><span>جهة اتصال</span></button>
-          <button class="attach-item" onclick="sendPollMessage()"><div class="attach-icon">📊</div><span>استطلاع رأي</span></button>
-          <button class="attach-item" onclick="sendEventMessage()"><div class="attach-icon">📅</div><span>مناسبة</span></button>
-          <button class="attach-item" onclick="togglePickerTray('sticker')"><div class="attach-icon">🏷️</div><span>الملصقات</span></button>
+        <div class="section-heading"><span>مميزة</span></div>
+        <div class="theme-grid" id="featuredThemesGrid"></div>
+
+        <div class="section-heading"><span>الطبيعة</span></div>
+        <div class="theme-grid" id="natureThemesGrid"></div>
+      </div>
+    </div>
+
+    <!-- MEDIA, LINKS & DOCS SCREEN (from video_1.mp4) -->
+    <div id="mediaDocsScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right" onclick="showScreen('chatRoomScreen')">
+          <button class="icon-btn" onclick="event.stopPropagation(); showScreen('chatRoomScreen')">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <div class="sub-title" id="mediaDocsTitle">جميع الوسائط</div>
         </div>
+      </div>
+
+      <div class="filter-chips">
+        <button class="chip active" onclick="renderMediaDocsTab('all', this)">الكل</button>
+        <button class="chip" onclick="renderMediaDocsTab('media', this)">الصور والفيديو</button>
+        <button class="chip" onclick="renderMediaDocsTab('docs', this)">مستندات</button>
+        <button class="chip" onclick="renderMediaDocsTab('links', this)">روابط</button>
+      </div>
+
+      <div class="scroll-area" id="mediaDocsList" style="padding:10px 14px;"></div>
+    </div>
+
+    <!-- DISAPPEARING MESSAGES SCREEN (from video_1.mp4) -->
+    <div id="disappearingScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right" onclick="showScreen('chatRoomScreen')">
+          <button class="icon-btn" onclick="event.stopPropagation(); showScreen('chatRoomScreen')">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <div class="sub-title">الرسائل ذاتية الاختفاء</div>
+        </div>
+      </div>
+      <div class="scroll-area" style="padding:14px;">
+        <div style="text-align:center;color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:18px;">
+          إخفاء الرسائل في هذه الدردشة. ستختفي الرسائل الجديدة في هذه الدردشة لدى الجميع بعد المدة المحددة، ما لم يتم الاحتفاظ بها.
+        </div>
+        <div class="section-heading" style="padding-right:0;"><span>مؤقت الرسائل</span></div>
+        <div id="disappearingOptionsList"></div>
       </div>
     </div>
 
@@ -1541,12 +1758,20 @@
           <span>✏️</span>
         </div>
 
-        <div class="setting-row">
+        <div class="setting-row" onclick="toggleBlockActiveContact()">
           <div>
-            <div class="setting-title">التشفير</div>
-            <div class="setting-sub">الرسائل والمكالمات مشفّرة تماماً بين الطرفين.</div>
+            <div class="setting-title" style="color:var(--danger);" id="profileBlockTitle">حظر جهة الاتصال</div>
+            <div class="setting-sub">منع الرسائل والمكالمات من هذا الحساب</div>
           </div>
-          <span>🔒</span>
+          <span>🚫</span>
+        </div>
+
+        <div class="setting-row" onclick="reportActiveContact()">
+          <div>
+            <div class="setting-title" style="color:var(--danger);">إبلاغ عن جهة الاتصال</div>
+            <div class="setting-sub">إرسال بلاغ وحذف محتوى الدردشة</div>
+          </div>
+          <span>⚠️</span>
         </div>
 
         <div class="section-heading"><span>الوسائط والملفات في الدردشة</span></div>
@@ -1564,10 +1789,10 @@
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 16px;">
-        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('حالة صوتية 🎤')"><div class="attach-icon" style="background:#263036;border-color:#35424a;">🎤</div><span>صوتية</span></button>
-        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مخطط منظم 📋')"><div class="attach-icon" style="background:#263036;border-color:#35424a;">📋</div><span>مخطط</span></button>
-        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مقطع صوتي / موسيقى 🎵')"><div class="attach-icon" style="background:#263036;border-color:#35424a;">🎵</div><span>موسيقى</span></button>
-        <button class="attach-item" style="color:#fff;" onclick="document.getElementById('statusTextInput').focus()"><div class="attach-icon" style="background:#263036;border-color:#35424a;">T</div><span>نص</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('حالة صوتية 🎤')"><div class="attach-icon" style="background:#263036;">🎤</div><span>صوتية</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مخطط منظم 📋')"><div class="attach-icon" style="background:#263036;">📋</div><span>مخطط</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مقطع صوتي / موسيقى 🎵')"><div class="attach-icon" style="background:#263036;">🎵</div><span>موسيقى</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="document.getElementById('statusTextInput').focus()"><div class="attach-icon" style="background:#263036;">T</div><span>نص</span></button>
       </div>
 
       <div style="padding:8px 14px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;">
@@ -1774,27 +1999,27 @@
       </div>
     </div>
 
-    <!-- CALL SCREEN OVERLAY -->
+    <!-- CALL SCREEN OVERLAY (matching circled top & bottom layout) -->
     <div id="callScreen" class="call-screen">
       <video id="callCameraVideo" class="call-video-bg" autoplay playsinline muted></video>
 
-      <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;">
-        <button class="icon-btn" style="color:#fff;" onclick="endActiveCall()">↙</button>
+      <div class="call-top-bar">
+        <button class="call-round-top-btn" title="تصغير / رجوع" onclick="minimizeCallOverlay()">↙</button>
         <div style="text-align:center;">
           <div id="callPeerName" style="font-size:19px;font-weight:700;">مروى</div>
           <div style="font-size:11.5px;color:#cfd6da;">🔒 مشفّرة تماماً بين الطرفين</div>
         </div>
-        <button class="icon-btn" style="color:#fff;" onclick="switchCallCamera()">🔄</button>
+        <button class="call-round-top-btn" title="إضافة مشارك / تبديل" onclick="switchCallCamera()">👤+</button>
       </div>
 
       <div class="call-content" id="callCenterInfo">
         <div class="call-big-avatar" id="callBigAvatar">م</div>
-        <div id="callStatusLabel" style="margin-top:16px;font-size:15px;color:#e9edef;">جار الاتصال...</div>
+        <div id="callStatusLabel" style="margin-top:14px;font-size:15px;color:#e9edef;">جار الاتصال...</div>
         <div id="callTimerLabel" style="margin-top:4px;font-size:13px;color:#25d366;">00:00</div>
       </div>
 
       <div class="call-controls">
-        <button class="call-btn" onclick="toggleCallSpeaker(this)">
+        <button class="call-btn" onclick="toggleCallSpeaker()">
           <div class="call-circle" id="callSpeakerCircle">🔊</div>
           <span>السماعة</span>
         </button>
@@ -1802,13 +2027,21 @@
           <div class="call-circle" id="callVideoCircle">📹</div>
           <span>فيديو</span>
         </button>
-        <button class="call-btn" onclick="toggleCallMute(this)">
+        <button class="call-btn" onclick="toggleCallMute()">
           <div class="call-circle" id="callMuteCircle">🎙️</div>
           <span>كتم</span>
         </button>
         <button class="call-btn" onclick="endActiveCall()">
           <div class="call-circle end">📞</div>
-          <span>إنهاء</span>
+          <span>إنهاء المكالمة</span>
+        </button>
+        <button class="call-btn" onclick="showToast('مشاركة الشاشة غير مدعومة في هذا المتصفح')">
+          <div class="call-circle">⬆️</div>
+          <span>المشاركة</span>
+        </button>
+        <button class="call-btn" onclick="showToast('خيارات المكالمة')">
+          <div class="call-circle">•••</div>
+          <span>المزيد</span>
         </button>
       </div>
     </div>
@@ -1848,7 +2081,7 @@
 
   <script>
     const FIREBASE_CONFIG = null;
-    const STORAGE_KEY = "whatsapp_replica_youssef_v4";
+    const STORAGE_KEY = "whatsapp_replica_youssef_v5";
 
     const EMOJI_LIST = [
       "😊","😂","🤣","❤️","😍","🥰","😘","👍","🙏","🔥","✨","🎉",
@@ -1861,6 +2094,18 @@
       { label: "ضحكة قوية 😂🔥", text: "GIF: ضحكة قوية 😂🔥" },
       { label: "قلب نابض ❤️💖", text: "GIF: قلب نابض ❤️💖" },
       { label: "بالتوفيق 🚀👏", text: "GIF: بالتوفيق 🚀👏" }
+    ];
+
+    const FEATURED_THEMES = [
+      { id: "default", name: "افتراضي", bg: "#efeae2", out: "#d9fdd3", cardBg: "#e9e5de" },
+      { id: "sage", name: "أخضر هادئ", bg: "#e6efe9", out: "#c8f2d4", cardBg: "#d8eadf" },
+      { id: "warm", name: "رملي دافئ", bg: "#f3eadf", out: "#ffe2bd", cardBg: "#e8d7c3" }
+    ];
+
+    const NATURE_THEMES = [
+      { id: "ocean", name: "أزرق بحري", bg: "#e3f2fd", out: "#b3e5fc", cardBg: "#bbdefb" },
+      { id: "sunset", name: "غروب", bg: "#fbe9e7", out: "#ffccbc", cardBg: "#ffccbc" },
+      { id: "forest", name: "غابة", bg: "#e8f5e9", out: "#c8e6c9", cardBg: "#a5d6a7" }
     ];
 
     const defaultState = {
@@ -1907,6 +2152,10 @@
           unread: 0,
           fav: true,
           isGroup: false,
+          blocked: false,
+          muted: "غير مكتوم",
+          disappearing: "إيقاف",
+          theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
           ticks: "",
           snippet: "لقد حذفت أنت هذه الرسالة",
           showEncryptionNotice: true,
@@ -1925,6 +2174,10 @@
           unread: 0,
           fav: true,
           isGroup: false,
+          blocked: false,
+          muted: "غير مكتوم",
+          disappearing: "إيقاف",
+          theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
           ticks: "blue",
           snippet: "يعني اثنين صح أزرق مقروءه",
           messages: [
@@ -1942,6 +2195,10 @@
           unread: 1,
           fav: false,
           isGroup: false,
+          blocked: false,
+          muted: "غير مكتوم",
+          disappearing: "إيقاف",
+          theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
           ticks: "",
           snippet: "جديد: خطط لمناسبتك القادمة مباشرة عبر و...",
           messages: [
@@ -1957,6 +2214,10 @@
           unread: 1,
           fav: false,
           isGroup: true,
+          blocked: false,
+          muted: "غير مكتوم",
+          disappearing: "إيقاف",
+          theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
           ticks: "",
           snippet: "أهلاً بالجميع 👋",
           messages: [
@@ -1994,6 +2255,8 @@
     let recordedChunks = [];
     let draftMedia = { type: "", url: "" };
     let pickerTab = "emoji";
+    let groupSelectMode = false;
+    let selectedGroupIds = new Set();
 
     // Call state
     let callTimerInterval = null;
@@ -2036,44 +2299,55 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 1900);
+      el._t = setTimeout(() => el.classList.remove("show"), 1950);
     }
 
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
-      closeDropdown();
-      closeChatRoomMenu();
+      closeAllMenus();
     }
 
     function openSubScreen(id) {
       syncSettingsUI();
+      if (id === "disappearingScreen") renderDisappearingOptions();
       showScreen(id);
     }
 
     function toggleDropdown(e) {
       e.stopPropagation();
-      closeChatRoomMenu();
+      closeChatMenus();
       document.getElementById("dropdownMenu").classList.toggle("open");
+    }
+
+    function toggleChatRoomMenu(e) {
+      e.stopPropagation();
+      closeDropdown();
+      document.getElementById("chatMoreSubmenu").classList.remove("open");
+      document.getElementById("chatRoomMenu").classList.toggle("open");
+    }
+
+    function toggleMoreSubmenu(e) {
+      e.stopPropagation();
+      document.getElementById("chatMoreSubmenu").classList.toggle("open");
     }
 
     function closeDropdown() {
       document.getElementById("dropdownMenu").classList.remove("open");
     }
 
-    function toggleChatRoomMenu(e) {
-      e.stopPropagation();
-      closeDropdown();
-      document.getElementById("chatRoomMenu").classList.toggle("open");
+    function closeChatMenus() {
+      document.getElementById("chatRoomMenu").classList.remove("open");
+      document.getElementById("chatMoreSubmenu").classList.remove("open");
     }
 
-    function closeChatRoomMenu() {
-      document.getElementById("chatRoomMenu").classList.remove("open");
+    function closeAllMenus() {
+      closeDropdown();
+      closeChatMenus();
     }
 
     document.addEventListener("click", () => {
-      closeDropdown();
-      closeChatRoomMenu();
+      closeAllMenus();
     });
 
     function switchTab(tab, btn) {
@@ -2096,6 +2370,29 @@
       document.body.classList.toggle("dark", !!state.settings.darkMode);
       const sizeMap = { "صغير": "13.5px", "متوسط": "14.5px", "كبير": "16.5px" };
       document.documentElement.style.setProperty("--chat-font-size", sizeMap[state.settings.fontSize] || "14.5px");
+    }
+
+    function applyChatThemeToRoom(chat) {
+      const msgBox = document.getElementById("chatMessages");
+      const compWrap = document.getElementById("chatComposerWrap");
+      if (!msgBox || !compWrap || !chat) return;
+      const th = chat.theme || { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" };
+      if (!state.settings.darkMode) {
+        msgBox.style.backgroundColor = th.bg || "#efeae2";
+        compWrap.style.backgroundColor = th.bg || "#efeae2";
+      } else {
+        msgBox.style.backgroundColor = "";
+        compWrap.style.backgroundColor = "";
+      }
+      if (th.wallpaperUrl) {
+        msgBox.style.backgroundImage = `url("${th.wallpaperUrl}")`;
+        msgBox.style.backgroundSize = "cover";
+        msgBox.style.backgroundPosition = "center";
+      } else {
+        msgBox.style.backgroundImage = "";
+        msgBox.style.backgroundSize = "";
+      }
+      document.documentElement.style.setProperty("--green-soft", state.settings.darkMode ? "#005c4b" : (th.out || "#d9fdd3"));
     }
 
     function renderTicksHtml(isOut, msgTicks) {
@@ -2189,6 +2486,8 @@
       state.settings.darkMode = !state.settings.darkMode;
       saveState();
       syncSettingsUI();
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (chat) applyChatThemeToRoom(chat);
       showToast(state.settings.darkMode ? "تم تفعيل الوضع الداكن" : "تم تفعيل الوضع الفاتح");
     }
 
@@ -2350,7 +2649,7 @@
           <div class="avatar-circle">${c.name.trim()[0]}</div>
           <div class="chat-main">
             <div class="chat-top">
-              <div class="chat-name">${c.name}</div>
+              <div class="chat-name">${c.name} ${c.blocked ? "🚫" : ""}</div>
               <div class="chat-time ${c.unread ? "unread" : ""}">${c.time}</div>
             </div>
             <div class="chat-sub">
@@ -2376,25 +2675,61 @@
 
       document.getElementById("roomAvatar").textContent = chat.name.trim()[0];
       document.getElementById("roomTitle").textContent = chat.name;
-      document.getElementById("roomSub").textContent = chat.lastSeen || "متصل";
+      document.getElementById("roomSub").textContent = chat.blocked ? "محظور" : (chat.lastSeen || "متصل");
       document.getElementById("pickerTray").classList.remove("open");
       document.getElementById("attachSheet").classList.remove("open");
+      closeInChatSearch();
+      syncBlockComposer(chat);
+      applyChatThemeToRoom(chat);
       renderMessages(chat);
       updateMicSendIcon();
       showScreen("chatRoomScreen");
     }
 
+    function syncBlockComposer(chat) {
+      const blocked = !!chat.blocked;
+      document.getElementById("blockedBanner").style.display = blocked ? "flex" : "none";
+      document.getElementById("normalComposerArea").style.display = blocked ? "none" : "block";
+      document.getElementById("blockMenuBtn").textContent = blocked ? "إلغاء الحظر" : "حظر";
+    }
+
+    function openInChatSearch() {
+      const bar = document.getElementById("inChatSearchBar");
+      bar.classList.add("open");
+      document.getElementById("inChatSearchInput").focus();
+    }
+
+    function closeInChatSearch() {
+      const bar = document.getElementById("inChatSearchBar");
+      const inp = document.getElementById("inChatSearchInput");
+      if (inp) inp.value = "";
+      if (bar) bar.classList.remove("open");
+      renderActiveChatMessages();
+    }
+
+    function renderActiveChatMessages() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (chat) renderMessages(chat);
+    }
+
     function renderMessages(chat) {
       const box = document.getElementById("chatMessages");
+      const filterQ = (document.getElementById("inChatSearchInput")?.value || "").trim().toLowerCase();
       let html = "";
-      if (chat.showEncryptionNotice) {
+      if (chat.showEncryptionNotice && !filterQ) {
         html += `
           <div class="encryption-notice">
             🔒 الرسائل والمكالمات مشفّرة تماماً بين الطرفين. ولا يمكن إلا للأشخاص المشاركين في هذه الدردشة قراءتها أو الاستماع إليها أو مشاركتها. <strong>معرفة المزيد</strong>
           </div>
         `;
       }
-      html += chat.messages.map((m) => {
+      const listMsgs = chat.messages.filter((m) => {
+        if (!filterQ) return true;
+        if (m.type === "date") return false;
+        return (m.text || "").toLowerCase().includes(filterQ) || (m.cardTitle || "").toLowerCase().includes(filterQ);
+      });
+
+      html += listMsgs.map((m) => {
         if (m.type === "date") {
           return `<div class="date-chip">${m.text}</div>`;
         }
@@ -2459,6 +2794,10 @@
     function pushMessageToActiveChat(msgObj, snippetText) {
       const chat = state.chats.find((c) => c.id === state.activeChatId);
       if (!chat) return;
+      if (chat.blocked) {
+        showToast("لا يمكن الإرسال لأن جهة الاتصال محظورة");
+        return;
+      }
       const t = nowTimeStr();
       chat.messages.push({ id: Date.now() + Math.random(), from: "me", time: t, ticks: "blue", ...msgObj });
       chat.snippet = snippetText || msgObj.text || "رسالة";
@@ -2541,7 +2880,6 @@
       pushMessageToActiveChat({ kind: "card", cardTitle: `📅 ${ev.trim()}`, text: "اليوم • دعوة فعّالة" }, `📅 ${ev.trim()}`);
     }
 
-    /* Emoji / GIF / Stickers */
     function togglePickerTray(initialTab) {
       document.getElementById("attachSheet").classList.remove("open");
       const tray = document.getElementById("pickerTray");
@@ -2632,7 +2970,6 @@
       showToast("تم حذف الملصق");
     }
 
-    /* Voice Recording */
     function handleMicOrSend() {
       const txt = document.getElementById("msgInput").value.trim();
       if (txt) {
@@ -2732,10 +3069,14 @@
       }
     }
 
-    /* Call Screen (Audio & Video) */
+    /* Call Screen */
     async function openCallFromActive(mode) {
       const chat = state.chats.find((c) => c.id === state.activeChatId) || state.chats[0];
       if (!chat) return;
+      if (chat.blocked) {
+        showToast("جهة الاتصال محظورة");
+        return;
+      }
       callMode = mode;
       callMuted = false;
       callSpeaker = false;
@@ -2794,6 +3135,11 @@
       }
     }
 
+    function minimizeCallOverlay() {
+      document.getElementById("callScreen").classList.remove("open");
+      showToast("المكالمة جارية في الخلفية");
+    }
+
     function toggleCallVideoMode() {
       callMode = callMode === "video" ? "audio" : "video";
       applyCallVideoStream();
@@ -2802,7 +3148,7 @@
     function switchCallCamera() {
       callFacingMode = callFacingMode === "user" ? "environment" : "user";
       if (callMode === "video") applyCallVideoStream();
-      else showToast("تم تبديل وضع الصوت");
+      else showToast("تم تبديل الكاميرا / المشارك");
     }
 
     function toggleCallMute() {
@@ -2841,6 +3187,241 @@
       renderCalls();
     }
 
+    /* Chat Menu Actions (video_1.mp4) */
+    function openGroupPickerModal() {
+      groupSelectMode = true;
+      selectedGroupIds.clear();
+      document.getElementById("contactsScreenTitle").textContent = "مجموعة جديدة";
+      document.getElementById("groupSelectionBar").style.display = "flex";
+      updateGroupSelectionLabel();
+      renderContacts();
+      showScreen("contactsScreen");
+    }
+
+    function updateGroupSelectionLabel() {
+      document.getElementById("selectedGroupCount").textContent = `تم تحديد ${selectedGroupIds.size}`;
+    }
+
+    function confirmCreateGroupFromSelection() {
+      if (selectedGroupIds.size === 0) {
+        showToast("اختر جهة اتصال واحدة على الأقل");
+        return;
+      }
+      const title = prompt("اسم المجموعة الجديدة:", "مجموعة جديدة");
+      if (!title || !title.trim()) return;
+      const membersCount = selectedGroupIds.size + 1;
+      const id = "grp_" + Date.now();
+      state.chats.unshift({
+        id,
+        name: title.trim(),
+        phone: "مجموعة",
+        lastSeen: `${membersCount} أعضاء`,
+        time: nowTimeStr(),
+        unread: 0,
+        fav: false,
+        isGroup: true,
+        blocked: false,
+        muted: "غير مكتوم",
+        disappearing: "إيقاف",
+        theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
+        ticks: "",
+        snippet: "تم إنشاء المجموعة",
+        messages: [{ id: Date.now(), from: "them", text: `مرحباً بك في ${title.trim()}`, time: nowTimeStr() }]
+      });
+      groupSelectMode = false;
+      selectedGroupIds.clear();
+      saveState();
+      renderChats();
+      openChat(id);
+      showToast("تم إنشاء المجموعة");
+    }
+
+    function openMutePrompt() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      const choice = prompt("كتم إشعارات الدردشة:\n1 = 8 ساعات\n2 = أسبوع\n3 = دائماً\n0 = إلغاء الكتم", "3");
+      if (choice === null) return;
+      const map = { "1": "مكتوم (8 ساعات)", "2": "مكتوم (أسبوع)", "3": "مكتوم دائماً", "0": "غير مكتوم" };
+      chat.muted = map[choice.trim()] || "مكتوم دائماً";
+      saveState();
+      showToast(`حالة الإشعارات: ${chat.muted}`);
+    }
+
+    function renderDisappearingOptions() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      const cur = (chat && chat.disappearing) || "إيقاف";
+      const opts = ["24 ساعة", "7 أيام", "90 يوماً", "إيقاف"];
+      document.getElementById("disappearingOptionsList").innerHTML = opts.map((op) => `
+        <div class="setting-row" onclick="selectChatDisappearing('${op}')">
+          <div class="setting-title">${op}</div>
+          <span>${cur === op ? "◉" : "○"}</span>
+        </div>
+      `).join("");
+    }
+
+    function selectChatDisappearing(op) {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      chat.disappearing = op;
+      saveState();
+      renderDisappearingOptions();
+      showToast(`مؤقت الرسائل: ${op}`);
+    }
+
+    function openChatThemeScreen() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      const activeId = (chat && chat.theme && chat.theme.presetId) || "default";
+
+      const buildCards = (arr) => arr.map((t) => `
+        <div class="theme-card ${activeId === t.id ? "selected" : ""}" style="background:${t.cardBg};" onclick="selectPresetTheme('${t.id}')">
+          <div class="theme-bubble-top"></div>
+          <div style="font-size:11px;font-weight:700;color:#111b21;text-align:center;">${t.name}</div>
+          <div class="theme-bubble-bot" style="background:${t.out};"></div>
+        </div>
+      `).join("");
+
+      document.getElementById("featuredThemesGrid").innerHTML = buildCards(FEATURED_THEMES);
+      document.getElementById("natureThemesGrid").innerHTML = buildCards(NATURE_THEMES);
+      showScreen("chatThemeScreen");
+    }
+
+    function selectPresetTheme(presetId) {
+      const all = [...FEATURED_THEMES, ...NATURE_THEMES];
+      const found = all.find((x) => x.id === presetId) || FEATURED_THEMES[0];
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      chat.theme = { presetId: found.id, bg: found.bg, out: found.out, wallpaperUrl: "" };
+      saveState();
+      applyChatThemeToRoom(chat);
+      openChatThemeScreen();
+      showToast(`تم تطبيق سمة: ${found.name}`);
+    }
+
+    function applyAiThemePreset() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      chat.theme = { presetId: "ai", bg: "#e8eaf6", out: "#c5cae9", wallpaperUrl: "" };
+      saveState();
+      applyChatThemeToRoom(chat);
+      showToast("تم تطبيق سمة الذكاء الاصطناعي ✨");
+    }
+
+    function handleCustomWallpaperFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      chat.theme = { ...(chat.theme || {}), presetId: "custom", wallpaperUrl: url };
+      saveState();
+      applyChatThemeToRoom(chat);
+      showToast("تم تغيير خلفية الشاشة");
+      e.target.value = "";
+    }
+
+    function resetChatTheme() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      chat.theme = { presetId: "default", bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" };
+      saveState();
+      applyChatThemeToRoom(chat);
+      openChatThemeScreen();
+      showToast("تمت إعادة تعيين السمة");
+    }
+
+    function openMediaLinksDocsScreen() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      document.getElementById("mediaDocsTitle").textContent = `وسائط ${chat ? chat.name : ""}`;
+      renderMediaDocsTab("all", document.querySelector("#mediaDocsScreen .filter-chips .chip"));
+      showScreen("mediaDocsScreen");
+    }
+
+    function renderMediaDocsTab(type, btn) {
+      if (btn) {
+        document.querySelectorAll("#mediaDocsScreen .filter-chips .chip").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      const box = document.getElementById("mediaDocsList");
+      if (!chat) return;
+
+      const items = chat.messages.filter((m) => {
+        if (m.type === "date" || m.deleted) return false;
+        if (type === "media") return m.kind === "image" || m.kind === "video";
+        if (type === "docs") return m.kind === "card" && (m.cardTitle || "").includes("مستند");
+        if (type === "links") return (m.text || "").includes("http") || (m.text || "").includes("www.");
+        return m.kind === "image" || m.kind === "video" || m.kind === "card" || (m.text || "").includes("http");
+      });
+
+      if (!items.length) {
+        box.innerHTML = `<div style="text-align:center;color:var(--muted);padding:24px;font-size:14px;">لا توجد عناصر في هذا القسم حالياً</div>`;
+        return;
+      }
+
+      box.innerHTML = items.map((m) => {
+        if (m.kind === "image" && m.mediaUrl) {
+          return `<div style="margin-bottom:10px;"><img src="${m.mediaUrl}" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;" /></div>`;
+        }
+        if (m.kind === "video" && m.mediaUrl) {
+          return `<div style="margin-bottom:10px;"><video src="${m.mediaUrl}" controls style="width:100%;max-height:220px;border-radius:10px;"></video></div>`;
+        }
+        return `<div class="msg-card-box" style="margin-bottom:8px;"><strong>${m.cardTitle || "عنصر"}</strong>: ${m.text || ""}</div>`;
+      }).join("");
+    }
+
+    function toggleBlockActiveContact() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      chat.blocked = !chat.blocked;
+      saveState();
+      syncBlockComposer(chat);
+      renderChats();
+      document.getElementById("roomSub").textContent = chat.blocked ? "محظور" : (chat.lastSeen || "متصل");
+      showToast(chat.blocked ? `تم حظر ${chat.name}` : `تم إلغاء حظر ${chat.name}`);
+    }
+
+    function reportActiveContact() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      chat.blocked = true;
+      chat.messages = [];
+      chat.snippet = "تم الإبلاغ والحظر";
+      saveState();
+      syncBlockComposer(chat);
+      renderMessages(chat);
+      renderChats();
+      showToast(`تم تقديم بلاغ وحظر ${chat.name}`);
+    }
+
+    function exportChatTranscript() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      const lines = chat.messages.filter((m) => m.text).map((m) => `[${m.time || ""}] ${m.text}`).join("\n");
+      const blob = new Blob([lines || "لا توجد رسائل"], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `chat_${chat.name}.txt`;
+      a.click();
+      showToast("تم تصدير نسخة من الدردشة");
+    }
+
+    function addChatShortcutToHome() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      chat.fav = true;
+      saveState();
+      showToast(`تمت إضافة ${chat.name} إلى المفضلة والاختصارات`);
+    }
+
+    function toggleFavoriteActiveChat() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      chat.fav = !chat.fav;
+      saveState();
+      showToast(chat.fav ? "تمت الإضافة إلى المفضلة" : "تمت الإزالة من المفضلة");
+    }
+
     /* Contact Profile Screen */
     function openContactProfileScreen() {
       const chat = state.chats.find((c) => c.id === state.activeChatId);
@@ -2849,6 +3430,7 @@
       document.getElementById("profileDetailName").textContent = chat.name;
       document.getElementById("profileDetailPhone").textContent = chat.phone || chat.lastSeen || "";
       document.getElementById("profileDetailSub").textContent = chat.lastSeen || "متصل";
+      document.getElementById("profileBlockTitle").textContent = chat.blocked ? "إلغاء حظر جهة الاتصال" : "حظر جهة الاتصال";
 
       const gal = document.getElementById("profileMediaGallery");
       const mediaMsgs = chat.messages.filter((m) => m.kind === "image" && m.mediaUrl);
@@ -2887,6 +3469,10 @@
         unread: 0,
         fav: false,
         isGroup: true,
+        blocked: false,
+        muted: "غير مكتوم",
+        disappearing: "إيقاف",
+        theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
         ticks: "",
         snippet: isCommunity ? "تم إنشاء المجتمع" : "تم إنشاء المجموعة",
         messages: [{ id: Date.now(), from: "them", text: `مرحباً بك في ${title.trim()}`, time: nowTimeStr() }]
@@ -2897,6 +3483,10 @@
     }
 
     function openContactsScreen() {
+      groupSelectMode = false;
+      selectedGroupIds.clear();
+      document.getElementById("contactsScreenTitle").textContent = "تحديد جهة اتصال";
+      document.getElementById("groupSelectionBar").style.display = "none";
       document.getElementById("contactsCountLabel").textContent = `${state.contacts.length} جهات اتصال`;
       document.getElementById("contactSearchInput").value = "";
       renderContacts();
@@ -2913,8 +3503,8 @@
       const q = (document.getElementById("contactSearchInput")?.value || "").trim().toLowerCase();
       const list = document.getElementById("contactsList");
 
-      const quickActions = `
-        <div class="chat-row" onclick="createNewGroupOrCommunity(false)"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">👥</div><div class="chat-main"><div class="chat-name">مجموعة جديدة</div></div></div>
+      const quickActions = groupSelectMode ? "" : `
+        <div class="chat-row" onclick="openGroupPickerModal()"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">👥</div><div class="chat-main"><div class="chat-name">مجموعة جديدة</div></div></div>
         <div class="chat-row" onclick="addNewContactPrompt()"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">👤+</div><div class="chat-main"><div class="chat-name">جهة اتصال جديدة</div></div></div>
         <div class="chat-row" onclick="createNewGroupOrCommunity(true)"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">🌐</div><div class="chat-main"><div class="chat-name">مجتمع جديد</div></div></div>
         <div class="chat-row" onclick="showToast('مناسبة جديدة')"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">📅</div><div class="chat-main"><div class="chat-name">مناسبة جديدة</div></div></div>
@@ -2924,17 +3514,21 @@
 
       const matches = state.contacts.filter((c) => !q || c.name.toLowerCase().includes(q) || (c.phone && c.phone.includes(q)));
 
-      let rows = matches.map((c) => `
-        <div class="chat-row" onclick="startOrOpenChatWithContact('${c.id}')">
-          <div class="avatar-circle">${c.name.trim()[0]}</div>
-          <div class="chat-main">
-            <div class="chat-name">${c.name}</div>
-            <div class="chat-snippet">${c.sub || c.phone || ""}</div>
+      let rows = matches.map((c) => {
+        const checked = selectedGroupIds.has(c.id);
+        return `
+          <div class="chat-row" onclick="${groupSelectMode ? `toggleSelectGroupMember('${c.id}')` : `startOrOpenChatWithContact('${c.id}')`}">
+            <div class="avatar-circle">${c.name.trim()[0]}</div>
+            <div class="chat-main">
+              <div class="chat-name">${c.name}</div>
+              <div class="chat-snippet">${c.sub || c.phone || ""}</div>
+            </div>
+            ${groupSelectMode ? `<span style="font-size:18px;color:var(--green-bright);">${checked ? "✓" : "○"}</span>` : ""}
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
-      if (q && matches.length === 0) {
+      if (q && matches.length === 0 && !groupSelectMode) {
         rows += `
           <div class="chat-row">
             <div class="avatar-circle">👤</div>
@@ -2951,6 +3545,13 @@
       }
 
       list.innerHTML = quickActions + rows;
+    }
+
+    function toggleSelectGroupMember(id) {
+      if (selectedGroupIds.has(id)) selectedGroupIds.delete(id);
+      else selectedGroupIds.add(id);
+      updateGroupSelectionLabel();
+      renderContacts();
     }
 
     function addNewContactPrompt(prefillName = "") {
@@ -2978,6 +3579,10 @@
           unread: 0,
           fav: false,
           isGroup: false,
+          blocked: false,
+          muted: "غير مكتوم",
+          disappearing: "إيقاف",
+          theme: { bg: "#efeae2", out: "#d9fdd3", wallpaperUrl: "" },
           ticks: "",
           snippet: c.sub || "بدء محادثة",
           messages: []
