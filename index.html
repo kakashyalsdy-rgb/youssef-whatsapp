@@ -98,6 +98,7 @@
       padding: 10px 14px;
       background: var(--bg);
       min-height: 54px;
+      flex-shrink: 0;
       z-index: 10;
     }
 
@@ -125,6 +126,7 @@
       display: flex;
       align-items: center;
       gap: 2px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -165,6 +167,7 @@
       overflow-x: auto;
       scrollbar-width: none;
       border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .status-strip::-webkit-scrollbar {
@@ -240,6 +243,7 @@
 
     .search-wrap {
       padding: 8px 14px 6px;
+      flex-shrink: 0;
     }
 
     .search-box {
@@ -277,6 +281,7 @@
       padding: 6px 14px 10px;
       overflow-x: auto;
       scrollbar-width: none;
+      flex-shrink: 0;
     }
 
     .filter-chips::-webkit-scrollbar {
@@ -334,6 +339,12 @@
       color: var(--text);
       flex-shrink: 0;
       overflow: hidden;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .chat-main {
@@ -431,6 +442,7 @@
       border-top: 1px solid var(--border);
       background: var(--bg);
       padding: 6px 0 8px;
+      flex-shrink: 0;
       z-index: 12;
     }
 
@@ -528,6 +540,7 @@
       border-bottom: 1px solid var(--border);
       gap: 6px;
       min-height: 58px;
+      flex-shrink: 0;
       z-index: 10;
     }
 
@@ -536,6 +549,7 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
+      cursor: pointer;
     }
 
     .sub-title {
@@ -555,7 +569,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Chat Doodle Pattern via SVG background (pure code, no external image) */
     .chat-messages {
       flex: 1;
       overflow-y: auto;
@@ -621,6 +634,46 @@
       border-top-left-radius: 2px;
     }
 
+    .msg-media-img {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .msg-media-video {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 4px;
+      background: #000;
+    }
+
+    .msg-sticker {
+      font-size: 56px;
+      line-height: 1.1;
+      text-align: center;
+      padding: 2px 4px;
+    }
+
+    .msg-sticker-img {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      display: block;
+      margin: 2px auto;
+    }
+
+    .msg-card-box {
+      background: rgba(0, 0, 0, 0.04);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
     .msg-deleted {
       display: inline-flex;
       align-items: center;
@@ -639,47 +692,53 @@
       margin-top: 3px;
     }
 
-    /* Bottom Composer matching screenshot layout */
+    /* Composer always visible and unclipped */
     .composer-wrap {
-      padding: 4px 8px 8px;
-      background: transparent;
-      position: relative;
-      z-index: 10;
+      padding: 6px 8px 8px;
+      background: var(--chat-bg);
+      flex-shrink: 0;
+      width: 100%;
+      z-index: 12;
     }
 
     .composer-row {
       display: flex;
       align-items: center;
       gap: 6px;
+      width: 100%;
+      min-width: 0;
     }
 
     .input-pill {
-      flex: 1;
+      flex: 1 1 auto;
+      min-width: 0;
       background: var(--bubble-in);
       border-radius: 26px;
       display: flex;
       align-items: center;
-      padding: 3px 8px;
-      gap: 2px;
+      padding: 3px 6px;
+      gap: 1px;
       min-height: 46px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     }
 
     .input-pill input {
-      flex: 1;
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
       border: none;
       background: transparent;
       color: var(--text);
       outline: none;
       font-size: 15px;
       font-family: var(--font);
-      padding: 6px 6px;
-      min-width: 0;
+      padding: 6px 4px;
     }
 
     .mic-fab {
       width: 46px;
       height: 46px;
+      min-width: 46px;
       border-radius: 50%;
       border: none;
       background: var(--green-bright);
@@ -751,6 +810,213 @@
       justify-content: center;
       font-size: 20px;
       border: 1px solid var(--border);
+    }
+
+    /* Emoji / GIF / Sticker Tray */
+    .picker-tray {
+      display: none;
+      flex-direction: column;
+      background: var(--bubble-in);
+      border-radius: 16px;
+      margin-top: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      max-height: 250px;
+    }
+
+    .picker-tray.open {
+      display: flex;
+    }
+
+    .picker-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 10px;
+      gap: 6px;
+    }
+
+    .picker-body {
+      padding: 10px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .picker-body.stickers-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .picker-body.gifs-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .emoji-btn {
+      border: none;
+      background: transparent;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    .emoji-btn:hover {
+      background: var(--surface);
+    }
+
+    .sticker-tile {
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      min-height: 64px;
+      font-size: 32px;
+    }
+
+    .sticker-tile img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+    }
+
+    .sticker-del {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      border: none;
+      background: rgba(217, 48, 37, 0.88);
+      color: #fff;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 11px;
+      line-height: 18px;
+      cursor: pointer;
+    }
+
+    .gif-tile {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 8px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    /* Call Screen Overlay */
+    .call-screen {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: #0b141a;
+      color: #fff;
+      z-index: 70;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 16px 26px;
+      overflow: hidden;
+    }
+
+    .call-screen.open {
+      display: flex;
+    }
+
+    .call-video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      display: none;
+    }
+
+    .call-video-bg.active {
+      display: block;
+    }
+
+    .call-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .call-big-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: #202c33;
+      color: #fff;
+      font-size: 40px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .call-controls {
+      position: relative;
+      z-index: 2;
+      background: rgba(24, 34, 41, 0.92);
+      border-radius: 22px;
+      padding: 16px 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .call-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .call-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .call-circle.active-state {
+      background: #fff;
+      color: #111b21;
+    }
+
+    .call-circle.end {
+      background: #ea4335;
+      color: #fff;
     }
 
     .section-heading {
@@ -970,7 +1236,7 @@
       padding: 9px 16px;
       border-radius: 999px;
       font-size: 13px;
-      z-index: 80;
+      z-index: 90;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
@@ -984,6 +1250,11 @@
 </head>
 <body>
   <div class="app-shell">
+    <!-- Hidden Media File Inputs -->
+    <input id="chatMediaInput" type="file" accept="image/*,video/*" style="display:none;" onchange="handleChatMediaFile(event)" />
+    <input id="chatDocInput" type="file" style="display:none;" onchange="handleChatDocFile(event)" />
+    <input id="stickerImageInput" type="file" accept="image/*" style="display:none;" onchange="handleCustomStickerImage(event)" />
+
     <!-- MAIN SCREEN -->
     <div id="mainScreen" class="screen active">
       <div class="top-bar">
@@ -1077,7 +1348,7 @@
       <!-- Calls Tab -->
       <div id="tabCalls" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
         <div class="scroll-area" id="callsList"></div>
-        <button class="fab" title="مكالمة جديدة" onclick="showToast('بدء مكالمة جديدة')">📞</button>
+        <button class="fab" title="مكالمة جديدة" onclick="openCallFromActive('audio')">📞</button>
       </div>
 
       <!-- Bottom Navigation -->
@@ -1117,8 +1388,8 @@
     <!-- CONTACTS SCREEN -->
     <div id="contactsScreen" class="screen">
       <div class="sub-header">
-        <div class="sub-header-right">
-          <button class="icon-btn" onclick="showScreen('mainScreen')">
+        <div class="sub-header-right" onclick="showScreen('mainScreen')">
+          <button class="icon-btn" onclick="event.stopPropagation(); showScreen('mainScreen')">
             <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
           <div>
@@ -1145,11 +1416,11 @@
       <div class="scroll-area" id="contactsList"></div>
     </div>
 
-    <!-- CHAT ROOM SCREEN (Structured after circled UI in screenshot) -->
+    <!-- CHAT ROOM SCREEN -->
     <div id="chatRoomScreen" class="screen">
       <div class="sub-header">
-        <div class="sub-header-right">
-          <button class="icon-btn" title="رجوع" onclick="showScreen('mainScreen')">
+        <div class="sub-header-right" onclick="openContactProfileScreen()">
+          <button class="icon-btn" title="رجوع" onclick="event.stopPropagation(); showScreen('mainScreen')">
             <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
           <div class="avatar-circle" id="roomAvatar" style="width:40px;height:40px;font-size:16px;">م</div>
@@ -1159,12 +1430,11 @@
           </div>
         </div>
 
-        <!-- Circled top header controls: Video, Call, Three-dots -->
         <div class="top-actions">
-          <button class="icon-btn" title="مكالمة فيديو" onclick="showToast('مكالمة فيديو')">
+          <button class="icon-btn" title="مكالمة فيديو" onclick="openCallFromActive('video')">
             <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
           </button>
-          <button class="icon-btn" title="مكالمة صوتية" onclick="showToast('مكالمة صوتية')">
+          <button class="icon-btn" title="مكالمة صوتية" onclick="openCallFromActive('audio')">
             <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </button>
           <button class="icon-btn" title="خيارات المحادثة" onclick="toggleChatRoomMenu(event)">
@@ -1174,14 +1444,14 @@
       </div>
 
       <div id="chatRoomMenu" class="dropdown-menu" style="left:10px;top:56px;">
-        <button class="dropdown-item" onclick="closeChatRoomMenu(); showToast('معلومات جهة الاتصال')">معلومات جهة الاتصال</button>
+        <button class="dropdown-item" onclick="closeChatRoomMenu(); openContactProfileScreen()">معلومات جهة الاتصال</button>
         <button class="dropdown-item" onclick="closeChatRoomMenu(); clearCurrentChat()">مسح محتوى الدردشة</button>
         <button class="dropdown-item" onclick="closeChatRoomMenu(); showScreen('mainScreen')">إغلاق الدردشة</button>
       </div>
 
       <div class="chat-messages" id="chatMessages"></div>
 
-      <!-- Circled bottom input bar & green mic/send button -->
+      <!-- Bottom Composer -->
       <div class="composer-wrap">
         <div id="voiceBar" class="voice-bar">
           <button class="icon-btn" style="color:var(--danger);" onclick="cancelVoice()">🗑️</button>
@@ -1192,14 +1462,14 @@
 
         <div class="composer-row">
           <div class="input-pill">
-            <button class="icon-btn" style="width:34px;height:34px;" title="الملصقات" onclick="insertQuickEmoji()">
+            <button class="icon-btn" style="width:34px;height:34px;" title="الملصقات والرموز" onclick="togglePickerTray('emoji')">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
             </button>
-            <input id="msgInput" type="text" placeholder="مراسلة" onkeydown="handleComposerKey(event)" />
+            <input id="msgInput" type="text" placeholder="مراسلة" oninput="updateMicSendIcon()" onkeydown="handleComposerKey(event)" />
             <button class="icon-btn" style="width:34px;height:34px;" title="إرفاق" onclick="toggleAttachSheet()">
               <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
             </button>
-            <button class="icon-btn" style="width:34px;height:34px;" title="الكاميرا" onclick="openStatusCreator('media')">
+            <button class="icon-btn" style="width:34px;height:34px;" title="الكاميرا" onclick="triggerGalleryOrCamera()">
               <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             </button>
           </div>
@@ -1209,24 +1479,86 @@
           </button>
         </div>
 
-        <div id="attachSheet" class="attach-sheet">
-          <button class="attach-item" onclick="sendAttachment('مستند')"><div class="attach-icon">📄</div><span>مستند</span></button>
-          <button class="attach-item" onclick="sendAttachment('المعرض')"><div class="attach-icon">🖼️</div><span>المعرض</span></button>
-          <button class="attach-item" onclick="sendAttachment('الكاميرا')"><div class="attach-icon">📷</div><span>الكاميرا</span></button>
-          <button class="attach-item" onclick="sendAttachment('الموقع')"><div class="attach-icon">📍</div><span>الموقع</span></button>
-          <button class="attach-item" onclick="sendAttachment('جهة اتصال')"><div class="attach-icon">👤</div><span>جهة اتصال</span></button>
-          <button class="attach-item" onclick="sendAttachment('استطلاع رأي')"><div class="attach-icon">📊</div><span>استطلاع رأي</span></button>
-          <button class="attach-item" onclick="sendAttachment('مناسبة')"><div class="attach-icon">📅</div><span>مناسبة</span></button>
-          <button class="attach-item" onclick="sendAttachment('صور AI')"><div class="attach-icon">✨</div><span>صور AI</span></button>
+        <!-- Emoji / GIF / Stickers Tray -->
+        <div id="pickerTray" class="picker-tray">
+          <div class="picker-tabs">
+            <div style="display:flex;gap:6px;">
+              <button id="ptabEmoji" class="chip active" onclick="switchPickerTab('emoji')">😊 إيموجي</button>
+              <button id="ptabGif" class="chip" onclick="switchPickerTab('gif')">GIF</button>
+              <button id="ptabSticker" class="chip" onclick="switchPickerTab('sticker')">🏷️ ملصقات</button>
+            </div>
+            <button class="chip active" onclick="openSaveStickerPrompt()">+ حفظ ملصق</button>
+          </div>
+          <div id="pickerBody" class="picker-body"></div>
         </div>
+
+        <!-- Attachments Sheet -->
+        <div id="attachSheet" class="attach-sheet">
+          <button class="attach-item" onclick="document.getElementById('chatDocInput').click()"><div class="attach-icon">📄</div><span>مستند</span></button>
+          <button class="attach-item" onclick="triggerGalleryOrCamera()"><div class="attach-icon">🖼️</div><span>المعرض</span></button>
+          <button class="attach-item" onclick="triggerGalleryOrCamera()"><div class="attach-icon">📷</div><span>الكاميرا</span></button>
+          <button class="attach-item" onclick="sendLocationMessage()"><div class="attach-icon">📍</div><span>الموقع</span></button>
+          <button class="attach-item" onclick="sendContactCardMessage()"><div class="attach-icon">👤</div><span>جهة اتصال</span></button>
+          <button class="attach-item" onclick="sendPollMessage()"><div class="attach-icon">📊</div><span>استطلاع رأي</span></button>
+          <button class="attach-item" onclick="sendEventMessage()"><div class="attach-icon">📅</div><span>مناسبة</span></button>
+          <button class="attach-item" onclick="togglePickerTray('sticker')"><div class="attach-icon">🏷️</div><span>الملصقات</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT PROFILE SCREEN -->
+    <div id="contactProfileScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right" onclick="showScreen('chatRoomScreen')">
+          <button class="icon-btn" onclick="event.stopPropagation(); showScreen('chatRoomScreen')">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <div class="sub-title">معلومات جهة الاتصال</div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" title="تعديل" onclick="editActiveContactInfo()">✏️</button>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:18px 14px;">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--border);">
+          <div class="avatar-circle" id="profileDetailAvatar" style="width:92px;height:92px;font-size:34px;">م</div>
+          <div id="profileDetailName" style="font-size:20px;font-weight:700;">مروى</div>
+          <div id="profileDetailPhone" style="font-size:14px;color:var(--muted);">+967 771 222 333</div>
+
+          <div style="display:flex;gap:14px;margin-top:8px;">
+            <button class="chip active" onclick="openCallFromActive('audio')">📞 صوتي</button>
+            <button class="chip active" onclick="openCallFromActive('video')">📹 فيديو</button>
+            <button class="chip" onclick="showScreen('chatRoomScreen')">💬 مراسلة</button>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="editActiveContactInfo()">
+          <div>
+            <div class="setting-title">النبذة ورقم الهاتف</div>
+            <div class="setting-sub" id="profileDetailSub">تعديل اسم أو رقم أو نبذة جهة الاتصال</div>
+          </div>
+          <span>✏️</span>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">التشفير</div>
+            <div class="setting-sub">الرسائل والمكالمات مشفّرة تماماً بين الطرفين.</div>
+          </div>
+          <span>🔒</span>
+        </div>
+
+        <div class="section-heading"><span>الوسائط والملفات في الدردشة</span></div>
+        <div id="profileMediaGallery" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 14px;"></div>
       </div>
     </div>
 
     <!-- STATUS CREATOR SCREEN -->
     <div id="statusCreatorScreen" class="screen" style="background:#181d20;color:#fff;">
       <div class="sub-header" style="background:transparent;border:none;color:#fff;">
-        <div class="sub-header-right">
-          <button class="icon-btn" style="color:#fff;" onclick="showScreen('mainScreen')">✕</button>
+        <div class="sub-header-right" onclick="showScreen('mainScreen')">
+          <button class="icon-btn" style="color:#fff;" onclick="event.stopPropagation(); showScreen('mainScreen')">✕</button>
           <div class="sub-title">إضافة حالة</div>
         </div>
       </div>
@@ -1264,8 +1596,8 @@
     <!-- SETTINGS SCREEN -->
     <div id="settingsScreen" class="screen">
       <div class="sub-header">
-        <div class="sub-header-right">
-          <button class="icon-btn" onclick="showScreen('mainScreen')">
+        <div class="sub-header-right" onclick="showScreen('mainScreen')">
+          <button class="icon-btn" onclick="event.stopPropagation(); showScreen('mainScreen')">
             <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
           <div class="sub-title">الإعدادات</div>
@@ -1346,8 +1678,8 @@
     <!-- ACCOUNT SETTINGS SCREEN -->
     <div id="accountScreen" class="screen">
       <div class="sub-header">
-        <div class="sub-header-right">
-          <button class="icon-btn" onclick="openSubScreen('settingsScreen')">
+        <div class="sub-header-right" onclick="openSubScreen('settingsScreen')">
+          <button class="icon-btn" onclick="event.stopPropagation(); openSubScreen('settingsScreen')">
             <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
           <div class="sub-title">الحساب</div>
@@ -1378,8 +1710,8 @@
     <!-- PRIVACY SCREEN -->
     <div id="privacyScreen" class="screen">
       <div class="sub-header">
-        <div class="sub-header-right">
-          <button class="icon-btn" onclick="openSubScreen('settingsScreen')">
+        <div class="sub-header-right" onclick="openSubScreen('settingsScreen')">
+          <button class="icon-btn" onclick="event.stopPropagation(); openSubScreen('settingsScreen')">
             <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
           <div class="sub-title">الخصوصية</div>
@@ -1414,8 +1746,8 @@
     <!-- CHATS SETTINGS SCREEN -->
     <div id="chatsSettingsScreen" class="screen">
       <div class="sub-header">
-        <div class="sub-header-right">
-          <button class="icon-btn" onclick="openSubScreen('settingsScreen')">
+        <div class="sub-header-right" onclick="openSubScreen('settingsScreen')">
+          <button class="icon-btn" onclick="event.stopPropagation(); openSubScreen('settingsScreen')">
             <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
           <div class="sub-title">الدردشات</div>
@@ -1439,6 +1771,45 @@
         <div class="setting-row" onclick="clearAllMessages()">
           <div><div class="setting-title" style="color:var(--danger);">مسح سجل الدردشة</div><div class="setting-sub">حذف جميع الرسائل الحالية</div></div>
         </div>
+      </div>
+    </div>
+
+    <!-- CALL SCREEN OVERLAY -->
+    <div id="callScreen" class="call-screen">
+      <video id="callCameraVideo" class="call-video-bg" autoplay playsinline muted></video>
+
+      <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;">
+        <button class="icon-btn" style="color:#fff;" onclick="endActiveCall()">↙</button>
+        <div style="text-align:center;">
+          <div id="callPeerName" style="font-size:19px;font-weight:700;">مروى</div>
+          <div style="font-size:11.5px;color:#cfd6da;">🔒 مشفّرة تماماً بين الطرفين</div>
+        </div>
+        <button class="icon-btn" style="color:#fff;" onclick="switchCallCamera()">🔄</button>
+      </div>
+
+      <div class="call-content" id="callCenterInfo">
+        <div class="call-big-avatar" id="callBigAvatar">م</div>
+        <div id="callStatusLabel" style="margin-top:16px;font-size:15px;color:#e9edef;">جار الاتصال...</div>
+        <div id="callTimerLabel" style="margin-top:4px;font-size:13px;color:#25d366;">00:00</div>
+      </div>
+
+      <div class="call-controls">
+        <button class="call-btn" onclick="toggleCallSpeaker(this)">
+          <div class="call-circle" id="callSpeakerCircle">🔊</div>
+          <span>السماعة</span>
+        </button>
+        <button class="call-btn" onclick="toggleCallVideoMode()">
+          <div class="call-circle" id="callVideoCircle">📹</div>
+          <span>فيديو</span>
+        </button>
+        <button class="call-btn" onclick="toggleCallMute(this)">
+          <div class="call-circle" id="callMuteCircle">🎙️</div>
+          <span>كتم</span>
+        </button>
+        <button class="call-btn" onclick="endActiveCall()">
+          <div class="call-circle end">📞</div>
+          <span>إنهاء</span>
+        </button>
       </div>
     </div>
 
@@ -1477,7 +1848,20 @@
 
   <script>
     const FIREBASE_CONFIG = null;
-    const STORAGE_KEY = "whatsapp_replica_youssef_v3";
+    const STORAGE_KEY = "whatsapp_replica_youssef_v4";
+
+    const EMOJI_LIST = [
+      "😊","😂","🤣","❤️","😍","🥰","😘","👍","🙏","🔥","✨","🎉",
+      "😢","😭","😡","🤔","👏","🤝","🌹","☕","📱","🎶","💯","😎",
+      "🥺","😴","🤩","🙈","💔","☀️","🌙","⭐","🎈","💐","🫶","👌"
+    ];
+
+    const GIF_LIST = [
+      { label: "تحية حارة 👋✨", text: "GIF: تحية حارة 👋✨" },
+      { label: "ضحكة قوية 😂🔥", text: "GIF: ضحكة قوية 😂🔥" },
+      { label: "قلب نابض ❤️💖", text: "GIF: قلب نابض ❤️💖" },
+      { label: "بالتوفيق 🚀👏", text: "GIF: بالتوفيق 🚀👏" }
+    ];
 
     const defaultState = {
       filter: "all",
@@ -1495,7 +1879,7 @@
         readReceipts: true,
         disappearing: "متوقف",
         chatLock: false,
-        enterToSend: false,
+        enterToSend: true,
         mediaVisibility: true,
         fontSize: "متوسط",
         privacy: {
@@ -1505,6 +1889,14 @@
           status: "جهات اتصالي"
         }
       },
+      stickers: [
+        { id: "stk_1", kind: "emoji", value: "🌹" },
+        { id: "stk_2", kind: "emoji", value: "❤️" },
+        { id: "stk_3", kind: "emoji", value: "😂" },
+        { id: "stk_4", kind: "emoji", value: "🔥" },
+        { id: "stk_5", kind: "emoji", value: "✨" },
+        { id: "stk_6", kind: "emoji", value: "👏" }
+      ],
       chats: [
         {
           id: "marwa",
@@ -1598,7 +1990,19 @@
     let voiceInterval = null;
     let voiceSeconds = 0;
     let voicePaused = false;
+    let mediaRecorder = null;
+    let recordedChunks = [];
     let draftMedia = { type: "", url: "" };
+    let pickerTab = "emoji";
+
+    // Call state
+    let callTimerInterval = null;
+    let callSeconds = 0;
+    let callMode = "audio";
+    let callMuted = false;
+    let callSpeaker = false;
+    let callFacingMode = "user";
+    let callStream = null;
 
     function loadState() {
       try {
@@ -1613,7 +2017,8 @@
             ...structuredClone(defaultState.settings),
             ...(parsed.settings || {}),
             privacy: { ...structuredClone(defaultState.settings.privacy), ...((parsed.settings && parsed.settings.privacy) || {}) }
-          }
+          },
+          stickers: Array.isArray(parsed.stickers) && parsed.stickers.length ? parsed.stickers : structuredClone(defaultState.stickers)
         };
       } catch {
         return structuredClone(defaultState);
@@ -1893,6 +2298,7 @@
       renderUpdates();
       renderCalls();
       updateUnreadBadge();
+      updateMicSendIcon();
     }
 
     function updateUnreadBadge() {
@@ -1971,7 +2377,10 @@
       document.getElementById("roomAvatar").textContent = chat.name.trim()[0];
       document.getElementById("roomTitle").textContent = chat.name;
       document.getElementById("roomSub").textContent = chat.lastSeen || "متصل";
+      document.getElementById("pickerTray").classList.remove("open");
+      document.getElementById("attachSheet").classList.remove("open");
       renderMessages(chat);
+      updateMicSendIcon();
       showScreen("chatRoomScreen");
     }
 
@@ -1990,11 +2399,28 @@
           return `<div class="date-chip">${m.text}</div>`;
         }
         const isOut = m.from === "me";
+        let bodyHtml = "";
+        if (m.deleted) {
+          bodyHtml = `<div class="msg-deleted"><span>🚫</span><span>${m.text}</span></div>`;
+        } else if (m.kind === "image" && m.mediaUrl) {
+          bodyHtml = `<img class="msg-media-img" src="${m.mediaUrl}" alt="صورة" />${m.text ? `<div>${m.text}</div>` : ""}`;
+        } else if (m.kind === "video" && m.mediaUrl) {
+          bodyHtml = `<video class="msg-media-video" src="${m.mediaUrl}" controls playsinline></video>${m.text ? `<div>${m.text}</div>` : ""}`;
+        } else if (m.kind === "audio" && m.mediaUrl) {
+          bodyHtml = `<audio src="${m.mediaUrl}" controls style="max-width:210px;height:36px;"></audio>${m.text ? `<div style="font-size:12px;">${m.text}</div>` : ""}`;
+        } else if (m.kind === "sticker") {
+          bodyHtml = m.stickerImg
+            ? `<img class="msg-sticker-img" src="${m.stickerImg}" alt="ملصق" />`
+            : `<div class="msg-sticker">${m.text}</div>`;
+        } else if (m.kind === "card") {
+          bodyHtml = `<div class="msg-card-box">${m.cardTitle ? `<div style="font-weight:700;">${m.cardTitle}</div>` : ""}<div>${m.text}</div></div>`;
+        } else {
+          bodyHtml = `<div>${m.text}</div>`;
+        }
+
         return `
           <div class="msg-bubble ${isOut ? "msg-out" : "msg-in"}">
-            ${m.deleted
-              ? `<div class="msg-deleted"><span>🚫</span><span>${m.text}</span></div>`
-              : `<div>${m.text}</div>`}
+            ${bodyHtml}
             <div class="msg-meta">
               <span>${m.time || ""}</span>
               ${renderTicksHtml(isOut, m.ticks || "blue")}
@@ -2010,6 +2436,19 @@
       return new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
     }
 
+    function updateMicSendIcon() {
+      const hasText = !!(document.getElementById("msgInput")?.value || "").trim();
+      const svg = document.getElementById("micIconSvg");
+      if (!svg) return;
+      if (hasText) {
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.innerHTML = `<path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>`;
+      } else {
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.innerHTML = `<path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.92V21H8a1 1 0 0 0 0 2h8a1 1 0 0 0 0-2h-3v-3.08A7 7 0 0 0 19 11z"/>`;
+      }
+    }
+
     function handleComposerKey(e) {
       if (e.key === "Enter" && state.settings.enterToSend) {
         e.preventDefault();
@@ -2017,49 +2456,183 @@
       }
     }
 
-    function insertQuickEmoji() {
-      const inp = document.getElementById("msgInput");
-      inp.value = (inp.value || "") + "😊";
-      inp.focus();
+    function pushMessageToActiveChat(msgObj, snippetText) {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      const t = nowTimeStr();
+      chat.messages.push({ id: Date.now() + Math.random(), from: "me", time: t, ticks: "blue", ...msgObj });
+      chat.snippet = snippetText || msgObj.text || "رسالة";
+      chat.time = t;
+      chat.ticks = "blue";
+      saveState();
+      renderMessages(chat);
+      renderChats();
     }
 
     function sendTextMessage() {
       const input = document.getElementById("msgInput");
       const text = input.value.trim();
       if (!text) return;
-      const chat = state.chats.find((c) => c.id === state.activeChatId);
-      if (!chat) return;
-      const t = nowTimeStr();
-      chat.messages.push({ id: Date.now(), from: "me", text, time: t, ticks: "blue" });
-      chat.snippet = text;
-      chat.time = t;
-      chat.ticks = "blue";
       input.value = "";
+      updateMicSendIcon();
       document.getElementById("attachSheet").classList.remove("open");
-      saveState();
-      renderMessages(chat);
-      renderChats();
+      pushMessageToActiveChat({ text }, text);
       if (state.settings.notifications) showToast("تم إرسال الرسالة");
     }
 
     function toggleAttachSheet() {
+      document.getElementById("pickerTray").classList.remove("open");
       document.getElementById("attachSheet").classList.toggle("open");
     }
 
-    function sendAttachment(kind) {
-      const chat = state.chats.find((c) => c.id === state.activeChatId);
-      if (!chat) return;
-      const t = nowTimeStr();
-      const label = `مرفق (${kind})`;
-      chat.messages.push({ id: Date.now(), from: "me", text: label, time: t, ticks: "blue" });
-      chat.snippet = label;
-      chat.time = t;
+    function triggerGalleryOrCamera() {
       document.getElementById("attachSheet").classList.remove("open");
-      saveState();
-      renderMessages(chat);
-      renderChats();
+      document.getElementById("chatMediaInput").click();
     }
 
+    function handleChatMediaFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const isVideo = file.type.startsWith("video/");
+      const url = URL.createObjectURL(file);
+      const caption = prompt("إضافة تعليق (اختياري):", "") || "";
+      pushMessageToActiveChat(
+        { kind: isVideo ? "video" : "image", mediaUrl: url, text: caption.trim() },
+        isVideo ? "🎥 فيديو" : "🖼️ صورة"
+      );
+      e.target.value = "";
+    }
+
+    function handleChatDocFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById("attachSheet").classList.remove("open");
+      const label = `📄 مستند: ${file.name}`;
+      pushMessageToActiveChat({ kind: "card", cardTitle: "مستند مرفق", text: `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)` }, label);
+      e.target.value = "";
+    }
+
+    function sendContactCardMessage() {
+      document.getElementById("attachSheet").classList.remove("open");
+      const name = prompt("اسم جهة الاتصال المرسلة:", "ابو حماس");
+      if (!name || !name.trim()) return;
+      const phone = prompt("رقم الجوال:", "+967 780 861 881") || "";
+      pushMessageToActiveChat(
+        { kind: "card", cardTitle: `👤 ${name.trim()}`, text: phone.trim() },
+        `👤 جهة اتصال: ${name.trim()}`
+      );
+    }
+
+    function sendLocationMessage() {
+      document.getElementById("attachSheet").classList.remove("open");
+      const place = prompt("اكتب اسم الموقع أو العنوان:", "موقعي الحالي 📍") || "الموقع الحالي 📍";
+      pushMessageToActiveChat({ kind: "card", cardTitle: "📍 موقع جغرافي", text: place.trim() }, `📍 ${place.trim()}`);
+    }
+
+    function sendPollMessage() {
+      document.getElementById("attachSheet").classList.remove("open");
+      const q = prompt("سؤال الاستطلاع:", "ما رأيكم؟") || "استطلاع رأي";
+      pushMessageToActiveChat({ kind: "card", cardTitle: `📊 ${q.trim()}`, text: "• نعم\n• لا" }, `📊 ${q.trim()}`);
+    }
+
+    function sendEventMessage() {
+      document.getElementById("attachSheet").classList.remove("open");
+      const ev = prompt("اسم المناسبة:", "لقاء الأصدقاء 📅") || "مناسبة جديدة";
+      pushMessageToActiveChat({ kind: "card", cardTitle: `📅 ${ev.trim()}`, text: "اليوم • دعوة فعّالة" }, `📅 ${ev.trim()}`);
+    }
+
+    /* Emoji / GIF / Stickers */
+    function togglePickerTray(initialTab) {
+      document.getElementById("attachSheet").classList.remove("open");
+      const tray = document.getElementById("pickerTray");
+      if (initialTab) pickerTab = initialTab;
+      tray.classList.toggle("open");
+      if (tray.classList.contains("open")) {
+        switchPickerTab(pickerTab);
+      }
+    }
+
+    function switchPickerTab(tab) {
+      pickerTab = tab;
+      document.getElementById("ptabEmoji").classList.toggle("active", tab === "emoji");
+      document.getElementById("ptabGif").classList.toggle("active", tab === "gif");
+      document.getElementById("ptabSticker").classList.toggle("active", tab === "sticker");
+
+      const body = document.getElementById("pickerBody");
+      body.className = "picker-body";
+
+      if (tab === "emoji") {
+        body.innerHTML = EMOJI_LIST.map((em) => `<button class="emoji-btn" onclick="insertEmojiToInput('${em}')">${em}</button>`).join("");
+      } else if (tab === "gif") {
+        body.classList.add("gifs-grid");
+        body.innerHTML = GIF_LIST.map((g) => `<button class="gif-tile" onclick="sendGifItem('${g.text}')">${g.label}</button>`).join("");
+      } else {
+        body.classList.add("stickers-grid");
+        body.innerHTML = state.stickers.map((st) => `
+          <div class="sticker-tile" onclick="sendStickerItem('${st.id}')">
+            <button class="sticker-del" title="حذف الملصق" onclick="event.stopPropagation(); deleteStickerItem('${st.id}')">✕</button>
+            ${st.kind === "image" ? `<img src="${st.value}" alt="ملصق" />` : `<span>${st.value}</span>`}
+          </div>
+        `).join("");
+      }
+    }
+
+    function insertEmojiToInput(em) {
+      const inp = document.getElementById("msgInput");
+      inp.value = (inp.value || "") + em;
+      inp.focus();
+      updateMicSendIcon();
+    }
+
+    function sendGifItem(label) {
+      document.getElementById("pickerTray").classList.remove("open");
+      pushMessageToActiveChat({ kind: "card", cardTitle: "GIF", text: label }, label);
+    }
+
+    function openSaveStickerPrompt() {
+      const choice = prompt("اكتب رمز/إيموجي للملصق أو اكتب (صورة) لاختيار صورة من جهازك:", "🌟");
+      if (choice === null) return;
+      if (choice.trim() === "صورة") {
+        document.getElementById("stickerImageInput").click();
+        return;
+      }
+      const val = choice.trim() || "✨";
+      state.stickers.unshift({ id: "stk_" + Date.now(), kind: "emoji", value: val });
+      saveState();
+      switchPickerTab("sticker");
+      showToast("تم حفظ الملصق");
+    }
+
+    function handleCustomStickerImage(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      state.stickers.unshift({ id: "stk_" + Date.now(), kind: "image", value: url });
+      saveState();
+      switchPickerTab("sticker");
+      showToast("تم حفظ ملصق الصورة");
+      e.target.value = "";
+    }
+
+    function sendStickerItem(id) {
+      const st = state.stickers.find((x) => x.id === id);
+      if (!st) return;
+      document.getElementById("pickerTray").classList.remove("open");
+      if (st.kind === "image") {
+        pushMessageToActiveChat({ kind: "sticker", stickerImg: st.value, text: "ملصق" }, "🏷️ ملصق");
+      } else {
+        pushMessageToActiveChat({ kind: "sticker", text: st.value }, `🏷️ ${st.value}`);
+      }
+    }
+
+    function deleteStickerItem(id) {
+      state.stickers = state.stickers.filter((x) => x.id !== id);
+      saveState();
+      switchPickerTab("sticker");
+      showToast("تم حذف الملصق");
+    }
+
+    /* Voice Recording */
     function handleMicOrSend() {
       const txt = document.getElementById("msgInput").value.trim();
       if (txt) {
@@ -2069,10 +2642,24 @@
       startVoice();
     }
 
-    function startVoice() {
+    async function startVoice() {
       if (voiceInterval) return;
       voiceSeconds = 0;
       voicePaused = false;
+      recordedChunks = [];
+      mediaRecorder = null;
+
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+          };
+          mediaRecorder.start();
+        }
+      } catch {}
+
       document.getElementById("voiceBar").classList.add("active");
       document.getElementById("voiceTimer").textContent = "00:00";
       voiceInterval = setInterval(() => {
@@ -2087,29 +2674,204 @@
 
     function togglePauseVoice() {
       voicePaused = !voicePaused;
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        try {
+          if (voicePaused && mediaRecorder.pause) mediaRecorder.pause();
+          if (!voicePaused && mediaRecorder.resume) mediaRecorder.resume();
+        } catch {}
+      }
       showToast(voicePaused ? "تم الإيقاف المؤقت" : "استئناف التسجيل");
+    }
+
+    function stopRecorderStream() {
+      if (mediaRecorder) {
+        try {
+          if (mediaRecorder.state !== "inactive") mediaRecorder.stop();
+          if (mediaRecorder.stream) mediaRecorder.stream.getTracks().forEach((t) => t.stop());
+        } catch {}
+        mediaRecorder = null;
+      }
     }
 
     function cancelVoice() {
       clearInterval(voiceInterval);
       voiceInterval = null;
       voiceSeconds = 0;
+      stopRecorderStream();
       document.getElementById("voiceBar").classList.remove("active");
     }
 
     function sendVoice() {
       const dur = document.getElementById("voiceTimer").textContent || "00:02";
-      cancelVoice();
+      clearInterval(voiceInterval);
+      voiceInterval = null;
+      document.getElementById("voiceBar").classList.remove("active");
+
+      const finalizeAudioMessage = (audioUrl) => {
+        if (audioUrl) {
+          pushMessageToActiveChat({ kind: "audio", mediaUrl: audioUrl, text: `رسالة صوتية (${dur})` }, `🎤 رسالة صوتية (${dur})`);
+        } else {
+          pushMessageToActiveChat({ text: `🎤 رسالة صوتية (${dur})` }, `🎤 رسالة صوتية (${dur})`);
+        }
+      };
+
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: "audio/webm" });
+          const url = blob.size ? URL.createObjectURL(blob) : "";
+          if (mediaRecorder && mediaRecorder.stream) {
+            mediaRecorder.stream.getTracks().forEach((t) => t.stop());
+          }
+          mediaRecorder = null;
+          finalizeAudioMessage(url);
+        };
+        mediaRecorder.stop();
+      } else {
+        stopRecorderStream();
+        finalizeAudioMessage("");
+      }
+    }
+
+    /* Call Screen (Audio & Video) */
+    async function openCallFromActive(mode) {
+      const chat = state.chats.find((c) => c.id === state.activeChatId) || state.chats[0];
+      if (!chat) return;
+      callMode = mode;
+      callMuted = false;
+      callSpeaker = false;
+      callSeconds = 0;
+
+      document.getElementById("callPeerName").textContent = chat.name;
+      document.getElementById("callBigAvatar").textContent = chat.name.trim()[0];
+      document.getElementById("callStatusLabel").textContent = mode === "video" ? "مكالمة فيديو • جار الاتصال..." : "مكالمة صوتية • جار الاتصال...";
+      document.getElementById("callTimerLabel").textContent = "00:00";
+      document.getElementById("callScreen").classList.add("open");
+
+      await applyCallVideoStream();
+
+      clearInterval(callTimerInterval);
+      callTimerInterval = setInterval(() => {
+        callSeconds++;
+        const m = String(Math.floor(callSeconds / 60)).padStart(2, "0");
+        const s = String(callSeconds % 60).padStart(2, "0");
+        document.getElementById("callTimerLabel").textContent = `${m}:${s}`;
+        if (callSeconds === 2) {
+          document.getElementById("callStatusLabel").textContent = mode === "video" ? "مكالمة فيديو نشطة" : "مكالمة صوتية نشطة";
+        }
+      }, 1000);
+    }
+
+    async function applyCallVideoStream() {
+      const vid = document.getElementById("callCameraVideo");
+      const centerInfo = document.getElementById("callCenterInfo");
+      const vidCircle = document.getElementById("callVideoCircle");
+
+      if (callStream) {
+        callStream.getTracks().forEach((t) => t.stop());
+        callStream = null;
+      }
+
+      if (callMode === "video") {
+        vidCircle.classList.add("active-state");
+        try {
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            callStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: callFacingMode }, audio: false });
+            vid.srcObject = callStream;
+            vid.classList.add("active");
+            centerInfo.style.background = "rgba(0,0,0,0.32)";
+            centerInfo.style.padding = "12px 18px";
+            centerInfo.style.borderRadius = "18px";
+            return;
+          }
+        } catch {}
+        vid.classList.remove("active");
+        centerInfo.style.background = "transparent";
+        document.getElementById("callStatusLabel").textContent = "مكالمة فيديو (معاينة واجهة)";
+      } else {
+        vidCircle.classList.remove("active-state");
+        vid.classList.remove("active");
+        centerInfo.style.background = "transparent";
+      }
+    }
+
+    function toggleCallVideoMode() {
+      callMode = callMode === "video" ? "audio" : "video";
+      applyCallVideoStream();
+    }
+
+    function switchCallCamera() {
+      callFacingMode = callFacingMode === "user" ? "environment" : "user";
+      if (callMode === "video") applyCallVideoStream();
+      else showToast("تم تبديل وضع الصوت");
+    }
+
+    function toggleCallMute() {
+      callMuted = !callMuted;
+      document.getElementById("callMuteCircle").classList.toggle("active-state", callMuted);
+      showToast(callMuted ? "تم كتم الميكروفون" : "تم تشغيل الميكروفون");
+    }
+
+    function toggleCallSpeaker() {
+      callSpeaker = !callSpeaker;
+      document.getElementById("callSpeakerCircle").classList.toggle("active-state", callSpeaker);
+      showToast(callSpeaker ? "السماعة الخارجية مفعّلة" : "سماعة الأذن مفعّلة");
+    }
+
+    function endActiveCall() {
+      clearInterval(callTimerInterval);
+      callTimerInterval = null;
+      if (callStream) {
+        callStream.getTracks().forEach((t) => t.stop());
+        callStream = null;
+      }
+      document.getElementById("callCameraVideo").classList.remove("active");
+      document.getElementById("callScreen").classList.remove("open");
+
+      const label = callMode === "video" ? "📹 مكالمة فيديو" : "📞 مكالمة صوتية";
+      const dur = document.getElementById("callTimerLabel").textContent || "00:02";
+      pushMessageToActiveChat({ kind: "card", cardTitle: label, text: `المدة: ${dur}` }, `${label} (${dur})`);
+
+      state.calls.unshift({
+        id: "call_" + Date.now(),
+        name: document.getElementById("callPeerName").textContent,
+        time: `الآن (${dur})`,
+        type: callMode === "video" ? "فيديو صادرة" : "صوتية صادرة"
+      });
+      saveState();
+      renderCalls();
+    }
+
+    /* Contact Profile Screen */
+    function openContactProfileScreen() {
       const chat = state.chats.find((c) => c.id === state.activeChatId);
       if (!chat) return;
-      const t = nowTimeStr();
-      const msg = `🎤 رسالة صوتية (${dur})`;
-      chat.messages.push({ id: Date.now(), from: "me", text: msg, time: t, ticks: "blue" });
-      chat.snippet = msg;
-      chat.time = t;
+      document.getElementById("profileDetailAvatar").textContent = chat.name.trim()[0];
+      document.getElementById("profileDetailName").textContent = chat.name;
+      document.getElementById("profileDetailPhone").textContent = chat.phone || chat.lastSeen || "";
+      document.getElementById("profileDetailSub").textContent = chat.lastSeen || "متصل";
+
+      const gal = document.getElementById("profileMediaGallery");
+      const mediaMsgs = chat.messages.filter((m) => m.kind === "image" && m.mediaUrl);
+      if (!mediaMsgs.length) {
+        gal.innerHTML = `<div style="grid-column:span 3;color:var(--muted);font-size:13px;padding:8px;">لا توجد صور محفوظة في هذه الدردشة بعد</div>`;
+      } else {
+        gal.innerHTML = mediaMsgs.map((m) => `<img src="${m.mediaUrl}" style="width:100%;height:92px;object-fit:cover;border-radius:8px;" />`).join("");
+      }
+      showScreen("contactProfileScreen");
+    }
+
+    function editActiveContactInfo() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      const newName = prompt("تعديل الاسم:", chat.name);
+      if (newName && newName.trim()) chat.name = newName.trim();
+      const newPhone = prompt("تعديل رقم الجوال:", chat.phone || "");
+      if (newPhone !== null) chat.phone = newPhone.trim();
       saveState();
-      renderMessages(chat);
       renderChats();
+      openChat(chat.id);
+      openContactProfileScreen();
+      showToast("تم حفظ بيانات جهة الاتصال");
     }
 
     function createNewGroupOrCommunity(isCommunity) {
@@ -2351,7 +3113,7 @@
     function renderCalls() {
       const box = document.getElementById("callsList");
       box.innerHTML = state.calls.map((c) => `
-        <div class="chat-row" onclick="showToast('اتصال بـ ${c.name}')">
+        <div class="chat-row" onclick="openCallFromActive('audio')">
           <div class="avatar-circle">${c.name.trim()[0]}</div>
           <div class="chat-main">
             <div class="chat-name">${c.name}</div>
