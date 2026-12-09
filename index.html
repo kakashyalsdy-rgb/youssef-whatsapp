@@ -3,1136 +3,1877 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#008069" />
-  <title>واتساب</title>
+  <meta name="theme-color" content="#108c52" />
+  <title>واتساب — نسخة تجريبية</title>
   <style>
     :root {
-      --accent: #00a884;
-      --primary: #008069;
-      --bg-app: #0b141a;
-      --bg-panel: #111b21;
-      --bg-card: #202c33;
-      --bg-hover: #2a3942;
-      --text-main: #e9edef;
-      --text-sub: #8696a0;
-      --bubble-out: #005c4b;
-      --bubble-in: #202c33;
-      --border: #222e35;
-      --read-blue: #53bdeb;
+      --green: #108c52;
+      --green-dark: #0b6b3e;
+      --green-bright: #21c063;
+      --green-soft: #d9fdd3;
+      --green-tint: #e7f8ef;
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --surface-2: #eff2f5;
+      --chat-bg: #efeae2;
+      --text: #111b21;
+      --muted: #667781;
+      --border: #e9edef;
+      --blue-tick: #34b7f1;
+      --danger: #d93025;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Naskh Arabic", "Cairo", Tahoma, sans-serif;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      background: var(--bg-app);
-      color: var(--text-main);
-      height: 100dvh;
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: var(--font);
+      background: #dfe5e7;
+      color: var(--text);
       overflow: hidden;
     }
 
-    .app {
-      max-width: 600px;
-      margin: 0 auto;
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
       height: 100dvh;
-      background: var(--bg-panel);
+      margin: 0 auto;
+      background: var(--bg);
       display: flex;
       flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.14);
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
       position: relative;
+      overflow: hidden;
     }
 
+    .screen.active {
+      display: flex;
+    }
+
+    /* Top Header */
     .top-bar {
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border);
-      z-index: 10;
-    }
-
-    .header-main {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: 10px 14px;
+      background: var(--bg);
+      min-height: 54px;
+      z-index: 10;
     }
 
-    .header-left {
+    .brand-title {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.3px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .mode-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-tint);
+      color: var(--green-dark);
+      border: 1px solid rgba(16, 140, 82, 0.22);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .icon-btn:active {
+      background: var(--surface-2);
+    }
+
+    /* Status Strip on Chats */
+    .status-strip {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 6px 14px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .strip-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 66px;
+      flex-shrink: 0;
       cursor: pointer;
     }
 
-    .mini-avatar, .avatar, .profile-big-avatar {
+    .avatar-ring {
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
+      padding: 2.5px;
+      background: #cfd6da;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-ring.unseen {
+      background: conic-gradient(var(--green-bright) 0 360deg);
+    }
+
+    .avatar-ring img,
+    .avatar-ring .avatar-ph {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      background: #d8dee2;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    .plus-badge {
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    .strip-label {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--text);
+      text-align: center;
+      width: 100%;
+      white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Search Box */
+    .search-wrap {
+      padding: 8px 14px 6px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 9px 14px;
+      border: 1px solid #eef1f3;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 14px;
+      font-family: var(--font);
+      color: var(--text);
+    }
+
+    .ai-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #4deeea, #3b82f6, #a855f7);
       flex-shrink: 0;
     }
 
-    .mini-avatar { width: 38px; height: 38px; }
-    .avatar { width: 46px; height: 46px; }
-    .profile-big-avatar { width: 92px; height: 92px; font-size: 2rem; }
-
-    .mini-avatar img, .avatar img, .profile-big-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    /* Filter Chips */
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
 
-    .avatar.status-ring {
-      border: 2.5px solid var(--accent);
+    .filter-chips::-webkit-scrollbar {
+      display: none;
     }
 
-    .brand {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .sub-user {
-      font-size: 0.75rem;
-      color: var(--text-sub);
-    }
-
-    .icon-btn {
-      background: transparent;
+    .chip {
       border: none;
-      color: var(--text-sub);
-      font-size: 1.1rem;
-      cursor: pointer;
-      padding: 8px;
-      border-radius: 50%;
-    }
-
-    .icon-btn:hover {
-      background: var(--bg-hover);
-      color: var(--text-main);
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      text-align: center;
-    }
-
-    .tab {
-      padding: 10px 4px;
-      font-size: 0.85rem;
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 13px;
       font-weight: 600;
-      color: var(--text-sub);
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
+      padding: 6px 13px;
+      border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .tab.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
+    .chip.active {
+      background: var(--green-tint);
+      color: var(--green-dark);
     }
 
-    .search-wrap {
-      padding: 8px 14px;
-    }
-
-    .search-input {
-      width: 100%;
-      background: var(--bg-card);
-      border: none;
-      outline: none;
-      color: var(--text-main);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-    }
-
-    .list-area {
+    /* Scrollable Lists */
+    .scroll-area {
       flex: 1;
       overflow-y: auto;
       padding-bottom: 84px;
     }
 
-    .section-label {
-      padding: 10px 16px 4px;
-      font-size: 0.78rem;
-      color: var(--text-sub);
-      font-weight: 700;
-    }
-
-    .row {
+    .chat-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 11px 16px;
+      padding: 10px 14px;
       cursor: pointer;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      transition: background 0.12s;
     }
 
-    .row:hover {
-      background: var(--bg-hover);
+    .chat-row:active {
+      background: var(--surface);
     }
 
-    .row-meta {
+    .avatar-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #dce3e7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: #2c3e50;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .chat-main {
       flex: 1;
       min-width: 0;
     }
 
-    .row-top {
+    .chat-top {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 3px;
+      align-items: baseline;
+      gap: 8px;
     }
 
-    .row-name {
+    .chat-name {
+      font-size: 16px;
       font-weight: 600;
-      font-size: 0.96rem;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .row-sub {
-      font-size: 0.82rem;
-      color: var(--text-sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .fab {
-      position: fixed;
-      bottom: 20px;
-      left: max(18px, calc(50% - 282px + 18px));
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: var(--accent);
-      color: #0b141a;
-      border: none;
-      font-size: 1.55rem;
-      font-weight: 700;
-      cursor: pointer;
-      z-index: 20;
-    }
-
-    .full-screen {
-      position: absolute;
-      inset: 0;
-      background: var(--bg-app);
-      display: none;
-      flex-direction: column;
-      z-index: 30;
-    }
-
-    .full-screen.open {
-      display: flex;
-    }
-
-    .screen-header {
-      background: var(--bg-panel);
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .messages-box {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background-color: #0b141a;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
-      background-size: 18px 18px;
-    }
-
-    .msg-wrap {
-      display: flex;
-      flex-direction: column;
-      max-width: 82%;
-    }
-
-    .msg-wrap.me { align-self: flex-end; }
-    .msg-wrap.them { align-self: flex-start; }
-
-    .bubble {
-      padding: 8px 12px 6px;
-      border-radius: 12px;
-      font-size: 0.93rem;
-      line-height: 1.4;
-      cursor: pointer;
-    }
-
-    .me .bubble { background: var(--bubble-out); }
-    .them .bubble { background: var(--bubble-in); }
-
-    .msg-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 5px;
-      margin-top: 3px;
-      font-size: 0.72rem;
-      color: rgba(233, 237, 239, 0.75);
-    }
-
-    .ticks-read { color: var(--read-blue); font-weight: 700; }
-    .ticks-unread { color: #8696a0; font-weight: 700; }
-
-    .msg-actions {
-      display: none;
-      gap: 6px;
-      margin-top: 4px;
-    }
-
-    .msg-wrap.selected .msg-actions { display: flex; }
-
-    .chip {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.76rem;
-      cursor: pointer;
-    }
-
-    .composer {
-      background: var(--bg-panel);
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-top: 1px solid var(--border);
-    }
-
-    .composer input {
-      flex: 1;
-      background: var(--bg-card);
-      border: none;
-      outline: none;
-      color: var(--text-main);
-      padding: 10px 14px;
-      border-radius: 20px;
-      font-size: 0.92rem;
-    }
-
-    .circle-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: none;
-      background: var(--accent);
-      color: #0b141a;
-      font-weight: 700;
-      cursor: pointer;
+    .chat-time {
+      font-size: 12px;
+      color: var(--muted);
       flex-shrink: 0;
     }
 
-    .circle-btn.recording {
-      background: #e53935;
-      color: #fff;
-    }
-
-    .settings-body {
-      flex: 1;
-      overflow-y: auto;
-      background: var(--bg-panel);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .profile-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .field {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 9px 12px;
-      border-radius: 9px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0b141a;
-      border: none;
-      padding: 10px 14px;
-      border-radius: 9px;
+    .chat-time.unread {
+      color: var(--green-bright);
       font-weight: 700;
-      cursor: pointer;
     }
 
-    .setting-item {
+    .chat-sub {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-      font-size: 0.9rem;
+      gap: 8px;
+      margin-top: 3px;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      display: none;
-      align-items: flex-end;
+    .chat-snippet {
+      font-size: 14px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ticks {
+      color: var(--blue-tick);
+      font-weight: 700;
+      margin-left: 3px;
+      font-size: 13px;
+    }
+
+    .unread-badge {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--green-bright);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      z-index: 40;
+      flex-shrink: 0;
     }
 
-    .modal-backdrop.open { display: flex; }
+    /* FAB */
+    .fab {
+      position: fixed;
+      bottom: 74px;
+      left: max(18px, calc(50% - 222px));
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: none;
+      background: var(--green-bright);
+      color: #fff;
+      font-size: 24px;
+      box-shadow: 0 4px 14px rgba(16, 140, 82, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 15;
+    }
 
-    .modal-sheet {
-      width: 100%;
-      max-width: 600px;
-      max-height: 85dvh;
-      background: var(--bg-panel);
-      border-top-left-radius: 18px;
-      border-top-right-radius: 18px;
-      padding: 16px;
-      overflow-y: auto;
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 6px 0 8px;
+      z-index: 12;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: var(--font);
+    }
+
+    .nav-pill {
+      width: 54px;
+      height: 30px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      position: relative;
+    }
+
+    .nav-item.active .nav-pill {
+      background: var(--green-tint);
+      color: var(--green-dark);
+    }
+
+    .nav-label {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .nav-item.active .nav-label {
+      font-weight: 700;
+    }
+
+    .mini-badge {
+      position: absolute;
+      top: 1px;
+      right: 6px;
+      background: var(--green-bright);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 999px;
+      line-height: 15px;
+    }
+
+    /* Dropdown Menu */
+    .dropdown-menu {
+      position: fixed;
+      top: 52px;
+      left: 14px;
+      width: 230px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+      padding: 6px 0;
+      z-index: 40;
+      display: none;
+    }
+
+    .dropdown-menu.open {
+      display: block;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 11px 16px;
+      text-align: right;
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+      display: block;
+    }
+
+    .dropdown-item:hover {
+      background: var(--surface);
+    }
+
+    /* Sub-headers */
+    .sub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .sub-header-right {
+      display: flex;
+      align-items: center;
       gap: 10px;
+      min-width: 0;
+    }
+
+    .sub-title {
+      font-size: 17px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sub-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Chat Room */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      background: var(--chat-bg);
+      background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0);
+      background-size: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-bubble {
+      max-width: 82%;
+      padding: 7px 10px 5px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      position: relative;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+      word-break: break-word;
+    }
+
+    .msg-in {
+      align-self: flex-start;
+      background: #fff;
+      border-top-right-radius: 2px;
+    }
+
+    .msg-out {
+      align-self: flex-end;
+      background: var(--green-soft);
+      border-top-left-radius: 2px;
+    }
+
+    .msg-fwd {
+      font-size: 11px;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .composer-wrap {
+      padding: 6px 8px 10px;
+      background: var(--chat-bg);
+    }
+
+    .composer-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .input-pill {
+      flex: 1;
+      background: #fff;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      padding: 4px 10px;
+      gap: 6px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .input-pill input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-family: var(--font);
+      padding: 6px 2px;
+    }
+
+    .round-green-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--green-bright);
+      color: #fff;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .voice-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border-radius: 24px;
+      padding: 8px 14px;
+      margin-bottom: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .voice-bar.active {
+      display: flex;
+    }
+
+    .attach-sheet {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .attach-sheet.open {
+      display: grid;
+    }
+
+    .attach-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font);
+      font-size: 12px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .attach-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      border: 1px solid var(--border);
+    }
+
+    /* Updates & Status */
+    .section-heading {
+      padding: 12px 14px 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .status-viewer {
       position: fixed;
       inset: 0;
-      background: #000;
-      z-index: 50;
+      max-width: 480px;
+      margin: 0 auto;
+      background: #111;
+      color: #fff;
+      z-index: 60;
       display: none;
       flex-direction: column;
       justify-content: space-between;
-      padding: 16px;
+      padding: 14px;
     }
 
-    .status-viewer.open { display: flex; }
+    .status-viewer.open {
+      display: flex;
+    }
 
-    .status-content {
+    .progress-track {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: #fff;
+    }
+
+    .status-body {
       flex: 1;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 20px;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.6;
     }
 
-    .status-content img, .status-content video {
-      max-width: 100%;
-      max-height: 75vh;
-      border-radius: 12px;
+    .status-reply-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-reply-row input {
+      flex: 1;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: var(--font);
+      outline: none;
+    }
+
+    .status-reply-row input::placeholder {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Settings */
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+    }
+
+    .setting-row:active {
+      background: var(--surface);
+    }
+
+    .setting-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .setting-icon {
+      font-size: 20px;
+      width: 26px;
+      text-align: center;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .setting-title {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .setting-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cfd6da;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      right: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--green-bright);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(-18px);
+    }
+
+    .action-green-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--green-bright);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #202c33;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="top-bar">
-      <div class="header-main">
-        <div class="header-left" onclick="openSettings()">
-          <div class="mini-avatar" id="headerAvatar">ي</div>
-          <div>
-            <div class="brand">واتساب</div>
-            <div class="sub-user" id="headerSub">يوسف • محلي</div>
+  <div class="app-shell">
+    <!-- MAIN SCREEN -->
+    <div id="mainScreen" class="screen active">
+      <div class="top-bar">
+        <div class="brand-title">
+          <span>واتساب</span>
+          <span id="syncModeBadge" class="mode-pill">محلي</span>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" title="الكاميرا" onclick="openStatusCreator('camera')">📷</button>
+          <button class="icon-btn" title="بحث" onclick="document.getElementById('mainSearch').focus()">🔍</button>
+          <button class="icon-btn" title="المزيد" onclick="toggleDropdown(event)">⋮</button>
+        </div>
+      </div>
+
+      <!-- Chats Tab Content -->
+      <div id="tabChats" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+        <div class="status-strip" id="chatStatusStrip"></div>
+
+        <div class="search-wrap">
+          <div class="search-box">
+            <span class="ai-dot"></span>
+            <input id="mainSearch" type="text" placeholder="اسأل Meta AI أو ابحث" oninput="renderChats()" />
           </div>
         </div>
-        <div>
-          <button class="icon-btn" onclick="openContactsModal()" title="جهة اتصال جديدة">➕</button>
-          <button class="icon-btn" onclick="openSettings()" title="الإعدادات">⚙️</button>
+
+        <div class="filter-chips" id="filterChips">
+          <button class="chip active" data-filter="all" onclick="setFilter('all', this)">الكل</button>
+          <button class="chip" data-filter="unread" onclick="setFilter('unread', this)">غير مقروءة</button>
+          <button class="chip" data-filter="fav" onclick="setFilter('fav', this)">المفضلة</button>
+          <button class="chip" data-filter="groups" onclick="setFilter('groups', this)">المجموعات</button>
+          <button class="chip" data-filter="people" onclick="setFilter('people', this)">الأشخاص</button>
+          <button class="chip" onclick="showToast('إدارة الفلاتر')">+</button>
+        </div>
+
+        <div class="scroll-area" id="chatsList"></div>
+        <button class="fab" title="دردشة جديدة" onclick="openContactsScreen()">💬</button>
+      </div>
+
+      <!-- Updates Tab Content -->
+      <div id="tabUpdates" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+        <div class="scroll-area">
+          <div class="section-heading">
+            <span>الحالة</span>
+            <span>🔒</span>
+          </div>
+
+          <div class="chat-row" onclick="openStatusCreator('text')">
+            <div class="avatar-ring">
+              <div class="avatar-ph">ي</div>
+              <span class="plus-badge">+</span>
+            </div>
+            <div class="chat-main">
+              <div class="chat-name">إضافة حالة</div>
+              <div class="chat-snippet">ما حالتك المزاجية الحالية؟</div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <span>الحالات الحديثة</span>
+          </div>
+          <div id="recentStatusesList"></div>
+
+          <div class="section-heading">
+            <span>القنوات</span>
+            <button class="icon-btn" style="width:28px;height:28px;font-size:18px;" onclick="showToast('استكشاف قنوات جديدة')">+</button>
+          </div>
+          <div id="channelsList"></div>
+        </div>
+        <button class="fab" title="إضافة حالة" onclick="openStatusCreator('camera')">📷</button>
+      </div>
+
+      <!-- Communities Tab Content -->
+      <div id="tabCommunities" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+        <div class="scroll-area">
+          <div class="chat-row" onclick="showToast('إنشاء مجتمع جديد')">
+            <div class="avatar-circle" style="background:#e7f8ef;color:var(--green-dark);">👥</div>
+            <div class="chat-main">
+              <div class="chat-name">مجتمع جديد</div>
+              <div class="chat-snippet">تنظيم المجموعات الفرعية والإعلانات</div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="tabs">
-        <button class="tab active" data-tab="chats">الدردشات</button>
-        <button class="tab" data-tab="updates">التحديثات</button>
-        <button class="tab" data-tab="communities">المجتمعات</button>
-        <button class="tab" data-tab="calls">المكالمات</button>
+      <!-- Calls Tab Content -->
+      <div id="tabCalls" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+        <div class="scroll-area" id="callsList"></div>
+        <button class="fab" title="مكالمة جديدة" onclick="showToast('بدء مكالمة جديدة')">📞</button>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="bottom-nav">
+        <button class="nav-item active" data-tab="chats" onclick="switchTab('chats', this)">
+          <div class="nav-pill">💬<span class="mini-badge" id="totalUnreadBadge">2</span></div>
+          <span class="nav-label">الدردشات</span>
+        </button>
+        <button class="nav-item" data-tab="updates" onclick="switchTab('updates', this)">
+          <div class="nav-pill">◎</div>
+          <span class="nav-label">التحديثات</span>
+        </button>
+        <button class="nav-item" data-tab="communities" onclick="switchTab('communities', this)">
+          <div class="nav-pill">👥</div>
+          <span class="nav-label">المجتمعات</span>
+        </button>
+        <button class="nav-item" data-tab="calls" onclick="switchTab('calls', this)">
+          <div class="nav-pill">📞</div>
+          <span class="nav-label">المكالمات</span>
+        </button>
       </div>
     </div>
 
-    <div class="search-wrap" id="searchWrap">
-      <input class="search-input" id="searchInput" type="search" placeholder="بحث..." />
+    <!-- THREE DOT MENU -->
+    <div id="dropdownMenu" class="dropdown-menu">
+      <button class="dropdown-item" onclick="closeDropdown(); showToast('مجموعة جديدة')">مجموعة جديدة</button>
+      <button class="dropdown-item" onclick="closeDropdown(); showToast('مجتمع جديد')">مجتمع جديد</button>
+      <button class="dropdown-item" onclick="closeDropdown(); showToast('قوائم الرسائل الجماعية')">قوائم الرسائل الجماعية</button>
+      <button class="dropdown-item" onclick="closeDropdown(); showToast('الأجهزة المرتبطة')">الأجهزة المرتبطة</button>
+      <button class="dropdown-item" onclick="closeDropdown(); showToast('الرسائل المميزة بنجمة')">مميزة بنجمة</button>
+      <button class="dropdown-item" onclick="closeDropdown(); markAllRead()">قراءة الكل</button>
+      <button class="dropdown-item" onclick="closeDropdown(); openSubScreen('privacyScreen')">خصوصية الحالة</button>
+      <button class="dropdown-item" onclick="closeDropdown(); showToast('المناسبات')">المناسبات</button>
+      <button class="dropdown-item" onclick="closeDropdown(); openSubScreen('settingsScreen')">الإعدادات</button>
     </div>
 
-    <div class="list-area" id="mainList"></div>
-    <button class="fab" id="fabBtn" title="إضافة / بدء">+</button>
-
-    <!-- Chat Screen -->
-    <div class="full-screen" id="chatScreen">
-      <div class="screen-header">
-        <button class="icon-btn" onclick="closeChat()">→</button>
-        <div class="avatar" id="chatAvatar">م</div>
-        <div class="row-meta">
-          <div class="row-name" id="chatName">اسم</div>
-          <div class="row-sub" id="chatSub">متصل</div>
+    <!-- CONTACTS SCREEN -->
+    <div id="contactsScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="showScreen('mainScreen')">←</button>
+          <div>
+            <div class="sub-title">تحديد جهة اتصال</div>
+            <div class="sub-subtitle" id="contactsCountLabel">60 جهة اتصال</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" onclick="toggleContactSearch()">🔍</button>
+          <button class="icon-btn" onclick="showToast('خيارات جهات الاتصال')">⋮</button>
         </div>
       </div>
 
-      <div class="messages-box" id="messagesBox"></div>
+      <div id="contactSearchBar" class="search-wrap" style="display:none;">
+        <div class="search-box">
+          <input id="contactSearchInput" type="text" placeholder="ابحث بالاسم أو الرقم..." oninput="renderContacts()" />
+        </div>
+      </div>
 
-      <form class="composer" id="msgForm">
-        <input type="text" id="msgInput" placeholder="مراسلة..." autocomplete="off" />
-        <button type="button" class="circle-btn" id="voiceBtn" title="رسالة صوتية">🎤</button>
-        <button type="submit" class="circle-btn" id="sendBtn" style="display:none;">➤</button>
-      </form>
+      <div class="scroll-area" id="contactsList"></div>
     </div>
 
-    <!-- Settings & Profile Screen -->
-    <div class="full-screen" id="settingsScreen">
-      <div class="screen-header">
-        <button class="icon-btn" onclick="closeSettings()">→</button>
-        <div class="row-name">الإعدادات والملف الشخصي</div>
+    <!-- CHAT ROOM SCREEN -->
+    <div id="chatRoomScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="showScreen('mainScreen')">←</button>
+          <div class="avatar-circle" id="roomAvatar" style="width:38px;height:38px;font-size:15px;">م</div>
+          <div>
+            <div class="sub-title" id="roomTitle">محادثة</div>
+            <div class="sub-subtitle" id="roomSub">متصل الآن</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" onclick="showToast('مكالمة فيديو')">📹</button>
+          <button class="icon-btn" onclick="showToast('مكالمة صوتية')">📞</button>
+          <button class="icon-btn" onclick="showToast('خيارات المحادثة')">⋮</button>
+        </div>
       </div>
-      <div class="settings-body">
-        <div class="profile-box">
-          <div class="profile-big-avatar" id="profileBigAvatar">ي</div>
-          <label class="chip" style="cursor:pointer; padding:6px 12px;">
-            تغيير صورة الملف الشخصي
-            <input type="file" id="profilePhotoInput" accept="image/*" hidden />
-          </label>
+
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <div class="composer-wrap">
+        <div id="voiceBar" class="voice-bar">
+          <button class="icon-btn" style="color:var(--danger);" onclick="cancelVoice()">🗑️</button>
+          <span id="voiceTimer" style="font-weight:700;font-size:14px;">00:00</span>
+          <button class="chip active" onclick="togglePauseVoice()">إيقاف مؤقت</button>
+          <button class="round-green-btn" style="width:38px;height:38px;font-size:16px;" onclick="sendVoice()">➤</button>
         </div>
 
-        <label class="row-sub">الاسم</label>
-        <input class="field" id="profileNameInput" type="text" />
-
-        <label class="row-sub">حول</label>
-        <input class="field" id="profileAboutInput" type="text" placeholder="اكتب نبذة..." />
-
-        <label class="row-sub">اسم المستخدم</label>
-        <input class="field" id="profileUsernameInput" type="text" placeholder="@youssef" />
-
-        <button class="btn-primary" onclick="saveProfile()">حفظ الملف الشخصي</button>
-
-        <div class="setting-item">
-          <span>مؤشرات قراءة الرسائل (صح أزرق)</span>
-          <input type="checkbox" id="readReceiptsToggle" checked onchange="saveSettings()" />
+        <div class="composer-row">
+          <div class="input-pill">
+            <button class="icon-btn" style="width:30px;height:30px;font-size:19px;" onclick="showToast('الملصقات والرموز')">😊</button>
+            <input id="msgInput" type="text" placeholder="مراسلة" onkeydown="if(event.key==='Enter') sendTextMessage()" />
+            <button class="icon-btn" style="width:30px;height:30px;font-size:18px;" onclick="toggleAttachSheet()">📎</button>
+            <button class="icon-btn" style="width:30px;height:30px;font-size:18px;" onclick="openStatusCreator('camera')">📷</button>
+          </div>
+          <button id="micOrSendBtn" class="round-green-btn" onclick="handleMicOrSend()">🎤</button>
         </div>
 
-        <div class="setting-item">
-          <span>إظهار آخر ظهور</span>
-          <input type="checkbox" id="lastSeenToggle" checked onchange="saveSettings()" />
+        <div id="attachSheet" class="attach-sheet">
+          <button class="attach-item" onclick="sendAttachment('مستند')"><div class="attach-icon">📄</div><span>مستند</span></button>
+          <button class="attach-item" onclick="sendAttachment('المعرض')"><div class="attach-icon">🖼️</div><span>المعرض</span></button>
+          <button class="attach-item" onclick="sendAttachment('الكاميرا')"><div class="attach-icon">📷</div><span>الكاميرا</span></button>
+          <button class="attach-item" onclick="sendAttachment('الموقع')"><div class="attach-icon">📍</div><span>الموقع</span></button>
+          <button class="attach-item" onclick="sendAttachment('جهة اتصال')"><div class="attach-icon">👤</div><span>جهة اتصال</span></button>
+          <button class="attach-item" onclick="sendAttachment('استطلاع رأي')"><div class="attach-icon">📊</div><span>استطلاع رأي</span></button>
+          <button class="attach-item" onclick="sendAttachment('مناسبة')"><div class="attach-icon">📅</div><span>مناسبة</span></button>
+          <button class="attach-item" onclick="sendAttachment('صور AI')"><div class="attach-icon">✨</div><span>صور AI</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATUS CREATOR SCREEN -->
+    <div id="statusCreatorScreen" class="screen" style="background:#181d20;color:#fff;">
+      <div class="sub-header" style="background:transparent;border:none;color:#fff;">
+        <div class="sub-header-right">
+          <button class="icon-btn" style="color:#fff;" onclick="showScreen('mainScreen')">✕</button>
+          <div class="sub-title">إضافة حالة</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 16px;">
+        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('حالة صوتية 🎤')"><div class="attach-icon" style="background:#263036;border-color:#35424a;">🎤</div><span>صوتية</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مخطط منظم 📋')"><div class="attach-icon" style="background:#263036;border-color:#35424a;">📋</div><span>مخطط</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مقطع صوتي / موسيقى 🎵')"><div class="attach-icon" style="background:#263036;border-color:#35424a;">🎵</div><span>موسيقى</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('حالة نصية ✍️')"><div class="attach-icon" style="background:#263036;border-color:#35424a;">T</div><span>نص</span></button>
+      </div>
+
+      <div style="padding:10px 14px;flex:1;display:flex;flex-direction:column;gap:10px;">
+        <div style="font-size:14px;color:#cfd6da;">المستخدمة حديثاً ▾</div>
+        <input id="statusTextInput" type="text" placeholder="اكتب نص الحالة أو الشرح التوضيحي..." style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #39444a;background:#222a2f;color:#fff;font-family:var(--font);outline:none;" />
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px;">
+          <button class="chip" style="background:#263036;color:#fff;" onclick="fillSampleStatus('مساء الخير والسرور ✨')">مساء الخير ✨</button>
+          <button class="chip" style="background:#263036;color:#fff;" onclick="fillSampleStatus('قيد التجربة والعمل 🚀')">قيد التجربة 🚀</button>
+          <button class="chip" style="background:#263036;color:#fff;" onclick="fillSampleStatus('أجواء هادئة ☕')">أجواء هادئة ☕</button>
+        </div>
+      </div>
+
+      <div style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;background:#121619;">
+        <span style="font-size:12px;color:#aebac1;">الحالة (لا توجد جهات اتصال مستثناة)</span>
+        <button class="round-green-btn" onclick="submitNewStatus()">➤</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS SCREEN -->
+    <div id="settingsScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="showScreen('mainScreen')">←</button>
+          <div class="sub-title">الإعدادات</div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" onclick="showToast('بحث في الإعدادات')">🔍</button>
+          <button class="icon-btn" onclick="showToast('رمز QR الخاص بك')">⊞</button>
+        </div>
+      </div>
+
+      <div class="scroll-area">
+        <div class="profile-card" onclick="openSubScreen('accountScreen')">
+          <div class="avatar-circle" style="width:62px;height:62px;">ي</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:18px;font-weight:700;">يوسف</div>
+            <div style="font-size:13px;color:var(--muted);">kakashyalsdy</div>
+            <div class="pill-note">💭 شارك فكرة...</div>
+          </div>
+          <span>⌄</span>
         </div>
 
-        <div class="setting-item">
-          <span>لون السمة</span>
-          <input type="color" id="themeColorInput" value="#00a884" onchange="applyThemeColor()" />
+        <div class="setting-row" onclick="showToast('الاشتراكات والمزايا')">
+          <div class="setting-left"><div class="setting-icon">◇</div><div><div class="setting-title">الاشتراكات</div><div class="setting-sub">استكشاف مزايا مميزة</div></div></div>
         </div>
+        <div class="setting-row" onclick="showToast('الأجهزة المرتبطة')">
+          <div class="setting-left"><div class="setting-icon">💻</div><div><div class="setting-title">الأجهزة المرتبطة</div><div class="setting-sub">استخدام واتساب على أجهزة أخرى</div></div></div>
+        </div>
+        <div class="setting-row" onclick="openSubScreen('accountScreen')">
+          <div class="setting-left"><div class="setting-icon">🔑</div><div><div class="setting-title">الحساب</div><div class="setting-sub">إشعارات الأمان، تغيير الرقم</div></div></div>
+        </div>
+        <div class="setting-row" onclick="openSubScreen('privacyScreen')">
+          <div class="setting-left"><div class="setting-icon">🔒</div><div><div class="setting-title">الخصوصية</div><div class="setting-sub">الحسابات المحظورة، الرسائل ذاتية الاختفاء</div></div></div>
+        </div>
+        <div class="setting-row" onclick="showToast('إدارة القوائم')">
+          <div class="setting-left"><div class="setting-icon">📋</div><div><div class="setting-title">القوائم</div><div class="setting-sub">إدارة الأشخاص والمجموعات</div></div></div>
+        </div>
+        <div class="setting-row" onclick="openSubScreen('chatsSettingsScreen')">
+          <div class="setting-left"><div class="setting-icon">💬</div><div><div class="setting-title">الدردشات</div><div class="setting-sub">سجل الدردشة، نسخة احتياطية</div></div></div>
+        </div>
+        <div class="setting-row" onclick="showToast('الشكل والسمات')">
+          <div class="setting-left"><div class="setting-icon">🎨</div><div><div class="setting-title">الشكل</div><div class="setting-sub">سمة الدردشة، أيقونة التطبيق، سمة التطبيق</div></div></div>
+        </div>
+        <div class="setting-row" onclick="showToast('الرسائل الجماعية')">
+          <div class="setting-left"><div class="setting-icon">📢</div><div><div class="setting-title">رسائل جماعية</div><div class="setting-sub">إدارة القوائم وإرسال الرسائل الجماعية</div></div></div>
+        </div>
+        <div class="setting-row" onclick="showToast('المناسبات')">
+          <div class="setting-left"><div class="setting-icon">📅</div><div><div class="setting-title">المناسبات</div><div class="setting-sub">عرض المناسبات وإدارتها</div></div></div>
+        </div>
+        <div class="setting-row" onclick="showToast('الإشعارات')">
+          <div class="setting-left"><div class="setting-icon">🔔</div><div><div class="setting-title">الإشعارات</div><div class="setting-sub">نغمات الرسالة والمجموعة والمكالمة</div></div></div>
+        </div>
+        <div class="setting-row" onclick="showToast('التخزين والبيانات')">
+          <div class="setting-left"><div class="setting-icon">↻</div><div><div class="setting-title">التخزين والبيانات</div><div class="setting-sub">استعمال الشبكة، التنزيل التلقائي</div></div></div>
+        </div>
+        <div class="setting-row" onclick="showToast('عناصر تحكم ولي الأمر')">
+          <div class="setting-left"><div class="setting-icon">👪</div><div><div class="setting-title">عناصر تحكم ولي الأمر</div><div class="setting-sub">إعدادات لعائلتك</div></div></div>
+        </div>
+        <div class="setting-row" onclick="showToast('إمكانية الوصول')">
+          <div class="setting-left"><div class="setting-icon">♿</div><div><div class="setting-title">الوصول</div><div class="setting-sub">زيادة التباين، الرسوم المتحركة</div></div></div>
+        </div>
+        <div class="setting-row" onclick="showToast('لغة التطبيق: العربية')">
+          <div class="setting-left"><div class="setting-icon">🌐</div><div><div class="setting-title">لغة التطبيق</div><div class="setting-sub">العربية (لغة الجهاز)</div></div></div>
+        </div>
+        <div class="setting-row" onclick="showToast('المساعدة والملاحظات')">
+          <div class="setting-left"><div class="setting-icon">❓</div><div><div class="setting-title">المساعدة والملاحظات</div><div class="setting-sub">مركز المساعدة، اتصل بنا، سياسة الخصوصية</div></div></div>
+        </div>
+        <div class="setting-row" onclick="showToast('تم نسخ رابط الدعوة')">
+          <div class="setting-left"><div class="setting-icon">👥</div><div><div class="setting-title">دعوة صديق</div></div></div>
+        </div>
+        <div class="setting-row" onclick="showToast('أنت على أحدث نسخة')">
+          <div class="setting-left"><div class="setting-icon">📱</div><div><div class="setting-title">تحديثات التطبيق</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT SETTINGS SCREEN -->
+    <div id="accountScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openSubScreen('settingsScreen')">←</button>
+          <div class="sub-title">الحساب</div>
+        </div>
+      </div>
+      <div class="scroll-area">
+        <div class="setting-row" onclick="showToast('إضافة حساب')"><div class="setting-left"><div class="setting-icon">👤+</div><div class="setting-title">إضافة حساب</div></div></div>
+        <div class="setting-row" onclick="showToast('مفاتيح المرور')"><div class="setting-left"><div class="setting-icon">🗝️</div><div class="setting-title">مفاتيح المرور</div></div></div>
+        <div class="setting-row" onclick="showToast('كلمة السر')"><div class="setting-left"><div class="setting-icon">•••</div><div class="setting-title">كلمة السر</div></div></div>
+        <div class="setting-row" onclick="showToast('البريد الإلكتروني')"><div class="setting-left"><div class="setting-icon">✉️</div><div class="setting-title">البريد الإلكتروني</div></div></div>
+        <div class="setting-row" onclick="showToast('التحقق بخطوتين')"><div class="setting-left"><div class="setting-icon">🔐</div><div class="setting-title">التحقق بخطوتين</div></div></div>
+        <div class="setting-row" onclick="showToast('إشعارات الأمان')"><div class="setting-left"><div class="setting-icon">🛡️</div><div class="setting-title">إشعارات الأمان</div></div></div>
+        <div class="setting-row" onclick="showToast('اسم المستخدم: @kakashyalsdy')"><div class="setting-left"><div class="setting-icon">@</div><div class="setting-title">اسم المستخدم</div></div></div>
+        <div class="setting-row" onclick="showToast('تغيير رقم الهاتف')"><div class="setting-left"><div class="setting-icon">📞</div><div class="setting-title">تغيير رقم الهاتف</div></div></div>
+        <div class="setting-row" onclick="showToast('تفضيلات إعلانات الحالة والقنوات')"><div class="setting-left"><div class="setting-icon">📢</div><div class="setting-title">تفضيلات إعلانات الحالة والقنوات</div></div></div>
+        <div class="setting-row" onclick="showToast('تم تسجيل الخروج محلياً')"><div class="setting-left"><div class="setting-icon" style="color:var(--danger);">↪</div><div class="setting-title" style="color:var(--danger);">تسجيل الخروج</div></div></div>
+      </div>
+    </div>
+
+    <!-- PRIVACY SCREEN -->
+    <div id="privacyScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openSubScreen('settingsScreen')">←</button>
+          <div class="sub-title">الخصوصية</div>
+        </div>
+      </div>
+      <div class="scroll-area">
+        <div class="setting-row" onclick="showToast('آخر ظهور ومتصل الآن')"><div><div class="setting-title">آخر ظهور ومتصل الآن</div><div class="setting-sub">الكل</div></div></div>
+        <div class="setting-row" onclick="showToast('صورة الملف الشخصي')"><div><div class="setting-title">صورة الملف الشخصي</div><div class="setting-sub">الكل</div></div></div>
+        <div class="setting-row" onclick="showToast('حول')"><div><div class="setting-title">حول</div><div class="setting-sub">جهات اتصالي</div></div></div>
+        <div class="setting-row" onclick="showToast('الحالة')"><div><div class="setting-title">الحالة</div><div class="setting-sub">جهات اتصالي</div></div></div>
+        <div class="setting-row">
+          <div><div class="setting-title">مؤشرات قراءة الرسائل</div><div class="setting-sub">إذا أوقفت تشغيل مؤشرات قراءة الرسائل، فلن تتمكن من إرسال هذه المؤشرات أو استقبالها.</div></div>
+          <label class="switch"><input type="checkbox" checked onchange="showToast('تم تحديث مؤشرات القراءة')" /><span class="slider"></span></label>
+        </div>
+        <div class="setting-row" onclick="showToast('مؤقت الرسائل التلقائي: متوقف')"><div><div class="setting-title">مؤقت الرسائل التلقائي</div><div class="setting-sub">متوقف</div></div></div>
+        <div class="setting-row" onclick="showToast('قفل الدردشة')"><div><div class="setting-title">قفل الدردشة</div></div></div>
+      </div>
+    </div>
+
+    <!-- CHATS SETTINGS SCREEN -->
+    <div id="chatsSettingsScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openSubScreen('settingsScreen')">←</button>
+          <div class="sub-title">الدردشات</div>
+        </div>
+      </div>
+      <div class="scroll-area">
+        <div class="setting-row">
+          <div><div class="setting-title">مفتاح الإدخال للإرسال</div><div class="setting-sub">مفتاح الإدخال سيرسل رسالتك</div></div>
+          <label class="switch"><input type="checkbox" onchange="showToast('تم تحديث مفتاح الإدخال')" /><span class="slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <div><div class="setting-title">إمكانية رؤية الوسائط</div><div class="setting-sub">عرض الوسائط التي تم تنزيلها حديثاً في معرض جهازك</div></div>
+          <label class="switch"><input type="checkbox" checked onchange="showToast('تم تحديث رؤية الوسائط')" /><span class="slider"></span></label>
+        </div>
+        <div class="setting-row" onclick="showToast('حجم الخط: متوسط')"><div><div class="setting-title">حجم الخط</div><div class="setting-sub">متوسط</div></div></div>
+        <div class="setting-row" onclick="showToast('نسخ احتياطي للدردشات')"><div><div class="setting-title">نسخ احتياطي للدردشات</div></div></div>
+        <div class="setting-row" onclick="showToast('نقل الدردشات')"><div><div class="setting-title">نقل الدردشات</div></div></div>
+        <div class="setting-row" onclick="showToast('سجل الدردشة')"><div><div class="setting-title">سجل الدردشة</div></div></div>
+      </div>
+    </div>
+
+    <!-- STATUS VIEWER OVERLAY -->
+    <div id="statusViewer" class="status-viewer">
+      <div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="icon-btn" style="color:#fff;" onclick="closeStatusViewer()">←</button>
+            <div>
+              <div id="viewerAuthor" style="font-weight:700;font-size:15px;"></div>
+              <div id="viewerTime" style="font-size:12px;color:#cfd6da;"></div>
+            </div>
+          </div>
+          <button class="icon-btn" style="color:#fff;" onclick="showToast('خيارات الحالة')">⋮</button>
+        </div>
+      </div>
+
+      <div class="status-body" id="viewerContent"></div>
+
+      <div class="status-reply-row">
+        <input id="statusReplyInput" type="text" placeholder="رد" onkeydown="if(event.key==='Enter') sendStatusReply()" />
+        <button class="icon-btn" style="color:#ff5c77;" onclick="showToast('تم إرسال إعجاب ♥')">♥</button>
+        <button class="icon-btn" style="color:#ffd15c;" onclick="showToast('تم إرسال تفاعل 😂')">😂</button>
+        <button class="round-green-btn" style="width:40px;height:40px;font-size:16px;" onclick="sendStatusReply()">➤</button>
       </div>
     </div>
   </div>
 
-  <!-- Contacts / Status Modal -->
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal-sheet" id="modalSheet"></div>
-  </div>
-
-  <!-- Status Viewer -->
-  <div class="status-viewer" id="statusViewer">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <strong id="statusViewerTitle">حالة</strong>
-      <button class="icon-btn" style="color:#fff;" onclick="closeStatusViewer()">✕</button>
-    </div>
-    <div class="status-content" id="statusViewerContent"></div>
-    <div id="statusViewerCaption" style="text-align:center; color:#ddd; font-size:0.95rem;"></div>
-  </div>
-
-  <!-- Firebase Compat SDK (Optional Cloud Sync) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <div id="toast" class="toast"></div>
 
   <script>
-    // ضع بيانات مشروعك من Firebase هنا لتفعيل المزامنة السحابية بين الأجهزة:
-    const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      databaseURL: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
-    };
+    // ضع بيانات Firebase هنا عند الانتقال من "محلي" إلى "سحابي"
+    const FIREBASE_CONFIG = null;
 
-    const KEY = "youssef_wa_stage2_v1";
+    const STORAGE_KEY = "whatsapp_replica_youssef_v1";
 
-    const initialData = {
-      tab: "chats",
-      activeChatId: null,
-      profile: {
-        name: "يوسف",
-        about: "مشغول",
-        username: "@youssef",
-        phone: "770000000",
-        avatar: ""
-      },
-      settings: {
-        readReceipts: true,
-        lastSeen: true,
-        accent: "#00a884"
-      },
-      contacts: [
-        { id: "c1", name: "مجتمع واتساب العام", phone: "مجتمع" },
-        { id: "c2", name: "أحمد", phone: "771234567" }
+    const defaultState = {
+      filter: "all",
+      activeChatId: "um_nada",
+      chats: [
+        {
+          id: "um_nada",
+          name: "ام نداء",
+          phone: "+967 770 000 111",
+          lastSeen: "آخر ظهور اليوم الساعة ٧:٠٤ م",
+          time: "٧:٢٨ م",
+          unread: 0,
+          fav: true,
+          isGroup: false,
+          ticks: "blue",
+          snippet: "يعني اثنين صح أزرق مقروءه",
+          messages: [
+            { id: 1, from: "them", text: "هلا شوي", time: "١١:٤٣ ص" },
+            { id: 2, from: "me", text: "قد كلمت عبد الرحمن قال تمام وخالتي وعمي قالو عادي أسير", time: "١١:٤٣ ص", ticks: "blue" },
+            { id: 3, from: "them", text: "يعني اثنين صح أزرق مقروءه", time: "٧:٢٨ م" }
+          ]
+        },
+        {
+          id: "wa_official",
+          name: "واتساب",
+          phone: "رسمي",
+          lastSeen: "حساب رسمي",
+          time: "٣:٠٢ م",
+          unread: 1,
+          fav: false,
+          isGroup: false,
+          ticks: "",
+          snippet: "جديد: خطط لمناسبتك القادمة مباشرة عبر و...",
+          messages: [
+            { id: 1, from: "them", text: "جديد: خطط لمناسبتك القادمة مباشرة عبر واتساب.", time: "٣:٠٢ م" }
+          ]
+        },
+        {
+          id: "marwa",
+          name: "مروى",
+          phone: "+967 771 222 333",
+          lastSeen: "أمس",
+          time: "أمس",
+          unread: 0,
+          fav: true,
+          isGroup: false,
+          ticks: "",
+          snippet: "تم حذف هذه الرسالة",
+          messages: [
+            { id: 1, from: "them", text: "تم حذف هذه الرسالة", time: "أمس" }
+          ]
+        },
+        {
+          id: 201,
+          name: "جروب العائلة",
+          phone: "مجموعة",
+          lastSeen: "5 أعضاء",
+          time: "٢:١٥ م",
+          unread: 1,
+          fav: false,
+          isGroup: true,
+          ticks: "",
+          snippet: "أهلاً بالجميع 👋",
+          messages: [
+            { id: 1, from: "them", text: "أهلاً بالجميع 👋", time: "٢:١٥ م" }
+          ]
+        }
       ],
-      chats: {
-        c1: [{ id: "m1", sender: "them", type: "text", text: "مرحباً بالجميع", time: "09:00", read: true }],
-        c2: [{ id: "m2", sender: "them", type: "text", text: "هلا يوسف، كيف حالك؟", time: "10:15", read: true }]
-      },
+      contacts: [
+        { id: "c_self", name: "رقمي (أنت)", sub: "مراسلة نفسك", phone: "+967 770 868 432" },
+        { id: "c_ibrahim", name: "ابراهيم", sub: "في العمل", phone: "+967 772 111 444" },
+        { id: "c_abu_hamas", name: "ابو حماس", sub: "780861881 هذا رقمي الواتساب المستخدم حالياً...", phone: "+967 780 861 881" },
+        { id: "c_ahlam", name: "احلام", sub: "متاحة", phone: "+967 773 555 666" },
+        { id: "c_yahya", name: "أخي يحيى", sub: "اللهم ارحم أخي رحمة الأبرار", phone: "+967 774 777 888" }
+      ],
       statuses: [
-        { id: "s1", author: "أحمد", time: "منذ 15 دقيقة", kind: "text", text: "مساء الخير على الجميع", bg: "#005c4b" }
+        { id: "s1", author: "كيد النسوان", time: "قبل 7 دقائق", unseen: true, bg: "#263238", text: "يوم الحب العالمي 11/11 : وانا أحب نفسي أحب لون شعري رسمة عيوني وزني طولي" },
+        { id: "s2", author: "الواثقة بالله", time: "قبل 28 دقيقة", unseen: true, bg: "#1b3b2b", text: "الدنيا دار ممر لا دار مقر ✨" },
+        { id: "s3", author: "ام/سديم", time: "٢:٣٤ م", unseen: false, bg: "#2c223e", text: "الحمد لله دائماً وأبداً" }
+      ],
+      channels: [
+        { id: "ch1", name: "مجنونه بعيونك", time: "٢٠٢٦/١/١٠", snippet: "لقد تابعت القناة «مجنونه بعيونك»" },
+        { id: "ch2", name: "Ghoror W Khryaa World!", time: "٢:٤٥ م", snippet: "نحب تفاعلكم بإيموجيات مختلفة ♥" }
+      ],
+      calls: [
+        { id: "call1", name: "ام نداء", time: "اليوم، ٧:٠٥ م", type: "صوتية واردة" },
+        { id: "call2", name: "مروى", time: "أمس، ٩:٢٠ م", type: "فيديو صادرة" }
       ]
     };
 
-    let db = loadDb();
-    let cloudDb = null;
-    let mediaRecorder = null;
-    let audioChunks = [];
+    let state = loadState();
+    let voiceInterval = null;
+    let voiceSeconds = 0;
+    let voicePaused = false;
+    let activeStatusObj = null;
 
-    function initCloud() {
-      if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.databaseURL && window.firebase) {
-        try {
-          if (!firebase.apps.length) {
-            firebase.initializeApp(FIREBASE_CONFIG);
-          }
-          cloudDb = firebase.database();
-          cloudDb.ref("youssef_wa_room").on("value", (snap) => {
-            const val = snap.val();
-            if (val && typeof val === "object") {
-              db = {
-                ...db,
-                chats: val.chats || db.chats,
-                statuses: val.statuses || db.statuses,
-                contacts: val.contacts || db.contacts
-              };
-              localStorage.setItem(KEY, JSON.stringify(db));
-              syncHeaderProfile();
-              renderList();
-              if (db.activeChatId) renderMessages();
-            }
-          });
-        } catch (err) {
-          console.warn("Cloud init fallback:", err);
-        }
-      }
-    }
-
-    function pushCloud() {
-      if (!cloudDb) return;
-      cloudDb.ref("youssef_wa_room").update({
-        chats: db.chats,
-        statuses: db.statuses,
-        contacts: db.contacts
-      }).catch(() => {});
-    }
-
-    function loadDb() {
+    function loadState() {
       try {
-        const raw = localStorage.getItem(KEY);
-        if (!raw) return structuredClone(initialData);
-        return { ...structuredClone(initialData), ...JSON.parse(raw) };
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
       } catch {
-        return structuredClone(initialData);
+        return structuredClone(defaultState);
       }
     }
 
-    function saveDb() {
-      localStorage.setItem(KEY, JSON.stringify(db));
-      pushCloud();
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
     }
 
-    function nowStr() {
-      return new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 1900);
     }
 
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      closeDropdown();
     }
 
-    function renderAvatarEl(name, avatarData, cls = "avatar") {
-      if (avatarData) {
-        return `<div class="${cls}"><img src="${avatarData}" alt="" /></div>`;
-      }
-      return `<div class="${cls}">${esc((name || "؟").trim().charAt(0))}</div>`;
+    function openSubScreen(id) {
+      showScreen(id);
     }
 
-    function applyThemeColor() {
-      const color = document.getElementById("themeColorInput").value;
-      db.settings.accent = color;
-      document.documentElement.style.setProperty("--accent", color);
-      saveDb();
+    function toggleDropdown(e) {
+      e.stopPropagation();
+      document.getElementById("dropdownMenu").classList.toggle("open");
     }
 
-    function syncHeaderProfile() {
-      const modeLabel = cloudDb ? "سحابي" : "محلي";
-      document.getElementById("headerSub").textContent = `${db.profile.name} • ${modeLabel}`;
-      const hAv = document.getElementById("headerAvatar");
-      if (db.profile.avatar) {
-        hAv.innerHTML = `<img src="${db.profile.avatar}" alt="" />`;
-      } else {
-        hAv.textContent = (db.profile.name || "ي").charAt(0);
-      }
-      document.documentElement.style.setProperty("--accent", db.settings.accent || "#00a884");
+    function closeDropdown() {
+      document.getElementById("dropdownMenu").classList.remove("open");
     }
 
-    document.querySelectorAll(".tab").forEach((b) => {
-      b.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
-        b.classList.add("active");
-        db.tab = b.dataset.tab;
-        document.getElementById("searchWrap").style.display = db.tab === "chats" ? "block" : "none";
-        saveDb();
-        renderList();
+    document.addEventListener("click", () => closeDropdown());
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("tabChats").style.display = tab === "chats" ? "flex" : "none";
+      document.getElementById("tabUpdates").style.display = tab === "updates" ? "flex" : "none";
+      document.getElementById("tabCommunities").style.display = tab === "communities" ? "flex" : "none";
+      document.getElementById("tabCalls").style.display = tab === "calls" ? "flex" : "none";
+    }
+
+    function setFilter(filter, btn) {
+      state.filter = filter;
+      document.querySelectorAll("#filterChips .chip").forEach((c) => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderChats();
+    }
+
+    function renderAll() {
+      document.getElementById("syncModeBadge").textContent = FIREBASE_CONFIG ? "سحابي" : "محلي";
+      renderStatusStrip();
+      renderChats();
+      renderUpdates();
+      renderCalls();
+      updateUnreadBadge();
+    }
+
+    function updateUnreadBadge() {
+      const total = state.chats.reduce((acc, c) => acc + (c.unread || 0), 0);
+      const badge = document.getElementById("totalUnreadBadge");
+      badge.textContent = total;
+      badge.style.display = total > 0 ? "inline-flex" : "none";
+    }
+
+    function renderStatusStrip() {
+      const strip = document.getElementById("chatStatusStrip");
+      let html = `
+        <div class="strip-item" onclick="openStatusCreator('text')">
+          <div class="avatar-ring">
+            <div class="avatar-ph">ي</div>
+            <span class="plus-badge">+</span>
+          </div>
+          <div class="strip-label">حالتي</div>
+        </div>
+      `;
+      state.statuses.forEach((st) => {
+        html += `
+          <div class="strip-item" onclick="openStatusViewer('${st.id}')">
+            <div class="avatar-ring ${st.unseen ? "unseen" : ""}">
+              <div class="avatar-ph">${st.author.trim()[0]}</div>
+            </div>
+            <div class="strip-label">${st.author}</div>
+          </div>
+        `;
       });
-    });
+      strip.innerHTML = html;
+    }
 
-    document.getElementById("searchInput").addEventListener("input", renderList);
+    function renderChats() {
+      const q = (document.getElementById("mainSearch")?.value || "").trim().toLowerCase();
+      const list = document.getElementById("chatsList");
+      const filtered = state.chats.filter((c) => {
+        if (state.filter === "unread" && !(c.unread > 0)) return false;
+        if (state.filter === "fav" && !c.fav) return false;
+        if (state.filter === "groups" && !c.isGroup) return false;
+        if (state.filter === "people" && c.isGroup) return false;
+        if (q && !c.name.toLowerCase().includes(q) && !c.snippet.toLowerCase().includes(q)) return false;
+        return true;
+      });
 
-    document.getElementById("fabBtn").addEventListener("click", () => {
-      if (db.tab === "updates") {
-        openAddStatusModal();
-      } else {
-        openContactsModal();
-      }
-    });
-
-    function renderList() {
-      const box = document.getElementById("mainList");
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-
-      if (db.tab === "chats") {
-        const list = db.contacts.filter(
-          (c) => c.name.toLowerCase().includes(q) || c.phone.toLowerCase().includes(q)
-        );
-        box.innerHTML = list
-          .map((c) => {
-            const msgs = db.chats[c.id] || [];
-            const last = msgs[msgs.length - 1];
-            let subText = "اضغط لبدء المراسلة";
-            let tickHtml = "";
-            if (last) {
-              subText = last.type === "audio" ? "🎤 رسالة صوتية" : last.text;
-              if (last.sender === "me") {
-                const isBlue = db.settings.readReceipts && last.read;
-                tickHtml = `<span class="${isBlue ? "ticks-read" : "ticks-unread"}">${last.read ? "✓✓" : "✓"}</span> `;
-              }
-            }
-            return `
-              <div class="row" onclick="openChat('${c.id}')">
-                ${renderAvatarEl(c.name, c.avatar)}
-                <div class="row-meta">
-                  <div class="row-top">
-                    <span class="row-name">${esc(c.name)}</span>
-                    <span class="row-sub">${last ? esc(last.time) : ""}</span>
-                  </div>
-                  <div class="row-sub">${tickHtml}${esc(subText)}</div>
-                </div>
+      list.innerHTML = filtered.map((c) => `
+        <div class="chat-row" onclick="openChat('${c.id}')">
+          <div class="avatar-circle">${c.name.trim()[0]}</div>
+          <div class="chat-main">
+            <div class="chat-top">
+              <div class="chat-name">${c.name}</div>
+              <div class="chat-time ${c.unread ? "unread" : ""}">${c.time}</div>
+            </div>
+            <div class="chat-sub">
+              <div class="chat-snippet">
+                ${c.ticks === "blue" ? '<span class="ticks">✓✓</span>' : ""}
+                ${c.snippet}
               </div>
-            `;
-          })
-          .join("");
-      } else if (db.tab === "updates") {
-        box.innerHTML = `
-          <div class="row" onclick="openAddStatusModal()">
-            <div class="avatar">+</div>
-            <div class="row-meta">
-              <div class="row-name">حالتي</div>
-              <div class="row-sub">اضغط لإضافة حالة نصية أو صورة أو فيديو</div>
+              ${c.unread ? `<span class="unread-badge">${c.unread}</span>` : ""}
             </div>
           </div>
-          <div class="section-label">الحالات الحديثة</div>
-          ${db.statuses
-            .map(
-              (s) => `
-              <div class="row" onclick="viewStatus('${s.id}')">
-                <div class="avatar status-ring">${esc(s.author.charAt(0))}</div>
-                <div class="row-meta">
-                  <div class="row-name">${esc(s.author)}</div>
-                  <div class="row-sub">${esc(s.time)}</div>
-                </div>
-              </div>
-            `
-            )
-            .join("")}
-        `;
-      } else if (db.tab === "communities") {
-        box.innerHTML = `
-          <div class="row" onclick="openChat('c1')">
-            <div class="avatar">م</div>
-            <div class="row-meta">
-              <div class="row-name">مجتمع واتساب العام</div>
-              <div class="row-sub">فتح محادثة المجتمع</div>
-            </div>
-          </div>
-        `;
-      } else {
-        box.innerHTML = `<div class="section-label">لا توجد مكالمات حديثة</div>`;
-      }
+        </div>
+      `).join("");
     }
 
     function openChat(id) {
-      const contact = db.contacts.find((c) => c.id === id);
-      if (!contact) return;
-      db.activeChatId = id;
+      const chat = state.chats.find((c) => c.id === id);
+      if (!chat) return;
+      state.activeChatId = id;
+      chat.unread = 0;
+      saveState();
+      updateUnreadBadge();
+      renderChats();
 
-      (db.chats[id] || []).forEach((m) => {
-        if (m.sender === "me") m.read = true;
-      });
-      saveDb();
-
-      document.getElementById("chatAvatar").textContent = contact.name.charAt(0);
-      document.getElementById("chatName").textContent = contact.name;
-      document.getElementById("chatSub").textContent = db.settings.lastSeen ? contact.phone : "";
-      document.getElementById("chatScreen").classList.add("open");
-      renderMessages();
-      renderList();
+      document.getElementById("roomAvatar").textContent = chat.name.trim()[0];
+      document.getElementById("roomTitle").textContent = chat.name;
+      document.getElementById("roomSub").textContent = chat.lastSeen || "متصل";
+      renderMessages(chat);
+      showScreen("chatRoomScreen");
     }
 
-    function closeChat() {
-      document.getElementById("chatScreen").classList.remove("open");
-      db.activeChatId = null;
-      saveDb();
-    }
-
-    function renderMessages() {
-      const box = document.getElementById("messagesBox");
-      const msgs = db.chats[db.activeChatId] || [];
-
-      box.innerHTML = msgs
-        .map((m) => {
-          const tick =
-            m.sender === "me"
-              ? `<span class="${db.settings.readReceipts && m.read ? "ticks-read" : "ticks-unread"}">${m.read ? "✓✓" : "✓"}</span>`
-              : "";
-          const bodyHtml =
-            m.type === "audio"
-              ? `<audio controls src="${m.audioUrl}" style="max-width:210px; height:34px;"></audio>`
-              : `<div>${esc(m.text)}</div>`;
-
-          return `
-            <div class="msg-wrap ${m.sender}" id="mwrap-${m.id}">
-              <div class="bubble" onclick="toggleActions('${m.id}')">
-                ${bodyHtml}
-                <div class="msg-footer">
-                  <span>${esc(m.time)}</span>
-                  ${tick}
-                </div>
-              </div>
-              <div class="msg-actions">
-                <button class="chip" onclick="deleteMessage('${m.id}')">حذف</button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
+    function renderMessages(chat) {
+      const box = document.getElementById("chatMessages");
+      box.innerHTML = chat.messages.map((m) => `
+        <div class="msg-bubble ${m.from === "me" ? "msg-out" : "msg-in"}">
+          ${m.fwd ? '<div class="msg-fwd">↪ تمت إعادة توجيهها</div>' : ""}
+          <div>${m.text}</div>
+          <div class="msg-meta">
+            <span>${m.time}</span>
+            ${m.from === "me" ? '<span class="ticks">✓✓</span>' : ""}
+          </div>
+        </div>
+      `).join("");
       box.scrollTop = box.scrollHeight;
     }
 
-    function toggleActions(id) {
-      const el = document.getElementById("mwrap-" + id);
-      if (!el) return;
-      el.classList.toggle("selected");
+    function nowTimeStr() {
+      return new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
     }
 
-    function deleteMessage(id) {
-      db.chats[db.activeChatId] = (db.chats[db.activeChatId] || []).filter((m) => m.id !== id);
-      saveDb();
-      renderMessages();
-      renderList();
+    function sendTextMessage() {
+      const input = document.getElementById("msgInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      const t = nowTimeStr();
+      chat.messages.push({ id: Date.now(), from: "me", text, time: t, ticks: "blue" });
+      chat.snippet = text;
+      chat.time = t;
+      chat.ticks = "blue";
+      input.value = "";
+      document.getElementById("attachSheet").classList.remove("open");
+      saveState();
+      renderMessages(chat);
+      renderChats();
     }
 
-    const msgInput = document.getElementById("msgInput");
-    const voiceBtn = document.getElementById("voiceBtn");
-    const sendBtn = document.getElementById("sendBtn");
+    function toggleAttachSheet() {
+      document.getElementById("attachSheet").classList.toggle("open");
+    }
 
-    msgInput.addEventListener("input", () => {
-      const hasText = msgInput.value.trim().length > 0;
-      sendBtn.style.display = hasText ? "inline-block" : "none";
-      voiceBtn.style.display = hasText ? "none" : "inline-block";
-    });
+    function sendAttachment(kind) {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      const t = nowTimeStr();
+      const label = `مرفق (${kind})`;
+      chat.messages.push({ id: Date.now(), from: "me", text: label, time: t, ticks: "blue" });
+      chat.snippet = label;
+      chat.time = t;
+      document.getElementById("attachSheet").classList.remove("open");
+      saveState();
+      renderMessages(chat);
+      renderChats();
+    }
 
-    document.getElementById("msgForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const text = msgInput.value.trim();
-      if (!text || !db.activeChatId) return;
-      db.chats[db.activeChatId] = db.chats[db.activeChatId] || [];
-      db.chats[db.activeChatId].push({
-        id: "msg_" + Date.now(),
-        sender: "me",
-        type: "text",
-        text,
-        time: nowStr(),
-        read: false
-      });
-      msgInput.value = "";
-      msgInput.dispatchEvent(new Event("input"));
-      saveDb();
-      renderMessages();
-      renderList();
-
-      const currentId = db.activeChatId;
-      setTimeout(() => {
-        const list = db.chats[currentId] || [];
-        const last = list[list.length - 1];
-        if (last && last.sender === "me") {
-          last.read = true;
-          saveDb();
-          if (db.activeChatId === currentId) renderMessages();
-          renderList();
-        }
-      }, 1500);
-    });
-
-    voiceBtn.addEventListener("click", async () => {
-      if (!db.activeChatId) return;
-      if (!mediaRecorder || mediaRecorder.state === "inactive") {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          audioChunks = [];
-          mediaRecorder = new MediaRecorder(stream);
-          mediaRecorder.ondataavailable = (ev) => audioChunks.push(ev.data);
-          mediaRecorder.onstop = () => {
-            const blob = new Blob(audioChunks, { type: "audio/webm" });
-            const reader = new FileReader();
-            reader.onloadend = () => {
-              db.chats[db.activeChatId] = db.chats[db.activeChatId] || [];
-              db.chats[db.activeChatId].push({
-                id: "aud_" + Date.now(),
-                sender: "me",
-                type: "audio",
-                audioUrl: reader.result,
-                time: nowStr(),
-                read: false
-              });
-              saveDb();
-              renderMessages();
-              renderList();
-            };
-            reader.readAsDataURL(blob);
-            stream.getTracks().forEach((t) => t.stop());
-          };
-          mediaRecorder.start();
-          voiceBtn.classList.add("recording");
-          voiceBtn.textContent = "⏹";
-        } catch {
-          alert("تعذر الوصول إلى الميكروفون.");
-        }
-      } else {
-        mediaRecorder.stop();
-        voiceBtn.classList.remove("recording");
-        voiceBtn.textContent = "🎤";
+    function handleMicOrSend() {
+      const txt = document.getElementById("msgInput").value.trim();
+      if (txt) {
+        sendTextMessage();
+        return;
       }
-    });
+      startVoice();
+    }
 
-    function openContactsModal() {
-      const sheet = document.getElementById("modalSheet");
-      sheet.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong>تحديد جهة اتصال أو إضافة شخص</strong>
-          <button class="icon-btn" onclick="closeModal()">✕</button>
+    function startVoice() {
+      if (voiceInterval) return;
+      voiceSeconds = 0;
+      voicePaused = false;
+      document.getElementById("voiceBar").classList.add("active");
+      document.getElementById("voiceTimer").textContent = "00:00";
+      voiceInterval = setInterval(() => {
+        if (!voicePaused) {
+          voiceSeconds++;
+          const m = String(Math.floor(voiceSeconds / 60)).padStart(2, "0");
+          const s = String(voiceSeconds % 60).padStart(2, "0");
+          document.getElementById("voiceTimer").textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function togglePauseVoice() {
+      voicePaused = !voicePaused;
+      showToast(voicePaused ? "تم الإيقاف المؤقت" : "استئناف التسجيل");
+    }
+
+    function cancelVoice() {
+      clearInterval(voiceInterval);
+      voiceInterval = null;
+      voiceSeconds = 0;
+      document.getElementById("voiceBar").classList.remove("active");
+    }
+
+    function sendVoice() {
+      const dur = document.getElementById("voiceTimer").textContent || "00:02";
+      cancelVoice();
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      const t = nowTimeStr();
+      const msg = `🎤 رسالة صوتية (${dur})`;
+      chat.messages.push({ id: Date.now(), from: "me", text: msg, time: t, ticks: "blue" });
+      chat.snippet = msg;
+      chat.time = t;
+      saveState();
+      renderMessages(chat);
+      renderChats();
+    }
+
+    /* Contacts */
+    function openContactsScreen() {
+      document.getElementById("contactsCountLabel").textContent = `${state.contacts.length} جهة اتصال`;
+      document.getElementById("contactSearchInput").value = "";
+      renderContacts();
+      showScreen("contactsScreen");
+    }
+
+    function toggleContactSearch() {
+      const bar = document.getElementById("contactSearchBar");
+      bar.style.display = bar.style.display === "none" ? "block" : "none";
+      if (bar.style.display === "block") document.getElementById("contactSearchInput").focus();
+    }
+
+    function renderContacts() {
+      const q = (document.getElementById("contactSearchInput")?.value || "").trim().toLowerCase();
+      const list = document.getElementById("contactsList");
+
+      const quickActions = `
+        <div class="chat-row" onclick="showToast('إنشاء مجموعة جديدة')"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">👥</div><div class="chat-main"><div class="chat-name">مجموعة جديدة</div></div></div>
+        <div class="chat-row" onclick="addNewContactPrompt()"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">👤+</div><div class="chat-main"><div class="chat-name">جهة اتصال جديدة</div></div></div>
+        <div class="chat-row" onclick="showToast('مجتمع جديد')"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">🌐</div><div class="chat-main"><div class="chat-name">مجتمع جديد</div></div></div>
+        <div class="chat-row" onclick="showToast('مناسبة جديدة')"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">📅</div><div class="chat-main"><div class="chat-name">مناسبة جديدة</div></div></div>
+        <div class="chat-row" onclick="openStatusCreator('text')"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">◎</div><div class="chat-main"><div class="chat-name">حالة جديدة</div></div></div>
+        <div class="section-heading"><span>جهات الاتصال في واتساب</span></div>
+      `;
+
+      const matches = state.contacts.filter((c) => !q || c.name.toLowerCase().includes(q) || (c.phone && c.phone.includes(q)));
+
+      let rows = matches.map((c) => `
+        <div class="chat-row" onclick="startOrOpenChatWithContact('${c.id}')">
+          <div class="avatar-circle">${c.name.trim()[0]}</div>
+          <div class="chat-main">
+            <div class="chat-name">${c.name}</div>
+            <div class="chat-snippet">${c.sub || c.phone || ""}</div>
+          </div>
         </div>
-        <form id="newContactForm" style="display:flex; flex-direction:column; gap:8px;">
-          <input class="field" id="cName" placeholder="الاسم" required />
-          <input class="field" id="cPhone" placeholder="رقم الهاتف" required />
-          <button class="btn-primary" type="submit">جهة اتصال جديدة وبدء الدردشة</button>
-        </form>
-        <div class="section-label" style="padding-right:0;">جهات الاتصال</div>
-        ${db.contacts
-          .map(
-            (c) => `
-            <div class="row" onclick="closeModal(); openChat('${c.id}');">
-              ${renderAvatarEl(c.name, c.avatar)}
-              <div class="row-meta">
-                <div class="row-name">${esc(c.name)}</div>
-                <div class="row-sub">${esc(c.phone)}</div>
-              </div>
+      `).join("");
+
+      if (q && matches.length === 0) {
+        rows += `
+          <div class="chat-row">
+            <div class="avatar-circle">👤</div>
+            <div class="chat-main">
+              <div class="chat-name">${q}</div>
+              <div class="chat-snippet">دعوة لاستخدام واتساب</div>
             </div>
-          `
-          )
-          .join("")}
-      `;
-      document.getElementById("modalBackdrop").classList.add("open");
-
-      document.getElementById("newContactForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("cName").value.trim();
-        const phone = document.getElementById("cPhone").value.trim();
-        if (!name || !phone) return;
-        const id = "c_" + Date.now();
-        db.contacts.unshift({ id, name, phone });
-        db.chats[id] = [];
-        saveDb();
-        closeModal();
-        renderList();
-        openChat(id);
-      });
-    }
-
-    function openAddStatusModal() {
-      const sheet = document.getElementById("modalSheet");
-      sheet.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong>إضافة حالة جديدة</strong>
-          <button class="icon-btn" onclick="closeModal()">✕</button>
-        </div>
-        <input class="field" id="statusText" placeholder="اكتب حالة نصية..." />
-        <div style="display:flex; gap:8px; align-items:center;">
-          <span class="row-sub">لون الخلفية:</span>
-          <input type="color" id="statusBg" value="#005c4b" />
-        </div>
-        <label class="chip" style="padding:8px 12px; text-align:center; cursor:pointer;">
-          أو اختر صورة / فيديو من الجهاز
-          <input type="file" id="statusMedia" accept="image/*,video/*" hidden />
-        </label>
-        <button class="btn-primary" id="publishStatusBtn">نشر الحالة</button>
-      `;
-      document.getElementById("modalBackdrop").classList.add("open");
-
-      document.getElementById("publishStatusBtn").addEventListener("click", () => {
-        const text = document.getElementById("statusText").value.trim();
-        const bg = document.getElementById("statusBg").value;
-        const file = document.getElementById("statusMedia").files[0];
-
-        if (file) {
-          const reader = new FileReader();
-          reader.onloadend = () => {
-            const kind = file.type.startsWith("video/") ? "video" : "image";
-            db.statuses.unshift({
-              id: "st_" + Date.now(),
-              author: db.profile.name,
-              time: "الآن",
-              kind,
-              mediaUrl: reader.result,
-              text
-            });
-            saveDb();
-            closeModal();
-            renderList();
-          };
-          reader.readAsDataURL(file);
-        } else if (text) {
-          db.statuses.unshift({
-            id: "st_" + Date.now(),
-            author: db.profile.name,
-            time: "الآن",
-            kind: "text",
-            text,
-            bg
-          });
-          saveDb();
-          closeModal();
-          renderList();
-        }
-      });
-    }
-
-    function closeModal() {
-      document.getElementById("modalBackdrop").classList.remove("open");
-    }
-
-    function viewStatus(id) {
-      const s = db.statuses.find((item) => item.id === id);
-      if (!s) return;
-      document.getElementById("statusViewerTitle").textContent = `${s.author} • ${s.time}`;
-      const content = document.getElementById("statusViewerContent");
-      const viewer = document.getElementById("statusViewer");
-      viewer.style.background = s.kind === "text" ? s.bg || "#005c4b" : "#000";
-
-      if (s.kind === "image") {
-        content.innerHTML = `<img src="${s.mediaUrl}" alt="" />`;
-      } else if (s.kind === "video") {
-        content.innerHTML = `<video src="${s.mediaUrl}" controls autoplay></video>`;
-      } else {
-        content.innerHTML = `<div style="font-size:1.5rem; font-weight:700;">${esc(s.text)}</div>`;
+            <button class="chip active" onclick="showToast('تم إرسال الدعوة')">دعوة</button>
+          </div>
+          <div class="section-heading"><span>المزيد</span></div>
+          <div class="chat-row" onclick="addNewContactPrompt('${q}')"><div class="avatar-circle">+</div><div class="chat-main"><div class="chat-name">جهة اتصال جديدة</div></div></div>
+          <div class="chat-row" onclick="showToast('تم نسخ رابط الدعوة')"><div class="avatar-circle">🔗</div><div class="chat-main"><div class="chat-name">مشاركة رابط الدعوة</div></div></div>
+        `;
       }
-      document.getElementById("statusViewerCaption").textContent = s.kind !== "text" ? s.text || "" : "";
-      viewer.classList.add("open");
+
+      list.innerHTML = quickActions + rows;
+    }
+
+    function addNewContactPrompt(prefillName = "") {
+      const name = prompt("أدخل اسم جهة الاتصال:", prefillName);
+      if (!name || !name.trim()) return;
+      const phone = prompt("أدخل رقم الجوال:", "+967 ");
+      const id = "c_" + Date.now();
+      state.contacts.unshift({ id, name: name.trim(), sub: "متاح", phone: (phone || "").trim() });
+      saveState();
+      renderContacts();
+      showToast("تمت إضافة جهة الاتصال");
+    }
+
+    function startOrOpenChatWithContact(contactId) {
+      const c = state.contacts.find((x) => x.id === contactId);
+      if (!c) return;
+      let existing = state.chats.find((ch) => ch.name === c.name);
+      if (!existing) {
+        existing = {
+          id: "chat_" + Date.now(),
+          name: c.name,
+          phone: c.phone || "",
+          lastSeen: "متاح",
+          time: nowTimeStr(),
+          unread: 0,
+          fav: false,
+          isGroup: false,
+          ticks: "",
+          snippet: c.sub || "بدء محادثة",
+          messages: []
+        };
+        state.chats.unshift(existing);
+        saveState();
+      }
+      openChat(existing.id);
+    }
+
+    /* Updates & Status */
+    function renderUpdates() {
+      const stBox = document.getElementById("recentStatusesList");
+      stBox.innerHTML = state.statuses.map((s) => `
+        <div class="chat-row" onclick="openStatusViewer('${s.id}')">
+          <div class="avatar-ring ${s.unseen ? "unseen" : ""}">
+            <div class="avatar-ph">${s.author.trim()[0]}</div>
+          </div>
+          <div class="chat-main">
+            <div class="chat-name">${s.author}</div>
+            <div class="chat-snippet">${s.time}</div>
+          </div>
+        </div>
+      `).join("");
+
+      const chBox = document.getElementById("channelsList");
+      chBox.innerHTML = state.channels.map((ch) => `
+        <div class="chat-row" onclick="showToast('فتح القناة: ${ch.name}')">
+          <div class="avatar-circle">${ch.name.trim()[0]}</div>
+          <div class="chat-main">
+            <div class="chat-top">
+              <div class="chat-name">${ch.name}</div>
+              <div class="chat-time">${ch.time}</div>
+            </div>
+            <div class="chat-snippet">${ch.snippet}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openStatusCreator() {
+      document.getElementById("statusTextInput").value = "";
+      showScreen("statusCreatorScreen");
+    }
+
+    function fillSampleStatus(txt) {
+      document.getElementById("statusTextInput").value = txt;
+    }
+
+    function publishQuickStatus(label) {
+      addStatusEntry(`${label} — حالة جديدة`);
+    }
+
+    function submitNewStatus() {
+      const txt = document.getElementById("statusTextInput").value.trim() || "حالة جديدة ✨";
+      addStatusEntry(txt);
+    }
+
+    function addStatusEntry(text) {
+      state.statuses.unshift({
+        id: "st_" + Date.now(),
+        author: "يوسف (أنت)",
+        time: "الآن",
+        unseen: true,
+        bg: "#104e36",
+        text
+      });
+      saveState();
+      renderStatusStrip();
+      renderUpdates();
+      showScreen("mainScreen");
+      switchTab("updates", document.querySelector('.nav-item[data-tab="updates"]'));
+      showToast("تم نشر الحالة");
+    }
+
+    function openStatusViewer(id) {
+      const st = state.statuses.find((x) => x.id === id);
+      if (!st) return;
+      activeStatusObj = st;
+      st.unseen = false;
+      saveState();
+      renderStatusStrip();
+      renderUpdates();
+
+      document.getElementById("statusViewer").style.background = st.bg || "#1b2730";
+      document.getElementById("viewerAuthor").textContent = st.author;
+      document.getElementById("viewerTime").textContent = st.time;
+      document.getElementById("viewerContent").textContent = st.text;
+      document.getElementById("statusViewer").classList.add("open");
     }
 
     function closeStatusViewer() {
       document.getElementById("statusViewer").classList.remove("open");
+      activeStatusObj = null;
     }
 
-    function openSettings() {
-      document.getElementById("profileNameInput").value = db.profile.name || "";
-      document.getElementById("profileAboutInput").value = db.profile.about || "";
-      document.getElementById("profileUsernameInput").value = db.profile.username || "";
-      document.getElementById("readReceiptsToggle").checked = !!db.settings.readReceipts;
-      document.getElementById("lastSeenToggle").checked = !!db.settings.lastSeen;
-      document.getElementById("themeColorInput").value = db.settings.accent || "#00a884";
-
-      const bigAv = document.getElementById("profileBigAvatar");
-      if (db.profile.avatar) {
-        bigAv.innerHTML = `<img src="${db.profile.avatar}" alt="" />`;
-      } else {
-        bigAv.textContent = (db.profile.name || "ي").charAt(0);
-      }
-
-      document.getElementById("settingsScreen").classList.add("open");
+    function sendStatusReply() {
+      const inp = document.getElementById("statusReplyInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = "";
+      showToast(`تم إرسال ردك على الحالة: "${val}"`);
     }
 
-    function closeSettings() {
-      document.getElementById("settingsScreen").classList.remove("open");
+    function renderCalls() {
+      const box = document.getElementById("callsList");
+      box.innerHTML = state.calls.map((c) => `
+        <div class="chat-row" onclick="showToast('اتصال بـ ${c.name}')">
+          <div class="avatar-circle">${c.name.trim()[0]}</div>
+          <div class="chat-main">
+            <div class="chat-name">${c.name}</div>
+            <div class="chat-snippet">${c.type} • ${c.time}</div>
+          </div>
+          <span>📞</span>
+        </div>
+      `).join("");
     }
 
-    document.getElementById("profilePhotoInput").addEventListener("change", (e) => {
-      const f = e.target.files[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        db.profile.avatar = reader.result;
-        document.getElementById("profileBigAvatar").innerHTML = `<img src="${reader.result}" alt="" />`;
-        syncHeaderProfile();
-        saveDb();
-      };
-      reader.readAsDataURL(f);
-    });
-
-    function saveProfile() {
-      db.profile.name = document.getElementById("profileNameInput").value.trim() || "يوسف";
-      db.profile.about = document.getElementById("profileAboutInput").value.trim();
-      db.profile.username = document.getElementById("profileUsernameInput").value.trim();
-      saveDb();
-      syncHeaderProfile();
-      renderList();
-      alert("تم حفظ الملف الشخصي");
+    function markAllRead() {
+      state.chats.forEach((c) => { c.unread = 0; });
+      saveState();
+      renderChats();
+      updateUnreadBadge();
+      showToast("تم تحديد الكل كمقروء");
     }
 
-    function saveSettings() {
-      db.settings.readReceipts = document.getElementById("readReceiptsToggle").checked;
-      db.settings.lastSeen = document.getElementById("lastSeenToggle").checked;
-      saveDb();
-      renderList();
-      if (db.activeChatId) renderMessages();
-    }
-
-    initCloud();
-    syncHeaderProfile();
-    renderList();
+    renderAll();
   </script>
 </body>
 </html>
