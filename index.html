@@ -307,7 +307,7 @@
     .scroll-area {
       flex: 1;
       overflow-y: auto;
-      padding-bottom: 84px;
+      padding-bottom: 138px;
     }
 
     .chat-row {
@@ -407,10 +407,36 @@
       flex-shrink: 0;
     }
 
-    .fab {
+    /* Floating Action Buttons (AI + Main FAB) */
+    .fab-stack {
       position: fixed;
-      bottom: 74px;
+      bottom: 76px;
       left: max(18px, calc(50% - 222px));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      z-index: 15;
+    }
+
+    .ai-fab {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .ai-fab:active {
+      transform: scale(0.96);
+    }
+
+    .fab {
       width: 54px;
       height: 54px;
       border-radius: 16px;
@@ -419,19 +445,19 @@
       color: #fff;
       font-size: 24px;
       box-shadow: 0 4px 14px rgba(0, 168, 132, 0.35);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 15;
     }
 
+    /* Modernized Bottom Navigation (Matches Reference IMG_20261209_222904.jpg) */
     .bottom-nav {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid var(--border);
       background: var(--bg);
-      padding: 6px 0 8px;
+      padding: 6px 2px 8px;
       flex-shrink: 0;
       z-index: 12;
     }
@@ -446,17 +472,29 @@
       cursor: pointer;
       color: var(--text);
       font-family: var(--font);
+      padding: 0 2px;
+      min-width: 0;
     }
 
     .nav-pill {
-      width: 54px;
-      height: 30px;
+      width: 58px;
+      height: 32px;
       border-radius: 999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 19px;
       position: relative;
+      transition: background 0.15s ease;
+    }
+
+    .nav-pill svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .nav-item.active .nav-pill {
@@ -464,9 +502,14 @@
       color: var(--green-dark);
     }
 
+    .nav-item.active .nav-pill svg {
+      stroke-width: 2.25;
+    }
+
     .nav-label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .nav-item.active .nav-label {
@@ -484,6 +527,16 @@
       padding: 0 5px;
       border-radius: 999px;
       line-height: 15px;
+    }
+
+    .updates-dot {
+      position: absolute;
+      top: 4px;
+      right: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-bright);
     }
 
     .dropdown-menu {
@@ -990,6 +1043,87 @@
       text-align: center;
     }
 
+    /* AI Assistant Modal */
+    .ai-modal {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(11, 20, 26, 0.55);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .ai-modal.open {
+      display: flex;
+    }
+
+    .ai-sheet {
+      background: var(--bg);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      height: 82dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .ai-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      background: var(--chat-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ai-prompts-row {
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: var(--surface);
+    }
+
+    .ai-prompts-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ai-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px 10px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .ai-input-bar input {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: var(--font);
+      font-size: 14px;
+      outline: none;
+    }
+
     /* Call Screen */
     .call-screen {
       position: fixed;
@@ -1430,7 +1564,20 @@
         </div>
 
         <div class="scroll-area" id="chatsList"></div>
-        <button class="fab" title="دردشة جديدة" onclick="openContactsScreen()">💬</button>
+
+        <div class="fab-stack">
+          <button type="button" class="ai-fab" title="الذكاء الاصطناعي" onclick="openAiAssistant()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="5" r="2.1" fill="#7c3aed"/>
+              <circle cx="18.06" cy="8.5" r="2.1" fill="#9333ea"/>
+              <circle cx="18.06" cy="15.5" r="2.1" fill="#a855f7"/>
+              <circle cx="12" cy="19" r="2.1" fill="#6366f1"/>
+              <circle cx="5.94" cy="15.5" r="2.1" fill="#3b82f6"/>
+              <circle cx="5.94" cy="8.5" r="2.1" fill="#8b5cf6"/>
+            </svg>
+          </button>
+          <button type="button" class="fab" title="دردشة جديدة" onclick="openContactsScreen()">💬</button>
+        </div>
       </div>
 
       <!-- Updates Tab -->
@@ -1463,7 +1610,7 @@
           </div>
           <div id="channelsList"></div>
         </div>
-        <button class="fab" title="إضافة حالة" onclick="openStatusCreator('media')">📷</button>
+        <button class="fab" style="bottom:76px;left:max(18px, calc(50% - 222px));" title="إضافة حالة" onclick="openStatusCreator('media')">📷</button>
       </div>
 
       <!-- Communities Tab -->
@@ -1482,25 +1629,38 @@
       <!-- Calls Tab -->
       <div id="tabCalls" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
         <div class="scroll-area" id="callsList"></div>
-        <button class="fab" title="مكالمة جديدة" onclick="openCallFromActive('audio')">📞</button>
+        <button class="fab" style="bottom:76px;left:max(18px, calc(50% - 222px));" title="مكالمة جديدة" onclick="openCallFromActive('audio')">📞</button>
       </div>
 
-      <!-- Bottom Navigation -->
+      <!-- Modernized Bottom Navigation -->
       <div class="bottom-nav">
-        <button class="nav-item active" data-tab="chats" onclick="switchTab('chats', this)">
-          <div class="nav-pill">💬<span class="mini-badge" id="totalUnreadBadge">2</span></div>
+        <button type="button" class="nav-item active" data-tab="chats" onclick="switchTab('chats', this)">
+          <div class="nav-pill">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="13" y2="14"/></svg>
+            <span class="mini-badge" id="totalUnreadBadge">2</span>
+          </div>
           <span class="nav-label">الدردشات</span>
         </button>
-        <button class="nav-item" data-tab="updates" onclick="switchTab('updates', this)">
-          <div class="nav-pill">◎</div>
+
+        <button type="button" class="nav-item" data-tab="updates" onclick="switchTab('updates', this)">
+          <div class="nav-pill">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <span class="updates-dot"></span>
+          </div>
           <span class="nav-label">التحديثات</span>
         </button>
-        <button class="nav-item" data-tab="communities" onclick="switchTab('communities', this)">
-          <div class="nav-pill">👥</div>
+
+        <button type="button" class="nav-item" data-tab="communities" onclick="switchTab('communities', this)">
+          <div class="nav-pill">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
           <span class="nav-label">المجتمعات</span>
         </button>
-        <button class="nav-item" data-tab="calls" onclick="switchTab('calls', this)">
-          <div class="nav-pill">📞</div>
+
+        <button type="button" class="nav-item" data-tab="calls" onclick="switchTab('calls', this)">
+          <div class="nav-pill">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
           <span class="nav-label">المكالمات</span>
         </button>
       </div>
@@ -1689,6 +1849,39 @@
               <span>صور AI</span>
             </button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI ASSISTANT MODAL (Green Circle Feature) -->
+    <div id="aiModal" class="ai-modal" onclick="closeAiAssistant()">
+      <div class="ai-sheet" onclick="event.stopPropagation()">
+        <div class="ai-header">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="ai-dot" style="width:24px;height:24px;"></span>
+            <div>
+              <div class="sub-title">الذكاء الاصطناعي</div>
+              <div class="sub-subtitle">اسأل أي سؤال أو اطلب مساعدة فورية</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <button type="button" class="chip" onclick="clearAiChat()">مسح</button>
+            <button type="button" class="icon-btn" onclick="closeAiAssistant()">✕</button>
+          </div>
+        </div>
+
+        <div class="ai-messages" id="aiMessages"></div>
+
+        <div class="ai-prompts-row">
+          <button type="button" class="chip" onclick="askAiQuick('اعطني أفكار رسائل لطيفة')">أفكار رسائل</button>
+          <button type="button" class="chip" onclick="askAiQuick('كيف أنظم وقتي اليوم؟')">تنظيم الوقت</button>
+          <button type="button" class="chip" onclick="askAiQuick('اكتب لي نص حالة مميز')">نص حالة</button>
+          <button type="button" class="chip" onclick="askAiQuick('ساعدني في سؤال سريع')">سؤال سريع</button>
+        </div>
+
+        <div class="ai-input-bar">
+          <input id="aiInput" type="text" placeholder="اسأل الذكاء الاصطناعي..." onkeydown="if(event.key==='Enter') sendAiMessage()" />
+          <button type="button" class="mic-fab" style="width:42px;height:42px;min-width:42px;font-size:16px;" onclick="sendAiMessage()">➤</button>
         </div>
       </div>
     </div>
@@ -2120,7 +2313,7 @@
 
   <script>
     const FIREBASE_CONFIG = null;
-    const STORAGE_KEY = "whatsapp_replica_youssef_v8";
+    const STORAGE_KEY = "whatsapp_replica_youssef_v9";
 
     const EMOJI_LIST = [
       "😊","😂","🤣","❤️","😍","🥰","😘","👍","🙏","🔥","✨","🎉",
@@ -2173,6 +2366,9 @@
           status: "جهات اتصالي"
         }
       },
+      aiMessages: [
+        { id: "ai_1", from: "ai", text: "أهلاً بك يا يوسف! أنا مساعد الذكاء الاصطناعي، اسألني أي سؤال أو اطلب أي فكرة أو نص وسأساعدك فوراً.", time: "الآن" }
+      ],
       stickers: [
         { id: "stk_1", kind: "emoji", value: "🌹" },
         { id: "stk_2", kind: "emoji", value: "❤️" },
@@ -2327,6 +2523,7 @@
             ...(parsed.settings || {}),
             privacy: { ...structuredClone(defaultState.settings.privacy), ...((parsed.settings && parsed.settings.privacy) || {}) }
           },
+          aiMessages: Array.isArray(parsed.aiMessages) && parsed.aiMessages.length ? parsed.aiMessages : structuredClone(defaultState.aiMessages),
           stickers: Array.isArray(parsed.stickers) && parsed.stickers.length ? parsed.stickers : structuredClone(defaultState.stickers)
         };
       } catch {
@@ -2429,6 +2626,74 @@
       document.querySelectorAll("#filterChips .chip").forEach((c) => c.classList.remove("active"));
       if (btn) btn.classList.add("active");
       renderChats();
+    }
+
+    /* AI Assistant Logic */
+    function openAiAssistant() {
+      document.getElementById("aiModal").classList.add("open");
+      renderAiMessages();
+      setTimeout(() => document.getElementById("aiInput")?.focus(), 100);
+    }
+
+    function closeAiAssistant() {
+      document.getElementById("aiModal").classList.remove("open");
+    }
+
+    function clearAiChat() {
+      state.aiMessages = [
+        { id: "ai_reset_" + Date.now(), from: "ai", text: "تم بدء محادثة جديدة مع الذكاء الاصطناعي. اسألني ما تريد!", time: nowTimeStr() }
+      ];
+      saveState();
+      renderAiMessages();
+      showToast("تم مسح محادثة الذكاء الاصطناعي");
+    }
+
+    function askAiQuick(promptText) {
+      document.getElementById("aiInput").value = promptText;
+      sendAiMessage();
+    }
+
+    function buildAiReply(userText) {
+      const q = userText.toLowerCase();
+      if (q.includes("رسائل") || q.includes("لطيفة")) {
+        return "إليك أفكار رسائل لطيفة:\n1. «مساء الخير، حبيت أسأل عنك وأطمن عليك ✨»\n2. «دايماً حضورك يضيف بهجة للمكان 🌸»\n3. «تمنياتي لك بيوم هادئ ومليء بالأخبار الزينة»";
+      }
+      if (q.includes("وقت") || q.includes("تنظيم")) {
+        return "لتنظيم يومك بسهولة:\n• حدد أهم 3 مهام لا تتأجل اليوم.\n• خصص فترات تركيز قصيرة مع استراحة 5–10 دقائق.\n• راجع المنجز في نهاية اليوم ورتب مهام الغد.";
+      }
+      if (q.includes("حالة") || q.includes("نص")) {
+        return "أفكار نصوص حالات جاهزة:\n• «خطوة ورا خطوة، والقادم أجمل بإذن الله ✨»\n• «هدوء البال نعمة عظيمة 🌿»\n• «نركز على المهم ونترك الباقي»";
+      }
+      return `فهمت سؤالك عن «${userText}».\nبشكل مختصر: قسّم الموضوع إلى نقاط واضحة، ابدأ بالخطوة الأسهل والأكثر تأثيراً، وإذا حبيت نفصل أكثر في زاوية معينة اكتب لي وسأوضحها لك.`;
+    }
+
+    function sendAiMessage() {
+      const inp = document.getElementById("aiInput");
+      const text = (inp.value || "").trim();
+      if (!text) return;
+      const t = nowTimeStr();
+      state.aiMessages.push({ id: "ai_u_" + Date.now(), from: "user", text, time: t });
+      const reply = buildAiReply(text);
+      state.aiMessages.push({ id: "ai_b_" + (Date.now() + 1), from: "ai", text: reply, time: t });
+      inp.value = "";
+      saveState();
+      renderAiMessages();
+    }
+
+    function renderAiMessages() {
+      const box = document.getElementById("aiMessages");
+      if (!box) return;
+      box.innerHTML = state.aiMessages.map((m) => {
+        const isUser = m.from === "user";
+        return `
+          <div class="msg-bubble ${isUser ? "msg-out" : "msg-in"}" style="white-space:pre-line;">
+            ${!isUser ? `<div style="font-size:11.5px;font-weight:700;color:var(--green-dark);margin-bottom:2px;">الذكاء الاصطناعي</div>` : ""}
+            <span>${m.text}</span>
+            <div class="msg-meta"><span>${m.time || ""}</span></div>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
     }
 
     function applyThemeAndFont() {
