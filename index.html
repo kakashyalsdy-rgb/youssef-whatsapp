@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#108c52" />
-  <title>واتساب — نسخة تجريبية</title>
+  <title>واتساب</title>
   <style>
     :root {
       --green: #108c52;
@@ -16,13 +16,32 @@
       --surface: #f7f8fa;
       --surface-2: #eff2f5;
       --chat-bg: #efeae2;
+      --bubble-in: #ffffff;
       --text: #111b21;
       --muted: #667781;
       --border: #e9edef;
       --blue-tick: #34b7f1;
       --danger: #d93025;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      --chat-font-size: 14.5px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Naskh Arabic", "Cairo", Tahoma, sans-serif;
+    }
+
+    body.dark {
+      --green: #25d366;
+      --green-dark: #a3f7bf;
+      --green-bright: #21c063;
+      --green-soft: #005c4b;
+      --green-tint: #132c22;
+      --bg: #0b141a;
+      --surface: #111b21;
+      --surface-2: #202c33;
+      --chat-bg: #0b141a;
+      --bubble-in: #202c33;
+      --text: #e9edef;
+      --muted: #8696a0;
+      --border: #222e35;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -39,6 +58,10 @@
       background: #dfe5e7;
       color: var(--text);
       overflow: hidden;
+    }
+
+    body.dark {
+      background: #060b0e;
     }
 
     .app-shell {
@@ -68,7 +91,6 @@
       display: flex;
     }
 
-    /* Top Header */
     .top-bar {
       display: flex;
       align-items: center;
@@ -102,7 +124,7 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
     }
 
     .icon-btn {
@@ -118,13 +140,23 @@
       font-size: 20px;
       cursor: pointer;
       position: relative;
+      flex-shrink: 0;
+    }
+
+    .icon-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .icon-btn:active {
       background: var(--surface-2);
     }
 
-    /* Status Strip on Chats */
     .status-strip {
       display: flex;
       align-items: flex-start;
@@ -164,14 +196,12 @@
       background: conic-gradient(var(--green-bright) 0 360deg);
     }
 
-    .avatar-ring img,
     .avatar-ring .avatar-ph {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #fff;
-      background: #d8dee2;
+      border: 2px solid var(--bg);
+      background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -194,7 +224,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid #fff;
+      border: 2px solid var(--bg);
     }
 
     .strip-label {
@@ -208,7 +238,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Search Box */
     .search-wrap {
       padding: 8px 14px 6px;
     }
@@ -220,7 +249,7 @@
       background: var(--surface);
       border-radius: 999px;
       padding: 9px 14px;
-      border: 1px solid #eef1f3;
+      border: 1px solid var(--border);
     }
 
     .search-box input {
@@ -241,7 +270,6 @@
       flex-shrink: 0;
     }
 
-    /* Filter Chips */
     .filter-chips {
       display: flex;
       align-items: center;
@@ -274,7 +302,6 @@
       color: var(--green-dark);
     }
 
-    /* Scrollable Lists */
     .scroll-area {
       flex: 1;
       overflow-y: auto;
@@ -298,21 +325,15 @@
       width: 52px;
       height: 52px;
       border-radius: 50%;
-      background: #dce3e7;
+      background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
       font-size: 18px;
-      color: #2c3e50;
+      color: var(--text);
       flex-shrink: 0;
       overflow: hidden;
-    }
-
-    .avatar-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
 
     .chat-main {
@@ -385,7 +406,6 @@
       flex-shrink: 0;
     }
 
-    /* FAB */
     .fab {
       position: fixed;
       bottom: 74px;
@@ -405,7 +425,6 @@
       z-index: 15;
     }
 
-    /* Bottom Navigation */
     .bottom-nav {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -465,18 +484,18 @@
       line-height: 15px;
     }
 
-    /* Dropdown Menu */
     .dropdown-menu {
       position: fixed;
       top: 52px;
       left: 14px;
       width: 230px;
-      background: #fff;
+      background: var(--bg);
       border-radius: 12px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
       padding: 6px 0;
       z-index: 40;
       display: none;
+      border: 1px solid var(--border);
     }
 
     .dropdown-menu.open {
@@ -500,55 +519,90 @@
       background: var(--surface);
     }
 
-    /* Sub-headers */
     .sub-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 12px;
+      padding: 8px 10px;
       background: var(--bg);
       border-bottom: 1px solid var(--border);
-      gap: 8px;
+      gap: 6px;
+      min-height: 58px;
+      z-index: 10;
     }
 
     .sub-header-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
 
     .sub-title {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .sub-subtitle {
+      font-size: 11.5px;
+      color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .sub-subtitle {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Chat Room */
+    /* Chat Doodle Pattern via SVG background (pure code, no external image) */
     .chat-messages {
       flex: 1;
       overflow-y: auto;
-      padding: 12px;
-      background: var(--chat-bg);
-      background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0);
-      background-size: 18px 18px;
+      padding: 10px 12px 14px;
+      background-color: var(--chat-bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238696a0' stroke-opacity='0.14' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 22h14v10H18zM21 22v-3h8v3'/%3E%3Ccircle cx='78' cy='24' r='8'/%3E%3Cpath d='M75 22h.01M81 22h.01M75 27c1.5 2 4.5 2 6 0'/%3E%3Cpath d='M22 76l8-8 5 5-8 8z'/%3E%3Cpath d='M68 72l6-4 6 4v10H68z'/%3E%3Cpath d='M98 54c2-4 8-4 10 0 2 4-5 9-5 9s-7-5-5-9z'/%3E%3Cpath d='M46 98c4-3 9-3 13 0'/%3E%3C/g%3E%3C/svg%3E");
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+    }
+
+    .date-chip {
+      align-self: center;
+      background: var(--bubble-in);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      margin: 4px 0;
+    }
+
+    .encryption-notice {
+      align-self: center;
+      max-width: 92%;
+      background: #fef3c7;
+      color: #4a3b14;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      margin-bottom: 4px;
+    }
+
+    body.dark .encryption-notice {
+      background: #182229;
+      color: #ffd275;
     }
 
     .msg-bubble {
       max-width: 82%;
       padding: 7px 10px 5px;
       border-radius: 10px;
-      font-size: 14.5px;
+      font-size: var(--chat-font-size);
       line-height: 1.45;
       position: relative;
       box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
@@ -557,7 +611,7 @@
 
     .msg-in {
       align-self: flex-start;
-      background: #fff;
+      background: var(--bubble-in);
       border-top-right-radius: 2px;
     }
 
@@ -567,11 +621,12 @@
       border-top-left-radius: 2px;
     }
 
-    .msg-fwd {
-      font-size: 11px;
+    .msg-deleted {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-style: italic;
       color: var(--muted);
-      margin-bottom: 3px;
     }
 
     .msg-meta {
@@ -584,62 +639,74 @@
       margin-top: 3px;
     }
 
+    /* Bottom Composer matching screenshot layout */
     .composer-wrap {
-      padding: 6px 8px 10px;
-      background: var(--chat-bg);
+      padding: 4px 8px 8px;
+      background: transparent;
+      position: relative;
+      z-index: 10;
     }
 
     .composer-row {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       gap: 6px;
     }
 
     .input-pill {
       flex: 1;
-      background: #fff;
-      border-radius: 24px;
+      background: var(--bubble-in);
+      border-radius: 26px;
       display: flex;
       align-items: center;
-      padding: 4px 10px;
-      gap: 6px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      padding: 3px 8px;
+      gap: 2px;
+      min-height: 46px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     }
 
     .input-pill input {
       flex: 1;
       border: none;
+      background: transparent;
+      color: var(--text);
       outline: none;
       font-size: 15px;
       font-family: var(--font);
-      padding: 6px 2px;
+      padding: 6px 6px;
+      min-width: 0;
     }
 
-    .round-green-btn {
+    .mic-fab {
       width: 46px;
       height: 46px;
       border-radius: 50%;
       border: none;
       background: var(--green-bright);
       color: #fff;
-      font-size: 20px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    .mic-fab svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
     }
 
     .voice-bar {
       display: none;
       align-items: center;
       justify-content: space-between;
-      background: #fff;
-      border-radius: 24px;
-      padding: 8px 14px;
+      background: var(--bubble-in);
+      border-radius: 26px;
+      padding: 6px 12px;
       margin-bottom: 6px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     }
 
     .voice-bar.active {
@@ -650,7 +717,7 @@
       display: none;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      background: #fff;
+      background: var(--bubble-in);
       border-radius: 16px;
       padding: 14px;
       margin-top: 8px;
@@ -686,7 +753,6 @@
       border: 1px solid var(--border);
     }
 
-    /* Updates & Status */
     .section-heading {
       padding: 12px 14px 6px;
       font-size: 14px;
@@ -736,10 +802,19 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px;
-      font-size: 21px;
+      padding: 14px;
+      font-size: 20px;
       font-weight: 600;
-      line-height: 1.6;
+      line-height: 1.5;
+      gap: 12px;
+    }
+
+    .status-body img,
+    .status-body video {
+      max-width: 100%;
+      max-height: 55dvh;
+      border-radius: 12px;
+      object-fit: contain;
     }
 
     .status-reply-row {
@@ -763,7 +838,6 @@
       color: rgba(255, 255, 255, 0.8);
     }
 
-    /* Settings */
     .profile-card {
       display: flex;
       align-items: center;
@@ -864,16 +938,26 @@
       transform: translateX(-18px);
     }
 
-    .action-green-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: var(--green-bright);
+    .media-pick-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px dashed #4b5a63;
+      background: #222a2f;
       color: #fff;
-      font-weight: 700;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
-      flex-shrink: 0;
+    }
+
+    #statusMediaPreviewBox img,
+    #statusMediaPreviewBox video {
+      max-width: 100%;
+      max-height: 210px;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
     }
 
     .toast {
@@ -908,13 +992,19 @@
           <span id="syncModeBadge" class="mode-pill">محلي</span>
         </div>
         <div class="top-actions">
-          <button class="icon-btn" title="الكاميرا" onclick="openStatusCreator('camera')">📷</button>
-          <button class="icon-btn" title="بحث" onclick="document.getElementById('mainSearch').focus()">🔍</button>
-          <button class="icon-btn" title="المزيد" onclick="toggleDropdown(event)">⋮</button>
+          <button class="icon-btn" title="الكاميرا" onclick="openStatusCreator('media')">
+            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <button class="icon-btn" title="بحث" onclick="document.getElementById('mainSearch').focus()">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+          <button class="icon-btn" title="المزيد" onclick="toggleDropdown(event)">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg>
+          </button>
         </div>
       </div>
 
-      <!-- Chats Tab Content -->
+      <!-- Chats Tab -->
       <div id="tabChats" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
         <div class="status-strip" id="chatStatusStrip"></div>
 
@@ -931,14 +1021,14 @@
           <button class="chip" data-filter="fav" onclick="setFilter('fav', this)">المفضلة</button>
           <button class="chip" data-filter="groups" onclick="setFilter('groups', this)">المجموعات</button>
           <button class="chip" data-filter="people" onclick="setFilter('people', this)">الأشخاص</button>
-          <button class="chip" onclick="showToast('إدارة الفلاتر')">+</button>
+          <button class="chip" onclick="showToast('الفلاتر الأساسية مفعلة')">+</button>
         </div>
 
         <div class="scroll-area" id="chatsList"></div>
         <button class="fab" title="دردشة جديدة" onclick="openContactsScreen()">💬</button>
       </div>
 
-      <!-- Updates Tab Content -->
+      <!-- Updates Tab -->
       <div id="tabUpdates" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
         <div class="scroll-area">
           <div class="section-heading">
@@ -948,7 +1038,7 @@
 
           <div class="chat-row" onclick="openStatusCreator('text')">
             <div class="avatar-ring">
-              <div class="avatar-ph">ي</div>
+              <div class="avatar-ph" id="updatesMyAvatar">ي</div>
               <span class="plus-badge">+</span>
             </div>
             <div class="chat-main">
@@ -964,18 +1054,18 @@
 
           <div class="section-heading">
             <span>القنوات</span>
-            <button class="icon-btn" style="width:28px;height:28px;font-size:18px;" onclick="showToast('استكشاف قنوات جديدة')">+</button>
+            <button class="icon-btn" style="width:28px;height:28px;font-size:18px;" onclick="showToast('قنوات مفعلة')">+</button>
           </div>
           <div id="channelsList"></div>
         </div>
-        <button class="fab" title="إضافة حالة" onclick="openStatusCreator('camera')">📷</button>
+        <button class="fab" title="إضافة حالة" onclick="openStatusCreator('media')">📷</button>
       </div>
 
-      <!-- Communities Tab Content -->
+      <!-- Communities Tab -->
       <div id="tabCommunities" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
         <div class="scroll-area">
-          <div class="chat-row" onclick="showToast('إنشاء مجتمع جديد')">
-            <div class="avatar-circle" style="background:#e7f8ef;color:var(--green-dark);">👥</div>
+          <div class="chat-row" onclick="createNewGroupOrCommunity(true)">
+            <div class="avatar-circle" style="background:var(--green-tint);color:var(--green-dark);">👥</div>
             <div class="chat-main">
               <div class="chat-name">مجتمع جديد</div>
               <div class="chat-snippet">تنظيم المجموعات الفرعية والإعلانات</div>
@@ -984,7 +1074,7 @@
         </div>
       </div>
 
-      <!-- Calls Tab Content -->
+      <!-- Calls Tab -->
       <div id="tabCalls" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
         <div class="scroll-area" id="callsList"></div>
         <button class="fab" title="مكالمة جديدة" onclick="showToast('بدء مكالمة جديدة')">📞</button>
@@ -1013,8 +1103,8 @@
 
     <!-- THREE DOT MENU -->
     <div id="dropdownMenu" class="dropdown-menu">
-      <button class="dropdown-item" onclick="closeDropdown(); showToast('مجموعة جديدة')">مجموعة جديدة</button>
-      <button class="dropdown-item" onclick="closeDropdown(); showToast('مجتمع جديد')">مجتمع جديد</button>
+      <button class="dropdown-item" onclick="closeDropdown(); createNewGroupOrCommunity(false)">مجموعة جديدة</button>
+      <button class="dropdown-item" onclick="closeDropdown(); createNewGroupOrCommunity(true)">مجتمع جديد</button>
       <button class="dropdown-item" onclick="closeDropdown(); showToast('قوائم الرسائل الجماعية')">قوائم الرسائل الجماعية</button>
       <button class="dropdown-item" onclick="closeDropdown(); showToast('الأجهزة المرتبطة')">الأجهزة المرتبطة</button>
       <button class="dropdown-item" onclick="closeDropdown(); showToast('الرسائل المميزة بنجمة')">مميزة بنجمة</button>
@@ -1028,15 +1118,21 @@
     <div id="contactsScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
-          <button class="icon-btn" onclick="showScreen('mainScreen')">←</button>
+          <button class="icon-btn" onclick="showScreen('mainScreen')">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
           <div>
             <div class="sub-title">تحديد جهة اتصال</div>
-            <div class="sub-subtitle" id="contactsCountLabel">60 جهة اتصال</div>
+            <div class="sub-subtitle" id="contactsCountLabel">5 جهات اتصال</div>
           </div>
         </div>
         <div class="top-actions">
-          <button class="icon-btn" onclick="toggleContactSearch()">🔍</button>
-          <button class="icon-btn" onclick="showToast('خيارات جهات الاتصال')">⋮</button>
+          <button class="icon-btn" onclick="toggleContactSearch()">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+          <button class="icon-btn" onclick="showToast('خيارات جهات الاتصال')">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg>
+          </button>
         </div>
       </div>
 
@@ -1049,42 +1145,68 @@
       <div class="scroll-area" id="contactsList"></div>
     </div>
 
-    <!-- CHAT ROOM SCREEN -->
+    <!-- CHAT ROOM SCREEN (Structured after circled UI in screenshot) -->
     <div id="chatRoomScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
-          <button class="icon-btn" onclick="showScreen('mainScreen')">←</button>
-          <div class="avatar-circle" id="roomAvatar" style="width:38px;height:38px;font-size:15px;">م</div>
-          <div>
-            <div class="sub-title" id="roomTitle">محادثة</div>
-            <div class="sub-subtitle" id="roomSub">متصل الآن</div>
+          <button class="icon-btn" title="رجوع" onclick="showScreen('mainScreen')">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <div class="avatar-circle" id="roomAvatar" style="width:40px;height:40px;font-size:16px;">م</div>
+          <div style="min-width:0;">
+            <div class="sub-title" id="roomTitle">مروى</div>
+            <div class="sub-subtitle" id="roomSub">١١:٤٣ ص</div>
           </div>
         </div>
+
+        <!-- Circled top header controls: Video, Call, Three-dots -->
         <div class="top-actions">
-          <button class="icon-btn" onclick="showToast('مكالمة فيديو')">📹</button>
-          <button class="icon-btn" onclick="showToast('مكالمة صوتية')">📞</button>
-          <button class="icon-btn" onclick="showToast('خيارات المحادثة')">⋮</button>
+          <button class="icon-btn" title="مكالمة فيديو" onclick="showToast('مكالمة فيديو')">
+            <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </button>
+          <button class="icon-btn" title="مكالمة صوتية" onclick="showToast('مكالمة صوتية')">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </button>
+          <button class="icon-btn" title="خيارات المحادثة" onclick="toggleChatRoomMenu(event)">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg>
+          </button>
         </div>
+      </div>
+
+      <div id="chatRoomMenu" class="dropdown-menu" style="left:10px;top:56px;">
+        <button class="dropdown-item" onclick="closeChatRoomMenu(); showToast('معلومات جهة الاتصال')">معلومات جهة الاتصال</button>
+        <button class="dropdown-item" onclick="closeChatRoomMenu(); clearCurrentChat()">مسح محتوى الدردشة</button>
+        <button class="dropdown-item" onclick="closeChatRoomMenu(); showScreen('mainScreen')">إغلاق الدردشة</button>
       </div>
 
       <div class="chat-messages" id="chatMessages"></div>
 
+      <!-- Circled bottom input bar & green mic/send button -->
       <div class="composer-wrap">
         <div id="voiceBar" class="voice-bar">
           <button class="icon-btn" style="color:var(--danger);" onclick="cancelVoice()">🗑️</button>
           <span id="voiceTimer" style="font-weight:700;font-size:14px;">00:00</span>
           <button class="chip active" onclick="togglePauseVoice()">إيقاف مؤقت</button>
-          <button class="round-green-btn" style="width:38px;height:38px;font-size:16px;" onclick="sendVoice()">➤</button>
+          <button class="mic-fab" style="width:38px;height:38px;font-size:16px;" onclick="sendVoice()">➤</button>
         </div>
 
         <div class="composer-row">
           <div class="input-pill">
-            <button class="icon-btn" style="width:30px;height:30px;font-size:19px;" onclick="showToast('الملصقات والرموز')">😊</button>
-            <input id="msgInput" type="text" placeholder="مراسلة" onkeydown="if(event.key==='Enter') sendTextMessage()" />
-            <button class="icon-btn" style="width:30px;height:30px;font-size:18px;" onclick="toggleAttachSheet()">📎</button>
-            <button class="icon-btn" style="width:30px;height:30px;font-size:18px;" onclick="openStatusCreator('camera')">📷</button>
+            <button class="icon-btn" style="width:34px;height:34px;" title="الملصقات" onclick="insertQuickEmoji()">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </button>
+            <input id="msgInput" type="text" placeholder="مراسلة" onkeydown="handleComposerKey(event)" />
+            <button class="icon-btn" style="width:34px;height:34px;" title="إرفاق" onclick="toggleAttachSheet()">
+              <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </button>
+            <button class="icon-btn" style="width:34px;height:34px;" title="الكاميرا" onclick="openStatusCreator('media')">
+              <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </button>
           </div>
-          <button id="micOrSendBtn" class="round-green-btn" onclick="handleMicOrSend()">🎤</button>
+
+          <button id="micOrSendBtn" class="mic-fab" title="تسجيل صوتي / إرسال" onclick="handleMicOrSend()">
+            <svg id="micIconSvg" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.92V21H8a1 1 0 0 0 0 2h8a1 1 0 0 0 0-2h-3v-3.08A7 7 0 0 0 19 11z"/></svg>
+          </button>
         </div>
 
         <div id="attachSheet" class="attach-sheet">
@@ -1109,17 +1231,24 @@
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 16px;">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 16px;">
         <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('حالة صوتية 🎤')"><div class="attach-icon" style="background:#263036;border-color:#35424a;">🎤</div><span>صوتية</span></button>
         <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مخطط منظم 📋')"><div class="attach-icon" style="background:#263036;border-color:#35424a;">📋</div><span>مخطط</span></button>
         <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('مقطع صوتي / موسيقى 🎵')"><div class="attach-icon" style="background:#263036;border-color:#35424a;">🎵</div><span>موسيقى</span></button>
-        <button class="attach-item" style="color:#fff;" onclick="publishQuickStatus('حالة نصية ✍️')"><div class="attach-icon" style="background:#263036;border-color:#35424a;">T</div><span>نص</span></button>
+        <button class="attach-item" style="color:#fff;" onclick="document.getElementById('statusTextInput').focus()"><div class="attach-icon" style="background:#263036;border-color:#35424a;">T</div><span>نص</span></button>
       </div>
 
-      <div style="padding:10px 14px;flex:1;display:flex;flex-direction:column;gap:10px;">
-        <div style="font-size:14px;color:#cfd6da;">المستخدمة حديثاً ▾</div>
+      <div style="padding:8px 14px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;">
+        <input id="statusMediaInput" type="file" accept="image/*,video/*" style="display:none;" onchange="handleStatusMediaSelect(event)" />
+        <button class="media-pick-btn" onclick="document.getElementById('statusMediaInput').click()">
+          🖼️🎥 اختيار صورة أو فيديو من الجهاز
+        </button>
+
+        <div id="statusMediaPreviewBox" style="display:none;"></div>
+
         <input id="statusTextInput" type="text" placeholder="اكتب نص الحالة أو الشرح التوضيحي..." style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #39444a;background:#222a2f;color:#fff;font-family:var(--font);outline:none;" />
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px;">
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
           <button class="chip" style="background:#263036;color:#fff;" onclick="fillSampleStatus('مساء الخير والسرور ✨')">مساء الخير ✨</button>
           <button class="chip" style="background:#263036;color:#fff;" onclick="fillSampleStatus('قيد التجربة والعمل 🚀')">قيد التجربة 🚀</button>
           <button class="chip" style="background:#263036;color:#fff;" onclick="fillSampleStatus('أجواء هادئة ☕')">أجواء هادئة ☕</button>
@@ -1128,7 +1257,7 @@
 
       <div style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;background:#121619;">
         <span style="font-size:12px;color:#aebac1;">الحالة (لا توجد جهات اتصال مستثناة)</span>
-        <button class="round-green-btn" onclick="submitNewStatus()">➤</button>
+        <button class="mic-fab" style="font-size:18px;" onclick="submitNewStatus()">➤</button>
       </div>
     </div>
 
@@ -1136,30 +1265,34 @@
     <div id="settingsScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
-          <button class="icon-btn" onclick="showScreen('mainScreen')">←</button>
+          <button class="icon-btn" onclick="showScreen('mainScreen')">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
           <div class="sub-title">الإعدادات</div>
         </div>
         <div class="top-actions">
-          <button class="icon-btn" onclick="showToast('بحث في الإعدادات')">🔍</button>
+          <button class="icon-btn" onclick="showToast('الإعدادات مفعلة')">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
           <button class="icon-btn" onclick="showToast('رمز QR الخاص بك')">⊞</button>
         </div>
       </div>
 
       <div class="scroll-area">
         <div class="profile-card" onclick="openSubScreen('accountScreen')">
-          <div class="avatar-circle" style="width:62px;height:62px;">ي</div>
+          <div class="avatar-circle" id="settingsAvatar" style="width:62px;height:62px;">ي</div>
           <div style="flex:1;min-width:0;">
-            <div style="font-size:18px;font-weight:700;">يوسف</div>
-            <div style="font-size:13px;color:var(--muted);">kakashyalsdy</div>
-            <div class="pill-note">💭 شارك فكرة...</div>
+            <div id="settingsProfileName" style="font-size:18px;font-weight:700;">يوسف</div>
+            <div id="settingsProfileUsername" style="font-size:13px;color:var(--muted);">@kakashyalsdy</div>
+            <div class="pill-note" id="settingsProfileAbout">💭 شارك فكرة...</div>
           </div>
           <span>⌄</span>
         </div>
 
-        <div class="setting-row" onclick="showToast('الاشتراكات والمزايا')">
+        <div class="setting-row" onclick="showToast('الاشتراكات مفعلة')">
           <div class="setting-left"><div class="setting-icon">◇</div><div><div class="setting-title">الاشتراكات</div><div class="setting-sub">استكشاف مزايا مميزة</div></div></div>
         </div>
-        <div class="setting-row" onclick="showToast('الأجهزة المرتبطة')">
+        <div class="setting-row" onclick="showToast('لا توجد أجهزة مرتبطة حالياً')">
           <div class="setting-left"><div class="setting-icon">💻</div><div><div class="setting-title">الأجهزة المرتبطة</div><div class="setting-sub">استخدام واتساب على أجهزة أخرى</div></div></div>
         </div>
         <div class="setting-row" onclick="openSubScreen('accountScreen')">
@@ -1174,8 +1307,8 @@
         <div class="setting-row" onclick="openSubScreen('chatsSettingsScreen')">
           <div class="setting-left"><div class="setting-icon">💬</div><div><div class="setting-title">الدردشات</div><div class="setting-sub">سجل الدردشة، نسخة احتياطية</div></div></div>
         </div>
-        <div class="setting-row" onclick="showToast('الشكل والسمات')">
-          <div class="setting-left"><div class="setting-icon">🎨</div><div><div class="setting-title">الشكل</div><div class="setting-sub">سمة الدردشة، أيقونة التطبيق، سمة التطبيق</div></div></div>
+        <div class="setting-row" onclick="toggleThemeSetting()">
+          <div class="setting-left"><div class="setting-icon">🎨</div><div><div class="setting-title">الشكل</div><div class="setting-sub" id="themeSubLabel">الوضع الفاتح — اضغط للتبديل</div></div></div>
         </div>
         <div class="setting-row" onclick="showToast('الرسائل الجماعية')">
           <div class="setting-left"><div class="setting-icon">📢</div><div><div class="setting-title">رسائل جماعية</div><div class="setting-sub">إدارة القوائم وإرسال الرسائل الجماعية</div></div></div>
@@ -1183,8 +1316,8 @@
         <div class="setting-row" onclick="showToast('المناسبات')">
           <div class="setting-left"><div class="setting-icon">📅</div><div><div class="setting-title">المناسبات</div><div class="setting-sub">عرض المناسبات وإدارتها</div></div></div>
         </div>
-        <div class="setting-row" onclick="showToast('الإشعارات')">
-          <div class="setting-left"><div class="setting-icon">🔔</div><div><div class="setting-title">الإشعارات</div><div class="setting-sub">نغمات الرسالة والمجموعة والمكالمة</div></div></div>
+        <div class="setting-row" onclick="toggleNotificationsSetting()">
+          <div class="setting-left"><div class="setting-icon">🔔</div><div><div class="setting-title">الإشعارات</div><div class="setting-sub" id="notifSubLabel">نغمات الرسالة والمجموعة والمكالمة</div></div></div>
         </div>
         <div class="setting-row" onclick="showToast('التخزين والبيانات')">
           <div class="setting-left"><div class="setting-icon">↻</div><div><div class="setting-title">التخزين والبيانات</div><div class="setting-sub">استعمال الشبكة، التنزيل التلقائي</div></div></div>
@@ -1214,21 +1347,31 @@
     <div id="accountScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
-          <button class="icon-btn" onclick="openSubScreen('settingsScreen')">←</button>
+          <button class="icon-btn" onclick="openSubScreen('settingsScreen')">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
           <div class="sub-title">الحساب</div>
         </div>
       </div>
       <div class="scroll-area">
-        <div class="setting-row" onclick="showToast('إضافة حساب')"><div class="setting-left"><div class="setting-icon">👤+</div><div class="setting-title">إضافة حساب</div></div></div>
-        <div class="setting-row" onclick="showToast('مفاتيح المرور')"><div class="setting-left"><div class="setting-icon">🗝️</div><div class="setting-title">مفاتيح المرور</div></div></div>
-        <div class="setting-row" onclick="showToast('كلمة السر')"><div class="setting-left"><div class="setting-icon">•••</div><div class="setting-title">كلمة السر</div></div></div>
-        <div class="setting-row" onclick="showToast('البريد الإلكتروني')"><div class="setting-left"><div class="setting-icon">✉️</div><div class="setting-title">البريد الإلكتروني</div></div></div>
-        <div class="setting-row" onclick="showToast('التحقق بخطوتين')"><div class="setting-left"><div class="setting-icon">🔐</div><div class="setting-title">التحقق بخطوتين</div></div></div>
-        <div class="setting-row" onclick="showToast('إشعارات الأمان')"><div class="setting-left"><div class="setting-icon">🛡️</div><div class="setting-title">إشعارات الأمان</div></div></div>
-        <div class="setting-row" onclick="showToast('اسم المستخدم: @kakashyalsdy')"><div class="setting-left"><div class="setting-icon">@</div><div class="setting-title">اسم المستخدم</div></div></div>
-        <div class="setting-row" onclick="showToast('تغيير رقم الهاتف')"><div class="setting-left"><div class="setting-icon">📞</div><div class="setting-title">تغيير رقم الهاتف</div></div></div>
-        <div class="setting-row" onclick="showToast('تفضيلات إعلانات الحالة والقنوات')"><div class="setting-left"><div class="setting-icon">📢</div><div class="setting-title">تفضيلات إعلانات الحالة والقنوات</div></div></div>
-        <div class="setting-row" onclick="showToast('تم تسجيل الخروج محلياً')"><div class="setting-left"><div class="setting-icon" style="color:var(--danger);">↪</div><div class="setting-title" style="color:var(--danger);">تسجيل الخروج</div></div></div>
+        <div class="setting-row" onclick="editProfileName()">
+          <div class="setting-left"><div class="setting-icon">👤</div><div><div class="setting-title">الاسم الظاهر</div><div class="setting-sub" id="accNameSub">يوسف</div></div></div>
+        </div>
+        <div class="setting-row" onclick="editProfileAbout()">
+          <div class="setting-left"><div class="setting-icon">💭</div><div><div class="setting-title">حول / النبذة</div><div class="setting-sub" id="accAboutSub">شارك فكرة...</div></div></div>
+        </div>
+        <div class="setting-row" onclick="editProfileUsername()">
+          <div class="setting-left"><div class="setting-icon">@</div><div><div class="setting-title">اسم المستخدم</div><div class="setting-sub" id="accUsernameSub">@kakashyalsdy</div></div></div>
+        </div>
+        <div class="setting-row" onclick="editProfilePhone()">
+          <div class="setting-left"><div class="setting-icon">📞</div><div><div class="setting-title">تغيير رقم الهاتف</div><div class="setting-sub" id="accPhoneSub">+967 770 868 432</div></div></div>
+        </div>
+        <div class="setting-row" onclick="toggleTwoStepSetting()">
+          <div class="setting-left"><div class="setting-icon">🔐</div><div><div class="setting-title">التحقق بخطوتين</div><div class="setting-sub" id="twoStepSub">متوقف</div></div></div>
+        </div>
+        <div class="setting-row" onclick="resetLocalData()">
+          <div class="setting-left"><div class="setting-icon" style="color:var(--danger);">↪</div><div><div class="setting-title" style="color:var(--danger);">إعادة ضبط البيانات المحلية</div><div class="setting-sub">استعادة الإعدادات والرسائل الافتراضية</div></div></div>
+        </div>
       </div>
     </div>
 
@@ -1236,21 +1379,35 @@
     <div id="privacyScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
-          <button class="icon-btn" onclick="openSubScreen('settingsScreen')">←</button>
+          <button class="icon-btn" onclick="openSubScreen('settingsScreen')">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
           <div class="sub-title">الخصوصية</div>
         </div>
       </div>
       <div class="scroll-area">
-        <div class="setting-row" onclick="showToast('آخر ظهور ومتصل الآن')"><div><div class="setting-title">آخر ظهور ومتصل الآن</div><div class="setting-sub">الكل</div></div></div>
-        <div class="setting-row" onclick="showToast('صورة الملف الشخصي')"><div><div class="setting-title">صورة الملف الشخصي</div><div class="setting-sub">الكل</div></div></div>
-        <div class="setting-row" onclick="showToast('حول')"><div><div class="setting-title">حول</div><div class="setting-sub">جهات اتصالي</div></div></div>
-        <div class="setting-row" onclick="showToast('الحالة')"><div><div class="setting-title">الحالة</div><div class="setting-sub">جهات اتصالي</div></div></div>
+        <div class="setting-row" onclick="cyclePrivacyOption('lastSeen', ['الكل', 'جهات اتصالي', 'لا أحد'])">
+          <div><div class="setting-title">آخر ظهور ومتصل الآن</div><div class="setting-sub" id="privLastSeenSub">الكل</div></div>
+        </div>
+        <div class="setting-row" onclick="cyclePrivacyOption('photo', ['الكل', 'جهات اتصالي', 'لا أحد'])">
+          <div><div class="setting-title">صورة الملف الشخصي</div><div class="setting-sub" id="privPhotoSub">الكل</div></div>
+        </div>
+        <div class="setting-row" onclick="cyclePrivacyOption('about', ['الكل', 'جهات اتصالي', 'لا أحد'])">
+          <div><div class="setting-title">حول</div><div class="setting-sub" id="privAboutSub">جهات اتصالي</div></div>
+        </div>
+        <div class="setting-row" onclick="cyclePrivacyOption('status', ['جهات اتصالي', 'الكل'])">
+          <div><div class="setting-title">الحالة</div><div class="setting-sub" id="privStatusSub">جهات اتصالي</div></div>
+        </div>
         <div class="setting-row">
           <div><div class="setting-title">مؤشرات قراءة الرسائل</div><div class="setting-sub">إذا أوقفت تشغيل مؤشرات قراءة الرسائل، فلن تتمكن من إرسال هذه المؤشرات أو استقبالها.</div></div>
-          <label class="switch"><input type="checkbox" checked onchange="showToast('تم تحديث مؤشرات القراءة')" /><span class="slider"></span></label>
+          <label class="switch"><input id="readReceiptsToggle" type="checkbox" checked onchange="toggleReadReceipts(this.checked)" /><span class="slider"></span></label>
         </div>
-        <div class="setting-row" onclick="showToast('مؤقت الرسائل التلقائي: متوقف')"><div><div class="setting-title">مؤقت الرسائل التلقائي</div><div class="setting-sub">متوقف</div></div></div>
-        <div class="setting-row" onclick="showToast('قفل الدردشة')"><div><div class="setting-title">قفل الدردشة</div></div></div>
+        <div class="setting-row" onclick="cycleDisappearingTimer()">
+          <div><div class="setting-title">مؤقت الرسائل التلقائي</div><div class="setting-sub" id="disappearingSub">متوقف</div></div>
+        </div>
+        <div class="setting-row" onclick="toggleChatLock()">
+          <div><div class="setting-title">قفل الدردشة</div><div class="setting-sub" id="chatLockSub">متوقف</div></div>
+        </div>
       </div>
     </div>
 
@@ -1258,23 +1415,30 @@
     <div id="chatsSettingsScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
-          <button class="icon-btn" onclick="openSubScreen('settingsScreen')">←</button>
+          <button class="icon-btn" onclick="openSubScreen('settingsScreen')">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
           <div class="sub-title">الدردشات</div>
         </div>
       </div>
       <div class="scroll-area">
         <div class="setting-row">
           <div><div class="setting-title">مفتاح الإدخال للإرسال</div><div class="setting-sub">مفتاح الإدخال سيرسل رسالتك</div></div>
-          <label class="switch"><input type="checkbox" onchange="showToast('تم تحديث مفتاح الإدخال')" /><span class="slider"></span></label>
+          <label class="switch"><input id="enterSendToggle" type="checkbox" onchange="toggleEnterSend(this.checked)" /><span class="slider"></span></label>
         </div>
         <div class="setting-row">
           <div><div class="setting-title">إمكانية رؤية الوسائط</div><div class="setting-sub">عرض الوسائط التي تم تنزيلها حديثاً في معرض جهازك</div></div>
-          <label class="switch"><input type="checkbox" checked onchange="showToast('تم تحديث رؤية الوسائط')" /><span class="slider"></span></label>
+          <label class="switch"><input id="mediaVisToggle" type="checkbox" checked onchange="toggleMediaVis(this.checked)" /><span class="slider"></span></label>
         </div>
-        <div class="setting-row" onclick="showToast('حجم الخط: متوسط')"><div><div class="setting-title">حجم الخط</div><div class="setting-sub">متوسط</div></div></div>
-        <div class="setting-row" onclick="showToast('نسخ احتياطي للدردشات')"><div><div class="setting-title">نسخ احتياطي للدردشات</div></div></div>
-        <div class="setting-row" onclick="showToast('نقل الدردشات')"><div><div class="setting-title">نقل الدردشات</div></div></div>
-        <div class="setting-row" onclick="showToast('سجل الدردشة')"><div><div class="setting-title">سجل الدردشة</div></div></div>
+        <div class="setting-row" onclick="cycleFontSize()">
+          <div><div class="setting-title">حجم الخط</div><div class="setting-sub" id="fontSizeSub">متوسط</div></div>
+        </div>
+        <div class="setting-row" onclick="saveState(); showToast('تم حفظ نسخة محلية في المتصفح')">
+          <div><div class="setting-title">نسخ احتياطي للدردشات</div><div class="setting-sub">حفظ فوري في ذاكرة المتصفح</div></div>
+        </div>
+        <div class="setting-row" onclick="clearAllMessages()">
+          <div><div class="setting-title" style="color:var(--danger);">مسح سجل الدردشة</div><div class="setting-sub">حذف جميع الرسائل الحالية</div></div>
+        </div>
       </div>
     </div>
 
@@ -1284,13 +1448,17 @@
         <div class="progress-track"><div class="progress-fill"></div></div>
         <div style="display:flex;align-items:center;justify-content:space-between;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <button class="icon-btn" style="color:#fff;" onclick="closeStatusViewer()">←</button>
+            <button class="icon-btn" style="color:#fff;" onclick="closeStatusViewer()">
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
             <div>
               <div id="viewerAuthor" style="font-weight:700;font-size:15px;"></div>
               <div id="viewerTime" style="font-size:12px;color:#cfd6da;"></div>
             </div>
           </div>
-          <button class="icon-btn" style="color:#fff;" onclick="showToast('خيارات الحالة')">⋮</button>
+          <button class="icon-btn" style="color:#fff;" onclick="showToast('خيارات الحالة')">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg>
+          </button>
         </div>
       </div>
 
@@ -1300,7 +1468,7 @@
         <input id="statusReplyInput" type="text" placeholder="رد" onkeydown="if(event.key==='Enter') sendStatusReply()" />
         <button class="icon-btn" style="color:#ff5c77;" onclick="showToast('تم إرسال إعجاب ♥')">♥</button>
         <button class="icon-btn" style="color:#ffd15c;" onclick="showToast('تم إرسال تفاعل 😂')">😂</button>
-        <button class="round-green-btn" style="width:40px;height:40px;font-size:16px;" onclick="sendStatusReply()">➤</button>
+        <button class="mic-fab" style="width:40px;height:40px;font-size:16px;" onclick="sendStatusReply()">➤</button>
       </div>
     </div>
   </div>
@@ -1308,15 +1476,54 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // ضع بيانات Firebase هنا عند الانتقال من "محلي" إلى "سحابي"
     const FIREBASE_CONFIG = null;
-
-    const STORAGE_KEY = "whatsapp_replica_youssef_v1";
+    const STORAGE_KEY = "whatsapp_replica_youssef_v3";
 
     const defaultState = {
       filter: "all",
-      activeChatId: "um_nada",
+      activeChatId: "marwa",
+      profile: {
+        name: "يوسف",
+        username: "@kakashyalsdy",
+        about: "شارك فكرة...",
+        phone: "+967 770 868 432",
+        twoStep: false
+      },
+      settings: {
+        darkMode: false,
+        notifications: true,
+        readReceipts: true,
+        disappearing: "متوقف",
+        chatLock: false,
+        enterToSend: false,
+        mediaVisibility: true,
+        fontSize: "متوسط",
+        privacy: {
+          lastSeen: "الكل",
+          photo: "الكل",
+          about: "جهات اتصالي",
+          status: "جهات اتصالي"
+        }
+      },
       chats: [
+        {
+          id: "marwa",
+          name: "مروى",
+          phone: "+967 771 222 333",
+          lastSeen: "١١:٤٣ ص",
+          time: "١١:٤٣ ص",
+          unread: 0,
+          fav: true,
+          isGroup: false,
+          ticks: "",
+          snippet: "لقد حذفت أنت هذه الرسالة",
+          showEncryptionNotice: true,
+          messages: [
+            { id: 1, type: "date", text: "الاثنين" },
+            { id: 2, type: "date", text: "اليوم" },
+            { id: 3, from: "me", deleted: true, text: "لقد حذفت أنت هذه الرسالة", time: "٧:٤٤ ص", ticks: "blue" }
+          ]
+        },
         {
           id: "um_nada",
           name: "ام نداء",
@@ -1350,22 +1557,7 @@
           ]
         },
         {
-          id: "marwa",
-          name: "مروى",
-          phone: "+967 771 222 333",
-          lastSeen: "أمس",
-          time: "أمس",
-          unread: 0,
-          fav: true,
-          isGroup: false,
-          ticks: "",
-          snippet: "تم حذف هذه الرسالة",
-          messages: [
-            { id: 1, from: "them", text: "تم حذف هذه الرسالة", time: "أمس" }
-          ]
-        },
-        {
-          id: 201,
+          id: "201",
           name: "جروب العائلة",
           phone: "مجموعة",
           lastSeen: "5 أعضاء",
@@ -1388,9 +1580,9 @@
         { id: "c_yahya", name: "أخي يحيى", sub: "اللهم ارحم أخي رحمة الأبرار", phone: "+967 774 777 888" }
       ],
       statuses: [
-        { id: "s1", author: "كيد النسوان", time: "قبل 7 دقائق", unseen: true, bg: "#263238", text: "يوم الحب العالمي 11/11 : وانا أحب نفسي أحب لون شعري رسمة عيوني وزني طولي" },
-        { id: "s2", author: "الواثقة بالله", time: "قبل 28 دقيقة", unseen: true, bg: "#1b3b2b", text: "الدنيا دار ممر لا دار مقر ✨" },
-        { id: "s3", author: "ام/سديم", time: "٢:٣٤ م", unseen: false, bg: "#2c223e", text: "الحمد لله دائماً وأبداً" }
+        { id: "s1", author: "كيد النسوان", time: "قبل 7 دقائق", unseen: true, bg: "#263238", text: "يوم الحب العالمي 11/11 : وانا أحب نفسي أحب لون شعري رسمة عيوني وزني طولي", mediaType: "", mediaUrl: "" },
+        { id: "s2", author: "الواثقة بالله", time: "قبل 28 دقيقة", unseen: true, bg: "#1b3b2b", text: "الدنيا دار ممر لا دار مقر ✨", mediaType: "", mediaUrl: "" },
+        { id: "s3", author: "ام/سديم", time: "٢:٣٤ م", unseen: false, bg: "#2c223e", text: "الحمد لله دائماً وأبداً", mediaType: "", mediaUrl: "" }
       ],
       channels: [
         { id: "ch1", name: "مجنونه بعيونك", time: "٢٠٢٦/١/١٠", snippet: "لقد تابعت القناة «مجنونه بعيونك»" },
@@ -1406,13 +1598,23 @@
     let voiceInterval = null;
     let voiceSeconds = 0;
     let voicePaused = false;
-    let activeStatusObj = null;
+    let draftMedia = { type: "", url: "" };
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultState);
-        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          profile: { ...structuredClone(defaultState.profile), ...(parsed.profile || {}) },
+          settings: {
+            ...structuredClone(defaultState.settings),
+            ...(parsed.settings || {}),
+            privacy: { ...structuredClone(defaultState.settings.privacy), ...((parsed.settings && parsed.settings.privacy) || {}) }
+          }
+        };
       } catch {
         return structuredClone(defaultState);
       }
@@ -1436,14 +1638,17 @@
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
       closeDropdown();
+      closeChatRoomMenu();
     }
 
     function openSubScreen(id) {
+      syncSettingsUI();
       showScreen(id);
     }
 
     function toggleDropdown(e) {
       e.stopPropagation();
+      closeChatRoomMenu();
       document.getElementById("dropdownMenu").classList.toggle("open");
     }
 
@@ -1451,7 +1656,20 @@
       document.getElementById("dropdownMenu").classList.remove("open");
     }
 
-    document.addEventListener("click", () => closeDropdown());
+    function toggleChatRoomMenu(e) {
+      e.stopPropagation();
+      closeDropdown();
+      document.getElementById("chatRoomMenu").classList.toggle("open");
+    }
+
+    function closeChatRoomMenu() {
+      document.getElementById("chatRoomMenu").classList.remove("open");
+    }
+
+    document.addEventListener("click", () => {
+      closeDropdown();
+      closeChatRoomMenu();
+    });
 
     function switchTab(tab, btn) {
       document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
@@ -1469,8 +1687,207 @@
       renderChats();
     }
 
+    function applyThemeAndFont() {
+      document.body.classList.toggle("dark", !!state.settings.darkMode);
+      const sizeMap = { "صغير": "13.5px", "متوسط": "14.5px", "كبير": "16.5px" };
+      document.documentElement.style.setProperty("--chat-font-size", sizeMap[state.settings.fontSize] || "14.5px");
+    }
+
+    function renderTicksHtml(isOut, msgTicks) {
+      if (!isOut) return "";
+      if (!state.settings.readReceipts) return '<span style="color:var(--muted);font-size:12px;">✓✓</span>';
+      return `<span class="ticks">${msgTicks === "blue" ? "✓✓" : "✓"}</span>`;
+    }
+
+    function syncSettingsUI() {
+      applyThemeAndFont();
+      const firstChar = (state.profile.name || "ي").trim()[0] || "ي";
+      document.getElementById("updatesMyAvatar").textContent = firstChar;
+      document.getElementById("settingsAvatar").textContent = firstChar;
+      document.getElementById("settingsProfileName").textContent = state.profile.name;
+      document.getElementById("settingsProfileUsername").textContent = state.profile.username;
+      document.getElementById("settingsProfileAbout").textContent = "💭 " + state.profile.about;
+
+      document.getElementById("accNameSub").textContent = state.profile.name;
+      document.getElementById("accAboutSub").textContent = state.profile.about;
+      document.getElementById("accUsernameSub").textContent = state.profile.username;
+      document.getElementById("accPhoneSub").textContent = state.profile.phone;
+      document.getElementById("twoStepSub").textContent = state.profile.twoStep ? "مفعّل" : "متوقف";
+
+      document.getElementById("themeSubLabel").textContent = state.settings.darkMode ? "الوضع الداكن — اضغط للتبديل" : "الوضع الفاتح — اضغط للتبديل";
+      document.getElementById("notifSubLabel").textContent = state.settings.notifications ? "مفعّلة — اضغط لكتم أو تفعيل" : "مكتومة — اضغط للتفعيل";
+
+      document.getElementById("privLastSeenSub").textContent = state.settings.privacy.lastSeen;
+      document.getElementById("privPhotoSub").textContent = state.settings.privacy.photo;
+      document.getElementById("privAboutSub").textContent = state.settings.privacy.about;
+      document.getElementById("privStatusSub").textContent = state.settings.privacy.status;
+      document.getElementById("readReceiptsToggle").checked = !!state.settings.readReceipts;
+      document.getElementById("disappearingSub").textContent = state.settings.disappearing;
+      document.getElementById("chatLockSub").textContent = state.settings.chatLock ? "مفعّل" : "متوقف";
+
+      document.getElementById("enterSendToggle").checked = !!state.settings.enterToSend;
+      document.getElementById("mediaVisToggle").checked = !!state.settings.mediaVisibility;
+      document.getElementById("fontSizeSub").textContent = state.settings.fontSize;
+    }
+
+    function editProfileName() {
+      const val = prompt("أدخل الاسم الظاهر:", state.profile.name);
+      if (val && val.trim()) {
+        state.profile.name = val.trim();
+        saveState();
+        syncSettingsUI();
+        renderStatusStrip();
+        renderUpdates();
+        showToast("تم حفظ الاسم");
+      }
+    }
+
+    function editProfileAbout() {
+      const val = prompt("أدخل نبذة (حول):", state.profile.about);
+      if (val !== null && val.trim()) {
+        state.profile.about = val.trim();
+        saveState();
+        syncSettingsUI();
+        showToast("تم تحديث النبذة");
+      }
+    }
+
+    function editProfileUsername() {
+      const val = prompt("أدخل اسم المستخدم:", state.profile.username);
+      if (val && val.trim()) {
+        const clean = val.trim().startsWith("@") ? val.trim() : "@" + val.trim();
+        state.profile.username = clean;
+        saveState();
+        syncSettingsUI();
+        showToast("تم تحديث اسم المستخدم");
+      }
+    }
+
+    function editProfilePhone() {
+      const val = prompt("أدخل رقم الهاتف:", state.profile.phone);
+      if (val && val.trim()) {
+        state.profile.phone = val.trim();
+        saveState();
+        syncSettingsUI();
+        showToast("تم تحديث رقم الهاتف");
+      }
+    }
+
+    function toggleTwoStepSetting() {
+      state.profile.twoStep = !state.profile.twoStep;
+      saveState();
+      syncSettingsUI();
+      showToast(state.profile.twoStep ? "تم تفعيل التحقق بخطوتين" : "تم إيقاف التحقق بخطوتين");
+    }
+
+    function toggleThemeSetting() {
+      state.settings.darkMode = !state.settings.darkMode;
+      saveState();
+      syncSettingsUI();
+      showToast(state.settings.darkMode ? "تم تفعيل الوضع الداكن" : "تم تفعيل الوضع الفاتح");
+    }
+
+    function toggleNotificationsSetting() {
+      state.settings.notifications = !state.settings.notifications;
+      saveState();
+      syncSettingsUI();
+      showToast(state.settings.notifications ? "تم تفعيل الإشعارات" : "تم كتم الإشعارات");
+    }
+
+    function cyclePrivacyOption(key, options) {
+      const cur = state.settings.privacy[key];
+      const next = options[(options.indexOf(cur) + 1) % options.length];
+      state.settings.privacy[key] = next;
+      saveState();
+      syncSettingsUI();
+      showToast(`تم التغيير إلى: ${next}`);
+    }
+
+    function toggleReadReceipts(checked) {
+      state.settings.readReceipts = checked;
+      saveState();
+      renderChats();
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (chat) renderMessages(chat);
+      showToast(checked ? "تم تشغيل مؤشرات القراءة" : "تم إيقاف مؤشرات القراءة");
+    }
+
+    function cycleDisappearingTimer() {
+      const opts = ["متوقف", "24 ساعة", "7 أيام", "90 يوماً"];
+      const next = opts[(opts.indexOf(state.settings.disappearing) + 1) % opts.length];
+      state.settings.disappearing = next;
+      saveState();
+      syncSettingsUI();
+      showToast(`مؤقت الرسائل: ${next}`);
+    }
+
+    function toggleChatLock() {
+      state.settings.chatLock = !state.settings.chatLock;
+      saveState();
+      syncSettingsUI();
+      showToast(state.settings.chatLock ? "تم تفعيل قفل الدردشة" : "تم إيقاف قفل الدردشة");
+    }
+
+    function toggleEnterSend(checked) {
+      state.settings.enterToSend = checked;
+      saveState();
+      showToast(checked ? "مفتاح الإدخال سيرسل الرسالة" : "مفتاح الإدخال لن يرسل تلقائياً");
+    }
+
+    function toggleMediaVis(checked) {
+      state.settings.mediaVisibility = checked;
+      saveState();
+      showToast(checked ? "تم تفعيل رؤية الوسائط" : "تم إخفاء الوسائط الجديدة");
+    }
+
+    function cycleFontSize() {
+      const opts = ["صغير", "متوسط", "كبير"];
+      const next = opts[(opts.indexOf(state.settings.fontSize) + 1) % opts.length];
+      state.settings.fontSize = next;
+      saveState();
+      applyThemeAndFont();
+      syncSettingsUI();
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (chat) renderMessages(chat);
+      showToast(`حجم الخط: ${next}`);
+    }
+
+    function clearAllMessages() {
+      state.chats.forEach((c) => {
+        c.messages = [];
+        c.snippet = "لا توجد رسائل";
+        c.unread = 0;
+      });
+      saveState();
+      renderChats();
+      updateUnreadBadge();
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (chat) renderMessages(chat);
+      showToast("تم مسح سجل الدردشة");
+    }
+
+    function clearCurrentChat() {
+      const chat = state.chats.find((c) => c.id === state.activeChatId);
+      if (!chat) return;
+      chat.messages = [];
+      chat.snippet = "لا توجد رسائل";
+      saveState();
+      renderMessages(chat);
+      renderChats();
+      showToast("تم مسح محتوى الدردشة");
+    }
+
+    function resetLocalData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      renderAll();
+      syncSettingsUI();
+      showToast("تمت استعادة البيانات الافتراضية");
+    }
+
     function renderAll() {
       document.getElementById("syncModeBadge").textContent = FIREBASE_CONFIG ? "سحابي" : "محلي";
+      syncSettingsUI();
       renderStatusStrip();
       renderChats();
       renderUpdates();
@@ -1487,10 +1904,11 @@
 
     function renderStatusStrip() {
       const strip = document.getElementById("chatStatusStrip");
+      const firstChar = (state.profile.name || "ي").trim()[0] || "ي";
       let html = `
         <div class="strip-item" onclick="openStatusCreator('text')">
           <div class="avatar-ring">
-            <div class="avatar-ph">ي</div>
+            <div class="avatar-ph">${firstChar}</div>
             <span class="plus-badge">+</span>
           </div>
           <div class="strip-label">حالتي</div>
@@ -1531,7 +1949,7 @@
             </div>
             <div class="chat-sub">
               <div class="chat-snippet">
-                ${c.ticks === "blue" ? '<span class="ticks">✓✓</span>' : ""}
+                ${c.ticks === "blue" ? renderTicksHtml(true, "blue") : ""}
                 ${c.snippet}
               </div>
               ${c.unread ? `<span class="unread-badge">${c.unread}</span>` : ""}
@@ -1559,21 +1977,50 @@
 
     function renderMessages(chat) {
       const box = document.getElementById("chatMessages");
-      box.innerHTML = chat.messages.map((m) => `
-        <div class="msg-bubble ${m.from === "me" ? "msg-out" : "msg-in"}">
-          ${m.fwd ? '<div class="msg-fwd">↪ تمت إعادة توجيهها</div>' : ""}
-          <div>${m.text}</div>
-          <div class="msg-meta">
-            <span>${m.time}</span>
-            ${m.from === "me" ? '<span class="ticks">✓✓</span>' : ""}
+      let html = "";
+      if (chat.showEncryptionNotice) {
+        html += `
+          <div class="encryption-notice">
+            🔒 الرسائل والمكالمات مشفّرة تماماً بين الطرفين. ولا يمكن إلا للأشخاص المشاركين في هذه الدردشة قراءتها أو الاستماع إليها أو مشاركتها. <strong>معرفة المزيد</strong>
           </div>
-        </div>
-      `).join("");
+        `;
+      }
+      html += chat.messages.map((m) => {
+        if (m.type === "date") {
+          return `<div class="date-chip">${m.text}</div>`;
+        }
+        const isOut = m.from === "me";
+        return `
+          <div class="msg-bubble ${isOut ? "msg-out" : "msg-in"}">
+            ${m.deleted
+              ? `<div class="msg-deleted"><span>🚫</span><span>${m.text}</span></div>`
+              : `<div>${m.text}</div>`}
+            <div class="msg-meta">
+              <span>${m.time || ""}</span>
+              ${renderTicksHtml(isOut, m.ticks || "blue")}
+            </div>
+          </div>
+        `;
+      }).join("");
+      box.innerHTML = html;
       box.scrollTop = box.scrollHeight;
     }
 
     function nowTimeStr() {
       return new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
+    }
+
+    function handleComposerKey(e) {
+      if (e.key === "Enter" && state.settings.enterToSend) {
+        e.preventDefault();
+        sendTextMessage();
+      }
+    }
+
+    function insertQuickEmoji() {
+      const inp = document.getElementById("msgInput");
+      inp.value = (inp.value || "") + "😊";
+      inp.focus();
     }
 
     function sendTextMessage() {
@@ -1592,6 +2039,7 @@
       saveState();
       renderMessages(chat);
       renderChats();
+      if (state.settings.notifications) showToast("تم إرسال الرسالة");
     }
 
     function toggleAttachSheet() {
@@ -1664,9 +2112,30 @@
       renderChats();
     }
 
-    /* Contacts */
+    function createNewGroupOrCommunity(isCommunity) {
+      const title = prompt(isCommunity ? "اسم المجتمع الجديد:" : "اسم المجموعة الجديدة:");
+      if (!title || !title.trim()) return;
+      const id = (isCommunity ? "comm_" : "grp_") + Date.now();
+      state.chats.unshift({
+        id,
+        name: title.trim(),
+        phone: isCommunity ? "مجتمع" : "مجموعة",
+        lastSeen: "عضو واحد",
+        time: nowTimeStr(),
+        unread: 0,
+        fav: false,
+        isGroup: true,
+        ticks: "",
+        snippet: isCommunity ? "تم إنشاء المجتمع" : "تم إنشاء المجموعة",
+        messages: [{ id: Date.now(), from: "them", text: `مرحباً بك في ${title.trim()}`, time: nowTimeStr() }]
+      });
+      saveState();
+      renderChats();
+      showToast(isCommunity ? "تم إنشاء المجتمع" : "تم إنشاء المجموعة");
+    }
+
     function openContactsScreen() {
-      document.getElementById("contactsCountLabel").textContent = `${state.contacts.length} جهة اتصال`;
+      document.getElementById("contactsCountLabel").textContent = `${state.contacts.length} جهات اتصال`;
       document.getElementById("contactSearchInput").value = "";
       renderContacts();
       showScreen("contactsScreen");
@@ -1683,9 +2152,9 @@
       const list = document.getElementById("contactsList");
 
       const quickActions = `
-        <div class="chat-row" onclick="showToast('إنشاء مجموعة جديدة')"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">👥</div><div class="chat-main"><div class="chat-name">مجموعة جديدة</div></div></div>
+        <div class="chat-row" onclick="createNewGroupOrCommunity(false)"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">👥</div><div class="chat-main"><div class="chat-name">مجموعة جديدة</div></div></div>
         <div class="chat-row" onclick="addNewContactPrompt()"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">👤+</div><div class="chat-main"><div class="chat-name">جهة اتصال جديدة</div></div></div>
-        <div class="chat-row" onclick="showToast('مجتمع جديد')"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">🌐</div><div class="chat-main"><div class="chat-name">مجتمع جديد</div></div></div>
+        <div class="chat-row" onclick="createNewGroupOrCommunity(true)"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">🌐</div><div class="chat-main"><div class="chat-name">مجتمع جديد</div></div></div>
         <div class="chat-row" onclick="showToast('مناسبة جديدة')"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">📅</div><div class="chat-main"><div class="chat-name">مناسبة جديدة</div></div></div>
         <div class="chat-row" onclick="openStatusCreator('text')"><div class="avatar-circle" style="background:var(--green-bright);color:#fff;">◎</div><div class="chat-main"><div class="chat-name">حالة جديدة</div></div></div>
         <div class="section-heading"><span>جهات الاتصال في واتساب</span></div>
@@ -1757,7 +2226,6 @@
       openChat(existing.id);
     }
 
-    /* Updates & Status */
     function renderUpdates() {
       const stBox = document.getElementById("recentStatusesList");
       stBox.innerHTML = state.statuses.map((s) => `
@@ -1767,7 +2235,7 @@
           </div>
           <div class="chat-main">
             <div class="chat-name">${s.author}</div>
-            <div class="chat-snippet">${s.time}</div>
+            <div class="chat-snippet">${s.time}${s.mediaType ? (s.mediaType === "video" ? " • فيديو" : " • صورة") : ""}</div>
           </div>
         </div>
       `).join("");
@@ -1787,9 +2255,30 @@
       `).join("");
     }
 
-    function openStatusCreator() {
+    function openStatusCreator(mode = "text") {
+      draftMedia = { type: "", url: "" };
       document.getElementById("statusTextInput").value = "";
+      document.getElementById("statusMediaInput").value = "";
+      const box = document.getElementById("statusMediaPreviewBox");
+      box.style.display = "none";
+      box.innerHTML = "";
       showScreen("statusCreatorScreen");
+      if (mode === "media") {
+        document.getElementById("statusMediaInput").click();
+      }
+    }
+
+    function handleStatusMediaSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const isVideo = file.type.startsWith("video/");
+      const url = URL.createObjectURL(file);
+      draftMedia = { type: isVideo ? "video" : "image", url };
+      const box = document.getElementById("statusMediaPreviewBox");
+      box.style.display = "block";
+      box.innerHTML = isVideo
+        ? `<video src="${url}" controls playsinline></video>`
+        : `<img src="${url}" alt="معاينة الحالة" />`;
     }
 
     function fillSampleStatus(txt) {
@@ -1797,22 +2286,24 @@
     }
 
     function publishQuickStatus(label) {
-      addStatusEntry(`${label} — حالة جديدة`);
+      addStatusEntry(`${label} — حالة جديدة`, "", "");
     }
 
     function submitNewStatus() {
-      const txt = document.getElementById("statusTextInput").value.trim() || "حالة جديدة ✨";
-      addStatusEntry(txt);
+      const txt = document.getElementById("statusTextInput").value.trim() || (draftMedia.type ? "" : "حالة جديدة ✨");
+      addStatusEntry(txt, draftMedia.type, draftMedia.url);
     }
 
-    function addStatusEntry(text) {
+    function addStatusEntry(text, mediaType, mediaUrl) {
       state.statuses.unshift({
         id: "st_" + Date.now(),
-        author: "يوسف (أنت)",
+        author: `${state.profile.name} (أنت)`,
         time: "الآن",
         unseen: true,
         bg: "#104e36",
-        text
+        text,
+        mediaType: mediaType || "",
+        mediaUrl: mediaUrl || ""
       });
       saveState();
       renderStatusStrip();
@@ -1825,7 +2316,6 @@
     function openStatusViewer(id) {
       const st = state.statuses.find((x) => x.id === id);
       if (!st) return;
-      activeStatusObj = st;
       st.unseen = false;
       saveState();
       renderStatusStrip();
@@ -1834,13 +2324,20 @@
       document.getElementById("statusViewer").style.background = st.bg || "#1b2730";
       document.getElementById("viewerAuthor").textContent = st.author;
       document.getElementById("viewerTime").textContent = st.time;
-      document.getElementById("viewerContent").textContent = st.text;
+
+      let mediaHtml = "";
+      if (st.mediaUrl && st.mediaType === "video") {
+        mediaHtml = `<video src="${st.mediaUrl}" controls autoplay playsinline></video>`;
+      } else if (st.mediaUrl && st.mediaType === "image") {
+        mediaHtml = `<img src="${st.mediaUrl}" alt="حالة" />`;
+      }
+      document.getElementById("viewerContent").innerHTML = `${mediaHtml}${st.text ? `<div>${st.text}</div>` : ""}`;
       document.getElementById("statusViewer").classList.add("open");
     }
 
     function closeStatusViewer() {
       document.getElementById("statusViewer").classList.remove("open");
-      activeStatusObj = null;
+      document.getElementById("viewerContent").innerHTML = "";
     }
 
     function sendStatusReply() {
