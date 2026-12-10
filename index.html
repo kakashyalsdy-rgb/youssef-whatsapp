@@ -707,7 +707,109 @@
       margin-top: 2px;
     }
 
-    /* Linked Devices styles from video_1 */
+    .section-group-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 10px 18px 4px;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 6px 0;
+    }
+
+    .wa-switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .wa-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .wa-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--surface-2);
+      border: 1.5px solid var(--muted);
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .wa-slider::before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      right: 4px;
+      top: 3.5px;
+      background-color: var(--muted);
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    .wa-switch input:checked + .wa-slider {
+      background-color: var(--green-bright);
+      border-color: var(--green-bright);
+    }
+
+    .wa-switch input:checked + .wa-slider::before {
+      transform: translateX(-20px);
+      background-color: #ffffff;
+      width: 18px;
+      height: 18px;
+      top: 2.5px;
+    }
+
+    .wa-field-box {
+      border: 2px solid var(--green);
+      border-radius: 14px;
+      padding: 10px 14px;
+      position: relative;
+      margin-bottom: 12px;
+      background: var(--bg);
+    }
+
+    .wa-field-label {
+      font-size: 12px;
+      color: var(--green-dark);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .wa-field-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .check-rule-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .check-rule-row.ok {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Linked Devices styles */
     .linked-hero-art {
       display: flex;
       align-items: center;
@@ -764,6 +866,11 @@
       font-size: 15.5px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .linked-link-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .qr-scan-guide-box {
@@ -844,6 +951,15 @@
       border-radius: 50%;
       border: 4px solid rgba(59, 130, 246, 0.2);
       border-top-color: #2563eb;
+      animation: subsSpin 0.8s linear infinite;
+    }
+
+    .wa-green-spinner {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3.5px solid rgba(30, 169, 98, 0.2);
+      border-top-color: var(--green);
       animation: subsSpin 0.8s linear infinite;
     }
 
@@ -1076,6 +1192,11 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .primary-pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .qr-tabs {
@@ -1391,7 +1512,7 @@
             <div class="setting-icon">🔑</div>
             <div>
               <div class="setting-title">الحساب</div>
-              <div class="setting-sub">إشعارات الأمان، تغيير الرقم</div>
+              <div class="setting-sub" id="settingsAccountSub">إشعارات الأمان، تغيير الرقم</div>
             </div>
           </div>
         </div>
@@ -1430,7 +1551,581 @@
       <div class="scroll-area" id="settingsSearchResults" style="display:none;padding:10px 16px;"></div>
     </div>
 
-    <!-- LINKED DEVICES SCREEN (Matches video_1) -->
+    <!-- ACCOUNT SCREEN (Matches video_1) -->
+    <div id="accountScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openSettingsScreen()">→</button>
+          <div class="sub-title">الحساب</div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" title="المزيد" onclick="toggleAccountMenu(event)">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="19" r="1.5" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="accountMoreMenu" class="dropdown-menu" onclick="event.stopPropagation()">
+        <button class="dropdown-item" onclick="closeAccountMenu(); openAccountInfoRequestScreen()">طلب معلومات الحساب</button>
+        <button class="dropdown-item" style="color:var(--danger);" onclick="closeAccountMenu(); showToast('حذف الحساب')">حذف الحساب</button>
+      </div>
+
+      <div class="scroll-area" style="padding-bottom:28px;">
+        <div class="setting-row" onclick="openAccountSwitcherSheet()">
+          <div class="setting-left">
+            <div class="setting-icon">👤+</div>
+            <div class="setting-title">إضافة حساب</div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-group-title">تسجيل الدخول والأمان</div>
+
+        <div class="setting-row" onclick="openPasskeysScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">🔑</div>
+            <div class="setting-title" id="passkeyRowTitle">مفاتيح المرور</div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openPasswordScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">•••</div>
+            <div class="setting-title" id="passwordRowTitle">كلمة السر</div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openAccountEmailScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">✉️</div>
+            <div class="setting-title">البريد الإلكتروني</div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openTwoStepScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">🔐</div>
+            <div class="setting-title" id="twoStepRowTitle">التحقق بخطوتين</div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openSecurityNotificationsScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">🛡️</div>
+            <div class="setting-title">إشعارات الأمان</div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-group-title">حسابك</div>
+
+        <div class="setting-row" onclick="openAccountUsernameScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">@</div>
+            <div>
+              <div class="setting-title">اسم المستخدم</div>
+              <div class="setting-sub" id="accountUsernameSub" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openChangeNumberScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">📱</div>
+            <div class="setting-title">تغيير رقم الهاتف</div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openAdPreferencesScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">🎚️</div>
+            <div class="setting-title">تفضيلات إعلانات الحالة والقنوات</div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="setting-row" onclick="showToast('تم تسجيل الخروج من الجلسة الحالية')">
+          <div class="setting-left">
+            <div class="setting-icon" style="color:var(--danger);">↪</div>
+            <div class="setting-title" style="color:var(--danger);">تسجيل الخروج</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASSKEYS SCREEN (Matches video_1) -->
+    <div id="passkeysScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">مفاتيح المرور</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:10px 20px 28px;">
+        <div style="text-align:center;margin:14px 0 22px;">
+          <div style="width:94px;height:94px;margin:0 auto;border-radius:26px;background:var(--green-tint);display:flex;align-items:center;justify-content:center;font-size:42px;">🔑</div>
+          <div style="font-size:21px;font-weight:700;margin-top:16px;">سجّل الدخول بأمان ووفر الحماية لحسابك</div>
+        </div>
+
+        <div class="meta-feature-item">
+          <span style="color:var(--green);font-weight:700;">✓</span>
+          <span>أنشئ رمز مرور لتسجيل الدخول إلى حسابك بطريقة سهلة وآمنة.</span>
+        </div>
+        <div class="meta-feature-item">
+          <span style="font-size:18px;">🪪</span>
+          <span>سجّل الدخول إلى واتساب ببيانات الوجه أو بصمة الإصبع أو قفل الشاشة.</span>
+        </div>
+        <div class="meta-feature-item">
+          <span style="font-size:18px;">🔑</span>
+          <span>يتم تخزين رمز المرور بأمان في مدير كلمات المرور لديك.</span>
+        </div>
+
+        <div id="passkeyCreatedBox" style="display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--green-tint);color:var(--green-dark);font-size:13.5px;font-weight:600;"></div>
+
+        <button class="linked-link-btn" style="margin-top:26px;" onclick="openPasskeyPromptSheet()">إنشاء رمز مرور</button>
+      </div>
+    </div>
+
+    <!-- CREATE PASSWORD SCREEN (Matches video_1) -->
+    <div id="createPasswordScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title" id="createPasswordHeaderTitle">إنشاء كلمة سر</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div class="wa-field-box">
+          <div class="wa-field-label">كلمة السر</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input id="waPassInput1" class="wa-field-input" type="password" placeholder="أدخل كلمة السر" oninput="validateWaPasswordInputs()" />
+            <button class="icon-btn" style="width:30px;height:30px;font-size:15px;" onclick="toggleInputVisibility('waPassInput1')">👁</button>
+          </div>
+        </div>
+
+        <div class="wa-field-box" style="border-color:var(--border);">
+          <div class="wa-field-label" style="color:var(--muted);">أعد إدخال كلمة السر</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input id="waPassInput2" class="wa-field-input" type="password" placeholder="أعد إدخال كلمة السر" oninput="validateWaPasswordInputs()" />
+            <button class="icon-btn" style="width:30px;height:30px;font-size:15px;" onclick="toggleInputVisibility('waPassInput2')">👁</button>
+          </div>
+        </div>
+
+        <div id="ruleLen" class="check-rule-row"><span>✓</span><span>٨ حروف على الأقل</span></div>
+        <div id="ruleMix" class="check-rule-row"><span>✓</span><span>حرف واحد (١) ورقم واحد (١) على الأقل</span></div>
+        <div id="ruleMatch" class="check-rule-row"><span>✓</span><span>كلمتا السر متطابقتان</span></div>
+
+        <button id="saveWaPasswordBtn" class="linked-link-btn" style="margin-top:24px;" disabled onclick="saveWaPassword()">حفظ</button>
+      </div>
+    </div>
+
+    <!-- ACCOUNT EMAIL SCREEN (Matches video_1) -->
+    <div id="accountEmailScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">البريد الإلكتروني</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div style="font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:22px;">
+          يساعدنا البريد الإلكتروني في التواصل معك بخصوص تسجيل الدخول أو الدعم أو تحديثات الحساب. ولا يظهر عنوان بريدك الإلكتروني للآخرين.
+          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات البريد الإلكتروني')">معرفة المزيد</span>
+        </div>
+
+        <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">البريد الإلكتروني</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div id="accountEmailDisplay" style="font-size:16px;font-weight:500;direction:ltr;text-align:right;">kakashyalsdy@gmail.com</div>
+          <button class="icon-btn" title="تعديل البريد الإلكتروني" onclick="editAccountEmailPrompt()">✎</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;color:var(--green-dark);font-weight:600;">
+          <span>✓</span>
+          <span>تم التحقق</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECURITY NOTIFICATIONS SCREEN (Matches video_1) -->
+    <div id="securityNotificationsScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">إشعارات الأمان</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div style="text-align:center;margin-bottom:18px;">
+          <div style="width:74px;height:74px;margin:0 auto 12px;border-radius:20px;background:var(--green-tint);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:34px;">🛡️</div>
+          <div style="font-size:15.5px;font-weight:700;line-height:1.45;">دردشاتك ومكالماتك تتم في خصوصية</div>
+        </div>
+
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.6;">
+          تحافظ خاصية التشفير التام بين الطرفين على خصوصية الرسائل الشخصية والمكالمات بينك وبين الأشخاص الذين تختارهم. لا يمكن لأي شخص آخر ليس طرفاً في الدردشة، حتى واتساب نفسها، قراءة الرسائل أو الاستماع إليها أو مشاركتها. ويشمل هذا:
+        </div>
+
+        <div class="meta-feature-item"><span>💬</span><span>الرسائل النصية والصوتية</span></div>
+        <div class="meta-feature-item"><span>📞</span><span>المكالمات الصوتية ومكالمات الفيديو</span></div>
+        <div class="meta-feature-item"><span>🖼️</span><span>الصور ومقاطع الفيديو والمستندات</span></div>
+        <div class="meta-feature-item"><span>📍</span><span>مشاركة الموقع</span></div>
+        <div class="meta-feature-item"><span>◎</span><span>الحالات الجديدة</span></div>
+
+        <div style="color:#0284c7;font-size:14px;font-weight:600;margin:8px 0 18px;cursor:pointer;" onclick="showToast('معلومات التشفير التام بين الطرفين')">معرفة المزيد</div>
+        <div class="section-divider"></div>
+
+        <div class="setting-row" style="padding:14px 2px;" onclick="toggleSecurityNotificationsSwitch()">
+          <div>
+            <div class="setting-title">إظهار إشعارات الأمان على هذا الجهاز</div>
+            <div class="setting-sub" style="line-height:1.5;margin-top:6px;">
+              يمكنك تلقي إشعارات بتغيّر رمز الأمان المستخدم مع هاتف إحدى جهات الاتصال في دردشة مشفرة تماماً بين الطرفين. إذا كانت لديك أجهزة متعددة، يجب تمكين هذا الإعداد على كل جهاز تريد تلقي الإشعارات عليه.
+              <span style="color:#0284c7;font-weight:600;">معرفة المزيد</span>
+            </div>
+          </div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="secNotifToggle" type="checkbox" checked onchange="onSecurityNotificationsChange(this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- TWO STEP VERIFICATION SCREEN (Matches video_1) -->
+    <div id="twoStepScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">التحقق بخطوتين</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div style="text-align:center;margin:8px 0 22px;">
+          <div style="width:84px;height:78px;margin:0 auto 12px;border-radius:18px;background:var(--green-tint);display:flex;align-items:center;justify-content:center;font-size:38px;">🔐</div>
+          <div style="font-size:14px;color:var(--muted);line-height:1.55;">
+            ساعد في حماية حسابك عن طريق إعدادات حماية إضافية.
+            <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات التحقق بخطوتين')">معرفة المزيد</span>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="toggleTwoStepRow()">
+          <div class="setting-left">
+            <div class="setting-icon">🔐</div>
+            <div class="setting-title">التحقق بخطوتين</div>
+          </div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="twoStepToggle" type="checkbox" onchange="onTwoStepToggleChange(this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="setting-row" style="padding:14px 2px;" onclick="openTrustedDevicesScreen()">
+          <div>
+            <div class="setting-title">الأجهزة الموثوق بها</div>
+            <div class="setting-sub">عرض قائمة الأجهزة الموثوق بها وإدارتها</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRUSTED DEVICES SCREEN (Matches video_1) -->
+    <div id="trustedDevicesScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openTwoStepScreen()">→</button>
+          <div class="sub-title">الأجهزة الموثوق بها</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:20px;">
+          عند تفعيل ميزة التحقق بخطوتين، يمكنك تسجيل الدخول بشكل أسرع على الأجهزة التي تثق بها.
+          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات الأجهزة الموثوق بها')">معرفة المزيد</span>
+        </div>
+
+        <div id="trustedDevicesList"></div>
+      </div>
+    </div>
+
+    <!-- RESERVE USERNAME SCREEN (Matches video_1) -->
+    <div id="accountUsernameScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">حجز اسم المستخدم</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div id="usernameLandingPanel">
+          <div style="text-align:center;margin:8px 0 22px;">
+            <div style="width:92px;height:86px;margin:0 auto 14px;border-radius:22px;background:var(--green-tint);display:flex;align-items:center;justify-content:center;font-size:40px;">@</div>
+            <div style="font-size:21px;font-weight:700;">ستتوفر أسماء المستخدم قريباً. احجز اسمك اليوم.</div>
+          </div>
+
+          <div class="meta-feature-item">
+            <span style="font-size:18px;">🪪</span>
+            <span>سيحافظ اسم المستخدم الخاص بك على خصوصية رقم هاتفك من الأشخاص الذين لا يعرفونه بالفعل.</span>
+          </div>
+          <div class="meta-feature-item">
+            <span style="font-size:18px;">💬</span>
+            <span>يمكنك إضافة مفتاح للتحكم في الأشخاص الذين يمكنهم التواصل معك من خلال اسم المستخدم الخاص بك. <span style="color:#0284c7;font-weight:600;">معرفة المزيد</span></span>
+          </div>
+
+          <button class="linked-link-btn" style="margin-top:24px;" onclick="openUsernameEditorPanel()">إنشاء اسم مستخدم</button>
+          <button class="meta-all-btn" onclick="claimSocialUsername('Instagram')">📷 استخدام اسم مستخدم على Instagram</button>
+          <button class="meta-all-btn" onclick="claimSocialUsername('فيسبوك')"><span style="color:#1877f2;font-weight:800;">f</span> استخدام اسم مستخدم على فيسبوك</button>
+        </div>
+
+        <div id="usernameEditorPanel" style="display:none;">
+          <div class="wa-field-box">
+            <div class="wa-field-label">اسم المستخدم</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input id="reserveUsernameInput" class="wa-field-input" type="text" placeholder="أدخل اسم المستخدم" oninput="toggleReserveUsernameBtn()" />
+              <span style="color:var(--muted);font-size:18px;font-weight:700;">@</span>
+            </div>
+          </div>
+
+          <button id="saveReservedUsernameBtn" class="linked-link-btn" style="margin-top:16px;" disabled onclick="saveReservedUsername()">حفظ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHANGE NUMBER SCREEN (Matches video_1) -->
+    <div id="changeNumberScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">تغيير الرقم</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:18px 18px 28px;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 22px;">
+          <div style="width:52px;height:64px;border-radius:10px;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;">☎</div>
+          <span style="color:var(--muted);font-size:18px;letter-spacing:3px;">•••</span>
+          <div style="width:52px;height:64px;border-radius:10px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;">☎</div>
+        </div>
+
+        <div style="font-size:14.5px;line-height:1.65;margin-bottom:14px;">
+          يؤدي تغيير رقم هاتفك إلى نقل معلومات حسابك والمجموعات والإعدادات إلى الرقم الجديد، وسلحذف.
+        </div>
+        <div style="font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:14px;">
+          قبل المتابعة، تأكد من إمكانية استلامك رسائل SMS أو مكالمات على رقمك الجديد.
+        </div>
+        <div style="font-size:14px;color:var(--muted);line-height:1.65;">
+          إذا حصلت على رقم هاتف جديد وجهاز جديد، غيّر رقم الهاتف أولاً على هاتفك القديم.
+        </div>
+
+        <button class="linked-link-btn" style="margin-top:28px;" onclick="proceedChangeNumber()">التالي</button>
+      </div>
+    </div>
+
+    <!-- AD PREFERENCES SCREEN (Matches video_1) -->
+    <div id="adPreferencesScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">تفضيلات الإعلانات</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div style="font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:14px;">
+          يمكنك عرض تفاصيل الإعلان وإخفاء أو إلغاء إخفاء المعلن. توجد الإعلانات في الحالة والقنوات فقط.
+          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات تفضيلات الإعلانات')">معرفة المزيد</span>
+        </div>
+
+        <div class="setting-row" style="padding:14px 2px;" onclick="showToast('أحدث نشاط إعلاني')">
+          <div class="setting-left">
+            <div class="setting-icon">🕒</div>
+            <div class="setting-title">أحدث نشاط إعلاني</div>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:14px 2px;" onclick="openAdvertisersVisitedScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">👤</div>
+            <div class="setting-title">المعلنون الذين شاهدت صفحاتهم</div>
+          </div>
+        </div>
+
+        <div class="section-divider" style="margin:14px 0;"></div>
+
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.55;">
+          🔒 رسائلك الشخصية ومكالماتك وحالاتك <strong>مشفرة تماماً بين الطرفين</strong> ولا يمكن استخدامها لعرض إعلانات عليك.
+        </div>
+      </div>
+    </div>
+
+    <!-- ADVERTISERS VISITED SCREEN (Matches video_1) -->
+    <div id="advertisersVisitedScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <div class="sub-title">المعلنون الذين شاهدت صفحاتهم</div>
+        </div>
+        <button class="icon-btn" onclick="openAdPreferencesScreen()">→</button>
+      </div>
+
+      <div id="advertisersLoadingBox" style="padding:60px 18px;display:flex;justify-content:center;">
+        <div class="wa-green-spinner"></div>
+      </div>
+
+      <div id="advertisersContentBox" class="scroll-area" style="display:none;padding:12px 18px 28px;">
+        <div style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">
+          اضغط على المعلن لعرضه أو إخفائه أو إلغاء إخفائه.
+        </div>
+        <div id="advertisersList"></div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT INFO REQUEST SCREEN (Matches video_1) -->
+    <div id="accountInfoRequestScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">طلب معلومات الحساب</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div id="accountInfoSentBox" style="margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:18px;">📄</span>
+            <div style="font-size:15.5px;font-weight:700;">تم إرسال الطلب</div>
+          </div>
+          <div style="font-size:13.5px;color:var(--muted);margin-top:4px;padding-right:30px;">
+            سيتوفر التقرير بتاريخ ١٣ ديسمبر ٢٠٢٦
+          </div>
+        </div>
+
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.6;">
+          سيتم توفير التقرير في ما يقارب ٣ أيام. يبقى التقرير متوفراً لبضعة أسابيع لتتمكن من تنزيله.
+        </div>
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:10px;">
+          يتم إلغاء طلبك إذا أجريت أي تعديلات على حسابك على غرار تغيير رقمك أو حذف حسابك.
+        </div>
+
+        <div class="setting-row" style="padding:14px 2px;" onclick="toggleInfoRow('autoAccountReport')">
+          <div class="setting-left">
+            <div class="setting-icon">🕒</div>
+            <div>
+              <div class="setting-title">إنشاء التقارير تلقائياً</div>
+              <div class="setting-sub">سيتم إنشاء تقرير جديد كل شهر. <span style="color:#0284c7;font-weight:600;" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</span></div>
+            </div>
+          </div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="autoAccountReport" type="checkbox" onchange="onInfoReportToggle('autoAccountReport', this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-group-title" style="padding-right:2px;">نشاط القنوات</div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="requestSpecificReport('نشاط القنوات')">
+          <div class="setting-left">
+            <div class="setting-icon">📄</div>
+            <div>
+              <div class="setting-title">طلب تقرير القنوات</div>
+              <div class="setting-sub" style="line-height:1.5;">أنشئ تقريراً بتحديثات قناتك ومعلوماتها، والذي يمكنك الوصول إليه أو نقله إلى تطبيق آخر. <span style="color:#0284c7;font-weight:600;" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="toggleInfoRow('autoChannelReport')">
+          <div class="setting-left">
+            <div class="setting-icon">🕒</div>
+            <div>
+              <div class="setting-title">إنشاء التقارير تلقائياً</div>
+              <div class="setting-sub">سيتم إنشاء تقرير جديد كل شهر.</div>
+            </div>
+          </div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="autoChannelReport" type="checkbox" onchange="onInfoReportToggle('autoChannelReport', this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-group-title" style="padding-right:2px;">معلومات الإعلانات من الحالة والقنوات</div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="requestSpecificReport('معلومات الإعلانات من الحالة والقنوات')">
+          <div class="setting-left">
+            <div class="setting-icon">📄</div>
+            <div>
+              <div class="setting-title">طلب تقرير الإعلانات</div>
+              <div class="setting-sub" style="line-height:1.5;">يمكنك إنشاء تقرير بمعلومات إعلاناتك من الحالة والقنوات. ويمكنك الوصول إليه أو نقله إلى تطبيق آخر. <span style="color:#0284c7;font-weight:600;" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="toggleInfoRow('autoAdsReport')">
+          <div class="setting-left">
+            <div class="setting-icon">🕒</div>
+            <div>
+              <div class="setting-title">إنشاء التقارير تلقائياً</div>
+              <div class="setting-sub">سيتم إنشاء تقرير جديد كل شهر.</div>
+            </div>
+          </div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="autoAdsReport" type="checkbox" onchange="onInfoReportToggle('autoAdsReport', this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-group-title" style="padding-right:2px;">نشاط المعالجة المراعية للخصوصية</div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="toggleInfoRow('privacyProcessingReport')">
+          <div>
+            <div class="setting-title">السماح بتقارير المعالجة المراعية للخصوصية</div>
+            <div class="setting-sub" style="line-height:1.5;margin-top:4px;">
+              يمكنك إنشاء تقارير على الجهاز عن الطلبات التي إرسالها لجهاز المعالجة المراعية للخصوصية.
+              <span style="color:#0284c7;font-weight:600;" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</span>
+            </div>
+          </div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="privacyProcessingReport" type="checkbox" onchange="onInfoReportToggle('privacyProcessingReport', this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT INFO HELP ARTICLE SCREEN (Matches video_1) -->
+    <div id="accountInfoHelpScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountInfoRequestScreen()">→</button>
+          <div class="sub-title">مقالة للمساعدة</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:18px 18px 28px;">
+        <div style="font-size:21px;font-weight:700;margin-bottom:14px;">كيفية طلب معلومات الحساب</div>
+        <div style="font-size:14.5px;line-height:1.7;margin-bottom:14px;">
+          يمكنك استخدام خاصية طلب معلومات الحساب لطلب تقرير معلومات حسابك على واتساب وإعداده. لن يتضمن تقرير معلومات الحساب رسائلك الشخصية أو أي معلومات عن القنوات أو الإعلانات.
+        </div>
+        <div style="font-size:14.5px;line-height:1.7;margin-bottom:18px;">
+          <strong>ملاحظة:</strong> لا يمكنك طلب معلومات الحساب على واتساب لنظام التشغيل Windows أو Mac. يجب عليك الانتقال إلى جهازك الأساسي أو استخدام واتساب ويب.
+        </div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:10px;">طلب تقرير</div>
+        <div style="font-size:14px;color:var(--muted);line-height:1.7;">
+          ١. في واتساب، انتقل إلى <strong>الإعدادات</strong> &gt; اضغط على <strong>الحساب</strong> &gt; <strong>طلب معلومات الحساب</strong>.<br />
+          ٢. اضغط على <strong>طلب التقرير</strong>. سيتم تحديث الشاشة إلى حالة <strong>تم إرسال الطلب</strong>.<br />
+          عادةً ما يتوفر التقرير بعد ٣ أيام تقريباً من تاريخ طلبه.
+        </div>
+      </div>
+    </div>
+
+    <!-- LINKED DEVICES SCREEN -->
     <div id="linkedDevicesScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
@@ -1482,7 +2177,7 @@
       </div>
     </div>
 
-    <!-- LINKED CALENDARS SCREEN (Matches video_1) -->
+    <!-- LINKED CALENDARS SCREEN -->
     <div id="linkedCalendarsScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
@@ -1525,7 +2220,7 @@
       </div>
     </div>
 
-    <!-- QR SCAN DEVICE SCREEN (Matches video_1) -->
+    <!-- QR SCAN DEVICE SCREEN -->
     <div id="qrScanDeviceScreen" class="screen" style="background:#000;color:#fff;">
       <div class="sub-header" style="background:#000;color:#fff;">
         <div class="sub-header-right">
@@ -1707,7 +2402,7 @@
           </div>
         </div>
 
-        <div class="setting-row" style="padding:14px 4px;" onclick="editUsernamePrompt()">
+        <div class="setting-row" style="padding:14px 4px;" onclick="openAccountUsernameScreen()">
           <div class="setting-left">
             <div class="setting-icon">@</div>
             <div>
@@ -1717,7 +2412,7 @@
           </div>
         </div>
 
-        <div class="setting-row" style="padding:14px 4px;" onclick="editPhonePrompt()">
+        <div class="setting-row" style="padding:14px 4px;" onclick="openChangeNumberScreen()">
           <div class="setting-left">
             <div class="setting-icon">📞</div>
             <div>
@@ -1808,23 +2503,6 @@
       </div>
     </div>
 
-    <!-- ACCOUNT SCREEN -->
-    <div id="accountScreen" class="screen">
-      <div class="sub-header">
-        <div class="sub-header-right">
-          <button class="icon-btn" onclick="openSettingsScreen()">→</button>
-          <div class="sub-title">الحساب</div>
-        </div>
-      </div>
-      <div class="scroll-area">
-        <div class="setting-row" onclick="showToast('إضافة حساب')"><div class="setting-left"><div class="setting-icon">👤+</div><div class="setting-title">إضافة حساب</div></div></div>
-        <div class="setting-row" onclick="editPhonePrompt()"><div class="setting-left"><div class="setting-icon">📱</div><div class="setting-title">تغيير رقم الهاتف</div></div></div>
-        <div class="setting-row" onclick="showToast('البريد الإلكتروني')"><div class="setting-left"><div class="setting-icon">✉️</div><div class="setting-title">البريد الإلكتروني</div></div></div>
-        <div class="setting-row" onclick="showToast('حذف الحساب')"><div class="setting-left"><div class="setting-icon" style="color:var(--danger);">🗑️</div><div class="setting-title" style="color:var(--danger);">حذف الحساب</div></div></div>
-        <div class="setting-row" onclick="showToast('تسجيل الخروج')"><div class="setting-left"><div class="setting-icon" style="color:var(--danger);">↪</div><div class="setting-title" style="color:var(--danger);">تسجيل الخروج</div></div></div>
-      </div>
-    </div>
-
     <!-- QR SHARE / SCAN SCREEN -->
     <div id="qrScreen" class="screen">
       <div class="sub-header">
@@ -1866,6 +2544,73 @@
           <span>ماسح رمز QR</span>
         </div>
         <button class="primary-pill-btn" onclick="showToast('تم مسح رمز QR بنجاح')">محاكاة مسح رمز QR</button>
+      </div>
+    </div>
+
+    <!-- ACCOUNT SWITCHER SHEET (Matches video_1) -->
+    <div id="accountSwitcherBackdrop" class="sheet-backdrop" onclick="closeSheets()">
+      <div class="bottom-sheet" onclick="event.stopPropagation()">
+        <div style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">
+          يمكنك إضافة حساب واتساب آخر للتبديل بين حساباتك بسهولة.
+        </div>
+
+        <div class="setting-row" style="padding:10px 4px;" onclick="closeSheets(); showToast('الحساب النشط حالياً')">
+          <div class="setting-left">
+            <div class="avatar-circle" id="switcherActiveAvatar" style="width:44px;height:44px;font-size:16px;"></div>
+            <div>
+              <div class="setting-title" id="switcherActiveName">kakashyalsdy</div>
+              <div class="setting-sub" id="switcherActivePhone" style="direction:ltr;text-align:right;">+967 780 690 961</div>
+            </div>
+          </div>
+          <span style="color:var(--green);font-size:20px;font-weight:700;">✓</span>
+        </div>
+
+        <div class="setting-row" style="padding:12px 4px;" onclick="addExtraWhatsappAccount()">
+          <div class="setting-left">
+            <div class="avatar-circle" style="width:40px;height:40px;background:var(--surface);font-size:20px;color:var(--text);">+</div>
+            <div class="setting-title">إضافة حساب واتساب</div>
+          </div>
+        </div>
+
+        <div class="section-divider" style="margin:10px 0;"></div>
+        <div style="font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:8px;">ملفات شخصية أخرى</div>
+
+        <div class="setting-row" style="padding:10px 4px;" onclick="closeSheets(); showToast('إضافة ملف شخصي آخر')">
+          <div class="setting-left">
+            <div class="avatar-circle" style="width:40px;height:40px;background:var(--surface);font-size:20px;color:var(--text);">+</div>
+            <div class="setting-title">إضافة ملف شخصي آخر</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASSKEY PROMPT SHEET (Matches video_1) -->
+    <div id="passkeyPromptBackdrop" class="sheet-backdrop" onclick="closeSheets()">
+      <div class="bottom-sheet" onclick="event.stopPropagation()">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;">
+            <span style="color:var(--green);font-size:20px;">☎</span>
+            <span>واتساب</span>
+          </div>
+          <button class="icon-btn" onclick="closeSheets()">✕</button>
+        </div>
+
+        <div style="font-size:18px;font-weight:700;line-height:1.4;margin-bottom:8px;">
+          هل تريد إنشاء مفتاح مرور لتسجيل الدخول إلى "واتساب"؟
+        </div>
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:14px;">
+          سيتم حفظ مفتاح المرور هذا في "مدير كلمات المرور في Google" ضمن الحساب <span id="passkeyGoogleAccount">kakashyalsdy@gmail.com</span>. يمكنك استخدامه على الأجهزة الأخرى، وسيتم استخدام قفل الشاشة لتشعير بياناتك.
+        </div>
+
+        <div style="padding:12px;border-radius:14px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div>
+            <div style="font-weight:700;font-size:14.5px;direction:ltr;text-align:right;">0961*********</div>
+            <div style="font-size:12.5px;color:var(--muted);">مفتاح مرور</div>
+          </div>
+          <span style="font-size:20px;">🔑</span>
+        </div>
+
+        <button class="linked-link-btn" onclick="confirmCreatePasskey()">متابعة</button>
       </div>
     </div>
 
@@ -1922,11 +2667,18 @@
 
     const SETTINGS_SEARCH_INDEX = [
       { title: "إضافة حساب", section: "الحساب", action: "openAccountScreen()" },
-      { title: "تغيير رقم الهاتف", section: "الحساب", action: "editPhonePrompt()" },
+      { title: "مفاتيح المرور", section: "الحساب", action: "openPasskeysScreen()" },
+      { title: "كلمة السر", section: "الحساب", action: "openPasswordScreen()" },
+      { title: "البريد الإلكتروني", section: "الحساب", action: "openAccountEmailScreen()" },
+      { title: "التحقق بخطوتين", section: "الحساب", action: "openTwoStepScreen()" },
+      { title: "إشعارات الأمان", section: "الحساب", action: "openSecurityNotificationsScreen()" },
+      { title: "اسم المستخدم", section: "الحساب", action: "openAccountUsernameScreen()" },
+      { title: "تغيير رقم الهاتف", section: "الحساب", action: "openChangeNumberScreen()" },
+      { title: "تفضيلات إعلانات الحالة والقنوات", section: "الحساب", action: "openAdPreferencesScreen()" },
+      { title: "المعلنون الذين شاهدت صفحاتهم", section: "الحساب", action: "openAdvertisersVisitedScreen()" },
+      { title: "طلب معلومات الحساب", section: "الحساب", action: "openAccountInfoRequestScreen()" },
       { title: "حذف الحساب", section: "الحساب", action: "showToast('إعدادات حذف الحساب')" },
-      { title: "البريد الإلكتروني", section: "الحساب", action: "showToast('إعدادات البريد الإلكتروني')" },
       { title: "تسجيل الخروج", section: "الحساب", action: "showToast('تسجيل الخروج')" },
-      { title: "الموقع المباشر", section: "الخصوصية", action: "showToast('إعدادات الموقع المباشر')" },
       { title: "الاشتراكات", section: "الاشتراكات", action: "openSubscriptionsWithLoader()" },
       { title: "Whatsapp Plus", section: "الاشتراكات", action: "openWhatsappPlusScreen()" },
       { title: "Meta One", section: "الاشتراكات", action: "openMetaOneWithLoader()" },
@@ -1955,6 +2707,26 @@
       darkMode: false,
       activeChatId: "ahmed",
       linkedCalendars: { gcal: false, outlook: false },
+      accountSecurity: {
+        passkeyEnabled: false,
+        passwordSet: false,
+        email: "kakashyalsdy@gmail.com",
+        securityNotifications: true,
+        twoStepEnabled: false,
+        trustedDevices: ["Xiaomi-M2006C3LC"],
+        reservedUsername: "",
+        autoAccountReport: false,
+        autoChannelReport: false,
+        autoAdsReport: false,
+        privacyProcessingReport: false,
+        advertisers: [
+          { id: "adv1", name: "Hijazi Apartments", badge: "H", bg: "#111827", fg: "#d4af37", hidden: false },
+          { id: "adv2", name: "Lost Dutchman Leather Goods", badge: "LD", bg: "#1f2937", fg: "#f3f4f6", hidden: false },
+          { id: "adv3", name: "كوتش أحمد القدسي | تسويق وذكاء اصطناعي", badge: "AI", bg: "#7f1d1d", fg: "#ffffff", hidden: false },
+          { id: "adv4", name: "مركز حور العين للتجميل", badge: "✦", bg: "#fdf2f8", fg: "#9d174d", hidden: false },
+          { id: "adv5", name: "الصادق للاثاث الملكي", badge: "♛", bg: "#fefce8", fg: "#854d0e", hidden: false }
+        ]
+      },
       profile: {
         name: "kakashyalsdy",
         about: 'تعيين قسم "حول"',
@@ -2047,6 +2819,7 @@
 
     let state = loadState();
     let subsLoaderTimer = null;
+    let passwordModeContext = "password";
 
     function loadState() {
       try {
@@ -2057,6 +2830,16 @@
           ...structuredClone(defaultState),
           ...p,
           linkedCalendars: { ...structuredClone(defaultState.linkedCalendars), ...(p.linkedCalendars || {}) },
+          accountSecurity: {
+            ...structuredClone(defaultState.accountSecurity),
+            ...(p.accountSecurity || {}),
+            trustedDevices: Array.isArray(p.accountSecurity?.trustedDevices)
+              ? p.accountSecurity.trustedDevices
+              : structuredClone(defaultState.accountSecurity.trustedDevices),
+            advertisers: Array.isArray(p.accountSecurity?.advertisers)
+              ? p.accountSecurity.advertisers
+              : structuredClone(defaultState.accountSecurity.advertisers)
+          },
           profile: {
             ...structuredClone(defaultState.profile),
             ...(p.profile || {}),
@@ -2079,12 +2862,356 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 1600);
+      el._t = setTimeout(() => el.classList.remove("show"), 1650);
     }
 
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
+    }
+
+    function toggleAccountMenu(e) {
+      e.stopPropagation();
+      document.getElementById("accountMoreMenu").classList.toggle("open");
+    }
+
+    function closeAccountMenu() {
+      document.getElementById("accountMoreMenu").classList.remove("open");
+    }
+
+    function openAccountScreen() {
+      closeAccountMenu();
+      syncAccountSecurityUI();
+      showScreen("accountScreen");
+    }
+
+    function syncAccountSecurityUI() {
+      const sec = state.accountSecurity;
+      document.getElementById("passkeyRowTitle").textContent = sec.passkeyEnabled ? "مفاتيح المرور • مفعّل" : "مفاتيح المرور";
+      document.getElementById("passwordRowTitle").textContent = sec.passwordSet ? "كلمة السر • معيّنة" : "كلمة السر";
+      document.getElementById("twoStepRowTitle").textContent = sec.twoStepEnabled ? "التحقق بخطوتين • مفعّل" : "التحقق بخطوتين";
+      document.getElementById("accountEmailDisplay").textContent = sec.email || "kakashyalsdy@gmail.com";
+      document.getElementById("passkeyGoogleAccount").textContent = sec.email || "kakashyalsdy@gmail.com";
+
+      const uSub = document.getElementById("accountUsernameSub");
+      if (sec.reservedUsername) {
+        uSub.style.display = "block";
+        uSub.textContent = `@${sec.reservedUsername}`;
+        state.profile.username = `@${sec.reservedUsername}`;
+      } else {
+        uSub.style.display = "none";
+      }
+    }
+
+    function openAccountSwitcherSheet() {
+      const av = document.getElementById("switcherActiveAvatar");
+      if (state.profile.avatarUrl) {
+        av.innerHTML = `<img src="${state.profile.avatarUrl}" alt="الحساب" />`;
+      } else {
+        av.textContent = (state.profile.name || "ك")[0];
+      }
+      document.getElementById("switcherActiveName").textContent = state.profile.name;
+      document.getElementById("switcherActivePhone").textContent = state.profile.phone;
+      document.getElementById("accountSwitcherBackdrop").classList.add("open");
+    }
+
+    function addExtraWhatsappAccount() {
+      closeSheets();
+      const num = prompt("أدخل رقم الهاتف لإضافة حساب واتساب آخر:", "+967 ");
+      if (num && num.trim()) {
+        showToast(`تمت إضافة جلسة للحساب ${num.trim()}`);
+      }
+    }
+
+    function openPasskeysScreen() {
+      syncAccountSecurityUI();
+      const box = document.getElementById("passkeyCreatedBox");
+      box.style.display = state.accountSecurity.passkeyEnabled ? "block" : "none";
+      box.textContent = "✓ تم إنشاء مفتاح المرور وحفظه في مدير كلمات المرور";
+      showScreen("passkeysScreen");
+    }
+
+    function openPasskeyPromptSheet() {
+      document.getElementById("passkeyPromptBackdrop").classList.add("open");
+    }
+
+    function confirmCreatePasskey() {
+      state.accountSecurity.passkeyEnabled = true;
+      saveState();
+      closeSheets();
+      syncAccountSecurityUI();
+      openPasskeysScreen();
+      showToast("تم إنشاء مفتاح المرور بنجاح");
+    }
+
+    function openPasswordScreen(fromTwoStep = false) {
+      passwordModeContext = fromTwoStep ? "twostep" : "password";
+      document.getElementById("createPasswordHeaderTitle").textContent = fromTwoStep
+        ? "إنشاء كلمة سر للتحقق بخطوتين"
+        : "إنشاء كلمة سر";
+      document.getElementById("waPassInput1").value = "";
+      document.getElementById("waPassInput2").value = "";
+      validateWaPasswordInputs();
+      showScreen("createPasswordScreen");
+    }
+
+    function toggleInputVisibility(id) {
+      const inp = document.getElementById(id);
+      if (!inp) return;
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function validateWaPasswordInputs() {
+      const p1 = document.getElementById("waPassInput1").value || "";
+      const p2 = document.getElementById("waPassInput2").value || "";
+      const hasLen = p1.length >= 8;
+      const hasMix = /[A-Za-z\u0621-\u064A]/.test(p1) && /[0-9\u0660-\u0669]/.test(p1);
+      const isMatch = p1.length > 0 && p1 === p2;
+
+      document.getElementById("ruleLen").classList.toggle("ok", hasLen);
+      document.getElementById("ruleMix").classList.toggle("ok", hasMix);
+      document.getElementById("ruleMatch").classList.toggle("ok", isMatch);
+      document.getElementById("saveWaPasswordBtn").disabled = !(hasLen && hasMix && isMatch);
+    }
+
+    function saveWaPassword() {
+      if (passwordModeContext === "twostep") {
+        state.accountSecurity.twoStepEnabled = true;
+        saveState();
+        syncAccountSecurityUI();
+        openTwoStepScreen();
+        showToast("تم تفعيل التحقق بخطوتين");
+      } else {
+        state.accountSecurity.passwordSet = true;
+        saveState();
+        syncAccountSecurityUI();
+        openAccountScreen();
+        showToast("تم حفظ كلمة السر بنجاح");
+      }
+    }
+
+    function openAccountEmailScreen() {
+      syncAccountSecurityUI();
+      showScreen("accountEmailScreen");
+    }
+
+    function editAccountEmailPrompt() {
+      const val = prompt("أدخل البريد الإلكتروني:", state.accountSecurity.email || "");
+      if (val && val.trim()) {
+        state.accountSecurity.email = val.trim();
+        saveState();
+        syncAccountSecurityUI();
+        showToast("تم تحديث البريد الإلكتروني");
+      }
+    }
+
+    function openSecurityNotificationsScreen() {
+      document.getElementById("secNotifToggle").checked = !!state.accountSecurity.securityNotifications;
+      showScreen("securityNotificationsScreen");
+    }
+
+    function toggleSecurityNotificationsSwitch() {
+      const el = document.getElementById("secNotifToggle");
+      el.checked = !el.checked;
+      onSecurityNotificationsChange(el.checked);
+    }
+
+    function onSecurityNotificationsChange(checked) {
+      state.accountSecurity.securityNotifications = !!checked;
+      saveState();
+      showToast(checked ? "تم تفعيل إشعارات الأمان" : "تم إيقاف إشعارات الأمان");
+    }
+
+    function openTwoStepScreen() {
+      document.getElementById("twoStepToggle").checked = !!state.accountSecurity.twoStepEnabled;
+      showScreen("twoStepScreen");
+    }
+
+    function toggleTwoStepRow() {
+      const el = document.getElementById("twoStepToggle");
+      el.checked = !el.checked;
+      onTwoStepToggleChange(el.checked);
+    }
+
+    function onTwoStepToggleChange(checked) {
+      if (checked && !state.accountSecurity.twoStepEnabled) {
+        document.getElementById("twoStepToggle").checked = false;
+        openPasswordScreen(true);
+      } else {
+        state.accountSecurity.twoStepEnabled = !!checked;
+        saveState();
+        syncAccountSecurityUI();
+        showToast(checked ? "تم تفعيل التحقق بخطوتين" : "تم إيقاف التحقق بخطوتين");
+      }
+    }
+
+    function renderTrustedDevices() {
+      const box = document.getElementById("trustedDevicesList");
+      const list = state.accountSecurity.trustedDevices || ["Xiaomi-M2006C3LC"];
+      box.innerHTML = list.map((dev, idx) => `
+        <div class="setting-row" style="padding:12px 2px;" onclick="showToast('الجهاز ${dev} موثوق')">
+          <div class="setting-left">
+            <div class="setting-icon">📱</div>
+            <div>
+              <div class="setting-title" style="direction:ltr;text-align:right;">${dev}</div>
+              <div class="setting-sub">${idx === 0 ? "هذا الجهاز" : "جهاز موثوق"}</div>
+            </div>
+          </div>
+          ${idx === 0 ? `<span style="color:#0284c7;font-weight:700;font-size:14.5px;cursor:pointer;" onclick="event.stopPropagation(); addTrustedDevicePrompt()">إضافة</span>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function openTrustedDevicesScreen() {
+      renderTrustedDevices();
+      showScreen("trustedDevicesScreen");
+    }
+
+    function addTrustedDevicePrompt() {
+      const name = prompt("أدخل اسم الجهاز الموثوق الجديد:", "Galaxy S24 Ultra");
+      if (name && name.trim()) {
+        state.accountSecurity.trustedDevices.push(name.trim());
+        saveState();
+        renderTrustedDevices();
+        showToast("تمت إضافة الجهاز الموثوق");
+      }
+    }
+
+    function openAccountUsernameScreen() {
+      document.getElementById("usernameLandingPanel").style.display = "block";
+      document.getElementById("usernameEditorPanel").style.display = "none";
+      showScreen("accountUsernameScreen");
+    }
+
+    function openUsernameEditorPanel() {
+      document.getElementById("usernameLandingPanel").style.display = "none";
+      document.getElementById("usernameEditorPanel").style.display = "block";
+      const inp = document.getElementById("reserveUsernameInput");
+      inp.value = state.accountSecurity.reservedUsername || "";
+      toggleReserveUsernameBtn();
+      inp.focus();
+    }
+
+    function toggleReserveUsernameBtn() {
+      const val = (document.getElementById("reserveUsernameInput").value || "").trim();
+      document.getElementById("saveReservedUsernameBtn").disabled = val.length < 2;
+    }
+
+    function saveReservedUsername() {
+      const raw = (document.getElementById("reserveUsernameInput").value || "").trim().replace(/^@+/, "");
+      if (!raw) return;
+      state.accountSecurity.reservedUsername = raw;
+      state.profile.username = `@${raw}`;
+      saveState();
+      syncProfileUI();
+      syncAccountSecurityUI();
+      openAccountScreen();
+      showToast(`تم حجز اسم المستخدم @${raw}`);
+    }
+
+    function claimSocialUsername(platform) {
+      const handle = (state.profile.name || "kakashyalsdy").toLowerCase().replace(/[^a-z0-9_]/g, "") || "kakashyalsdy";
+      state.accountSecurity.reservedUsername = handle;
+      state.profile.username = `@${handle}`;
+      saveState();
+      syncProfileUI();
+      syncAccountSecurityUI();
+      openAccountScreen();
+      showToast(`تم استخدام اسم المستخدم @${handle} من ${platform}`);
+    }
+
+    function openChangeNumberScreen() {
+      showScreen("changeNumberScreen");
+    }
+
+    function proceedChangeNumber() {
+      const nextNum = prompt("أدخل رقم الهاتف الجديد:", "+967 ");
+      if (nextNum && nextNum.trim()) {
+        state.profile.phone = nextNum.trim();
+        saveState();
+        syncProfileUI();
+        openAccountScreen();
+        showToast("تم تحديث رقم الهاتف");
+      }
+    }
+
+    function openAdPreferencesScreen() {
+      showScreen("adPreferencesScreen");
+    }
+
+    function openAdvertisersVisitedScreen() {
+      showScreen("advertisersVisitedScreen");
+      document.getElementById("advertisersLoadingBox").style.display = "flex";
+      document.getElementById("advertisersContentBox").style.display = "none";
+      setTimeout(() => {
+        if (document.getElementById("advertisersVisitedScreen").classList.contains("active")) {
+          document.getElementById("advertisersLoadingBox").style.display = "none";
+          document.getElementById("advertisersContentBox").style.display = "block";
+          renderAdvertisersList();
+        }
+      }, 450);
+    }
+
+    function renderAdvertisersList() {
+      const box = document.getElementById("advertisersList");
+      box.innerHTML = (state.accountSecurity.advertisers || []).map((a) => `
+        <div class="setting-row" style="padding:12px 2px;opacity:${a.hidden ? "0.55" : "1"};" onclick="toggleAdvertiserHidden('${a.id}')">
+          <div class="setting-left">
+            <div class="avatar-circle" style="width:42px;height:42px;font-size:13px;background:${a.bg};color:${a.fg};">${a.badge}</div>
+            <div>
+              <div class="setting-title" style="direction:ltr;text-align:right;">${a.name}</div>
+              ${a.hidden ? `<div class="setting-sub">مخفي</div>` : ""}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleAdvertiserHidden(id) {
+      const item = (state.accountSecurity.advertisers || []).find((x) => x.id === id);
+      if (!item) return;
+      item.hidden = !item.hidden;
+      saveState();
+      renderAdvertisersList();
+      showToast(item.hidden ? `تم إخفاء ${item.name}` : `تم إلغاء إخفاء ${item.name}`);
+    }
+
+    function openAccountInfoRequestScreen() {
+      const sec = state.accountSecurity;
+      document.getElementById("autoAccountReport").checked = !!sec.autoAccountReport;
+      document.getElementById("autoChannelReport").checked = !!sec.autoChannelReport;
+      document.getElementById("autoAdsReport").checked = !!sec.autoAdsReport;
+      document.getElementById("privacyProcessingReport").checked = !!sec.privacyProcessingReport;
+      showScreen("accountInfoRequestScreen");
+    }
+
+    function toggleInfoRow(key) {
+      const inp = document.getElementById(key);
+      if (!inp) return;
+      inp.checked = !inp.checked;
+      onInfoReportToggle(key, inp.checked);
+    }
+
+    function onInfoReportToggle(key, checked) {
+      state.accountSecurity[key] = !!checked;
+      saveState();
+      if (checked) {
+        openSubsLoader("الرجاء الانتظار لحظة", () => {
+          showToast("تم تفعيل الإعداد");
+        }, 650);
+      } else {
+        showToast("تم إيقاف الإعداد");
+      }
+    }
+
+    function requestSpecificReport(reportTitle) {
+      openSubsLoader("الرجاء الانتظار لحظة", () => {
+        showToast(`تم إرسال طلب ${reportTitle}`);
+      }, 650);
+    }
+
+    function openAccountInfoHelpScreen() {
+      showScreen("accountInfoHelpScreen");
     }
 
     function openLinkedDevicesScreen() {
@@ -2166,7 +3293,10 @@
       document.getElementById("mainMenu").classList.remove("open");
     }
 
-    document.addEventListener("click", () => closeMainMenu());
+    document.addEventListener("click", () => {
+      closeMainMenu();
+      closeAccountMenu();
+    });
 
     function switchTab(tab, btn) {
       state.activeTab = tab;
@@ -2220,6 +3350,7 @@
       const cleanPhone = (state.profile.phone || "").replace(/[^\d]/g, "");
       document.getElementById("qrDisplayName").textContent = state.profile.name;
       document.getElementById("qrLinkText").textContent = `wa.me/${cleanPhone || "967780690961"}`;
+      syncAccountSecurityUI();
     }
 
     function renderStatusStrip() {
@@ -2453,26 +3584,6 @@
       }
     }
 
-    function editUsernamePrompt() {
-      const val = prompt("أدخل اسم المستخدم:", state.profile.username);
-      if (val && val.trim()) {
-        state.profile.username = val.trim();
-        saveState();
-        syncProfileUI();
-        showToast("تم حفظ اسم المستخدم");
-      }
-    }
-
-    function editPhonePrompt() {
-      const val = prompt("أدخل رقم الهاتف:", state.profile.phone);
-      if (val && val.trim()) {
-        state.profile.phone = val.trim();
-        saveState();
-        syncProfileUI();
-        showToast("تم حفظ رقم الهاتف");
-      }
-    }
-
     function openAboutScreen() {
       const cur = state.profile.about === 'تعيين قسم "حول"' ? "" : state.profile.about;
       document.getElementById("aboutInputField").value = cur;
@@ -2548,6 +3659,8 @@
     function closeSheets() {
       document.getElementById("durationSheetBackdrop").classList.remove("open");
       document.getElementById("audienceSheetBackdrop").classList.remove("open");
+      document.getElementById("accountSwitcherBackdrop").classList.remove("open");
+      document.getElementById("passkeyPromptBackdrop").classList.remove("open");
     }
 
     function openLinksScreen() {
@@ -2564,10 +3677,6 @@
         syncProfileUI();
         showToast(val.trim() ? `تم حفظ رابط ${label}` : `تم إزالة رابط ${label}`);
       }
-    }
-
-    function openAccountScreen() {
-      showScreen("accountScreen");
     }
 
     function buildQrMatrix() {
