@@ -157,7 +157,6 @@
       background: var(--surface-2);
     }
 
-    /* Native smooth scrolling container without layout thrashing */
     .tab-panel {
       position: relative;
       display: flex;
@@ -1920,10 +1919,10 @@
       <div class="ai-messages" id="aiMessages"></div>
 
       <div class="ai-prompts-row">
+        <button type="button" class="chip" onclick="askAiQuick('خاربه')">خاربه</button>
         <button type="button" class="chip" onclick="askAiQuick('كيف حالك؟')">كيف حالك؟</button>
         <button type="button" class="chip" onclick="askAiQuick('كم عدد الدول؟')">كم عدد الدول؟</button>
         <button type="button" class="chip" onclick="askAiQuick('كم عدد الدول العربية؟')">الدول العربية</button>
-        <button type="button" class="chip" onclick="askAiQuick('كيف أنظم وقتي؟')">تنظيم الوقت</button>
       </div>
 
       <div class="ai-input-bar">
@@ -2361,7 +2360,7 @@
 
   <script>
     const FIREBASE_CONFIG = null;
-    const STORAGE_KEY = "whatsapp_replica_youssef_v13";
+    const STORAGE_KEY = "whatsapp_replica_youssef_v14";
     const TAB_ORDER = ["chats", "updates", "communities", "calls"];
 
     const EMOJI_LIST = [
@@ -2417,6 +2416,7 @@
         }
       },
       aiMessages: [],
+      aiTurnCount: 0,
       stickers: [
         { id: "stk_1", kind: "emoji", value: "🌹" },
         { id: "stk_2", kind: "emoji", value: "❤️" },
@@ -2478,7 +2478,7 @@
           ]
         },
         {
-          id: "wa_official",
+          id: 3,
           name: "واتساب",
           phone: "رسمي",
           lastSeen: "حساب رسمي",
@@ -2572,6 +2572,7 @@
             privacy: { ...structuredClone(defaultState.settings.privacy), ...((parsed.settings && parsed.settings.privacy) || {}) }
           },
           aiMessages: Array.isArray(parsed.aiMessages) ? parsed.aiMessages : [],
+          aiTurnCount: typeof parsed.aiTurnCount === "number" ? parsed.aiTurnCount : 0,
           stickers: Array.isArray(parsed.stickers) && parsed.stickers.length ? parsed.stickers : structuredClone(defaultState.stickers)
         };
       } catch {
@@ -2731,6 +2732,7 @@
 
     function clearAiChat() {
       state.aiMessages = [];
+      state.aiTurnCount = 0;
       saveState();
       renderAiMessages();
       showToast("بدأت محادثة جديدة مع Meta AI");
@@ -2741,13 +2743,17 @@
       sendAiMessage();
     }
 
-    /* Fast, friendly, contextual AI responses matching video_1 style */
+    function pickVariant(list, turn) {
+      return list[Math.abs(turn) % list.length];
+    }
+
+    /* Conversational, natural, masculine-addressed AI engine inspired by video_1 */
     function buildAiReply(userText) {
       const clean = userText.trim();
       const q = clean.toLowerCase();
-      const userName = state.profile.name || "يوسف";
+      const turn = state.aiTurnCount || 0;
 
-      // Simple math check
+      // Math expression check
       const mathMatch = clean.replace(/\s+/g, "").match(/^(-?\d+(?:\.\d+)?)([\+\-\*\/×÷])(-?\d+(?:\.\d+)?)$/);
       if (mathMatch) {
         const a = parseFloat(mathMatch[1]);
@@ -2761,43 +2767,108 @@
         return `الجواب: ${res} ✅\nتحب نحسب شي ثاني؟`;
       }
 
-      if (q.includes("كيف حالك") || q.includes("اخبارك") || q.includes("شخبارك") || q.includes("عامل ايه")) {
-        return `أنا بخير الحمد لله 😊\nوأنت كيفك اليوم؟ إن شاء الله مرتاح وأمورك تمام؟`;
+      // Mood / "خاربه" / "خارب" / "مضايق" / "تعبان"
+      if (q.includes("خاربه") || q.includes("خارب") || q.includes("مضايق") || q.includes("طفشان") || q.includes("تعبان")) {
+        return pickVariant([
+          "مالك؟ إيش اللي خارب؟ 😟\nاحكي لي، الضغط ولا المزاج ولا إيش؟",
+          "سلامتك يا غالي، إيش اللي خارب اليوم؟\nخذ راحتك واحكي لي وش مضايقك.",
+          "واضح إن المزاج شوي متعكر 😅\nتحب نسولف نغير جو ولا تحكي لي إيش صاير؟"
+        ], turn);
       }
 
-      if (q === "تمام" || q.startsWith("تمام ") || q.includes("الحمد لله")) {
-        return `تم التمام 😄\nوش الأخبار اليوم؟ قولي وش في بالك؟`;
+      // "مدري" / "ما ادري" / "مش عارف"
+      if (q === "مدري" || q === "ما ادري" || q.includes("مدري وش") || q.includes("مش عارف")) {
+        return pickVariant([
+          "عادي تصير، أحياناً الواحد يحس إنه خارب ومش عارف ليش.\nتبي نسولف ونغير جو؟ ولا تبي أرتاح شوية؟\nأنا معك هنا لو حاب تحكي.",
+          "مدري وش مدري وش 😄\nشكلك اليوم مزاجك مدري وش، تحب نسولف خفيف نغير جو؟"
+        ], turn);
       }
 
-      if (q === "غريب" || q === "غريبه" || q.includes("غريب")) {
-        return `إيش الغريب؟ 😄\nأنا ولا الكلام؟ قولي وش اللي استغربت منه؟`;
+      // Laughter / "هه"
+      if (/^(ه+|هه+|ضحك|😂|🤣)+$/.test(q)) {
+        return pickVariant([
+          "هههههههه ضحكتني أخيراً 😄\nشفت؟ مزاجك بدأ يتصلح.\nقول لي، إيش يضحكك؟",
+          "ضحكة دايمة يا رب 😂\nوش اللي ضحكك فجأة؟"
+        ], turn);
       }
 
-      if (q === "كيف" || q.startsWith("كيف ") && q.length <= 8) {
-        return `كيف إيش؟ 😄\nكمّل سؤالك عشان أجاوبك صح.`;
+      // "لا" / refusal
+      if (q === "لا" || q === "لاء") {
+        return pickVariant([
+          "تمام، ولا يهمك 😊\nخلاص نجلس نسولف بس.\nتبي أحكي لك شي يضحكك؟",
+          "على راحتك تماماً، ما في ضغط 😊\nنجلس نسولف عادي، وش في بالك؟"
+        ], turn);
       }
 
+      // "نالق" / gibberish / random letters
+      const hasArabic = /[\u0600-\u06FF]/.test(clean);
+      const compact = clean.replace(/\s+/g, "");
+      const isGibberish = compact.length >= 6 && !q.includes(" ") && ![
+        "السلام", "مرحبا", "كيفك", "الحمدلله", "تمام", "خاربه", "خارب", "مدري", "الدول", "العربية"
+      ].some((w) => q.includes(w));
+
+      if (q.includes("نالق") || isGibberish || !hasArabic) {
+        return pickVariant([
+          "تمام تمام، فهمت عليك 😄\nما يغيب عني شي، خلاص بنسكت 😊\nأنا هنا جنبك، لو حاب تسولف بعدين ارجع لي وارتاح شوية.",
+          "شكلها طلعت منك على السريع 😅\nخذ راحتك، أنا معك ومتابع معك، قول لي وش تقصد أو كمل كلامك."
+        ], turn);
+      }
+
+      // Greetings
       if (q.includes("مساء الخير") || q.includes("صباح الخير") || q.includes("مرحبا") || q.includes("هلا") || q.includes("السلام")) {
-        return `أهلاً وسهلاً بك يا ${userName} 🌟\nنوّرت، وش تحب نسولف فيه أو نسأل عنه؟`;
+        return pickVariant([
+          "أهلاً وسهلاً بك 🌟\nنوّرت، كيف حالك وكيف يومك؟",
+          "يا هلا والله، تشرفت فيك 😊\nوش تحب نسولف فيه اليوم؟"
+        ], turn);
       }
 
+      // "كيف" / "كيف حالك"
+      if (q === "كيف" || q.includes("كيف حالك") || q.includes("اخبارك") || q.includes("شخبارك")) {
+        return pickVariant([
+          "أنا هنا، بخير 😊\nوأنت كيف صرت الآن؟ أحسن شوية؟",
+          "الحمد لله تمام، وأنت كيف حالك وكيف أمورك اليوم؟"
+        ], turn);
+      }
+
+      // "الصورة" / "صورة"
+      if (q.includes("صورة") || q.includes("الصوره") || q.includes("الصورة")) {
+        return "أي صورة؟ 😅\nتقصد صورة إيش؟";
+      }
+
+      // "أنا رجل" / gender clarification
+      if (q.includes("انا رجل") || q.includes("أنا رجل") || q.includes("انا ولد") || q.includes("أنا ولد")) {
+        return "أهلاً أهلاً، آسف، تشرفت فيك يا رجال 😊\nطيب كيف حالك أنت؟";
+      }
+
+      // "متل" / "مثل" / "تمام"
+      if (q === "متل" || q === "مثل" || q === "تمام") {
+        return "متل؟ 😄\nيعني تمام التمام.\nقول لي، تحب نكمل في إيش؟";
+      }
+
+      // Arab countries
       if (q.includes("عرب") || q.includes("الدول العربية")) {
-        return `الدول العربية **22 دولة**:\n\n**في آسيا (12):**\nالسعودية، اليمن، عُمان، الإمارات، قطر، البحرين، الكويت، العراق، الأردن، سوريا، لبنان، فلسطين.\n\n**في أفريقيا (10):**\nمصر، السودان، ليبيا، تونس، الجزائر، المغرب، موريتانيا، الصومال، جيبوتي، جزر القمر.`;
+        return "الدول العربية **22 دولة**:\n\n**في آسيا (12):**\nالسعودية، اليمن، عُمان، الإمارات، قطر، البحرين، الكويت، العراق، الأردن، سوريا، لبنان، فلسطين.\n\n**في أفريقيا (10):**\nمصر، السودان، ليبيا، تونس، الجزائر، المغرب، موريتانيا، الصومال، جيبوتي، جزر القمر.";
       }
 
+      // World countries
       if (q.includes("عدد الدول") || q.includes("كم دولة") || q.includes("الدول")) {
-        return `لسه نفس العدد 😄\n**195 دولة** معترف فيها تقريباً:\n• **193** في الأمم المتحدة + **فلسطين** و**الفاتيكان**.\n\nتحب أقول لك كم دولة في كل قارة؟`;
+        return "لسه نفس العدد 😄\n**195 دولة** معترف فيها تقريباً:\n• **193** في الأمم المتحدة + **فلسطين** و**الفاتيكان**.\n\nتحب أقول لك كم دولة في كل قارة؟";
       }
 
-      if (q.includes("قارة") || q.includes("قارات")) {
-        return `يوجد **7 قارات** في العالم:\nآسيا، أفريقيا، أمريكا الشمالية، أمريكا الجنوبية، القارة القطبية الجنوبية، أوروبا، وأستراليا.`;
+      // Continuation / "كمل" / "ليش"
+      if (q === "كمل" || q === "كمّل" || q.includes("ليش")) {
+        return pickVariant([
+          "نكمل ولا نغير الموضوع؟ 😄\nقول لي وش النقطة اللي تبي نركز عليها ونفصلها أكثر.",
+          "أبشر، خذ راحتك في السؤال أو الفكرة وراح أمشي معك خطوة بخطوة."
+        ], turn);
       }
 
-      if (q.includes("وقت") || q.includes("تنظيم")) {
-        return `خذها ببساطة يا ${userName}:\n1. حدد أهم مهمة تخلصها اليوم.\n2. اشتغل بتركيز فترة قصيرة ثم خذ راحة.\n3. لا تضغط نفسك والباقي نكمله بهدوء.`;
-      }
-
-      return `أهلاً بك يا ${userName} 😊\nفهمت قصدك بخصوص «${clean}»، تحب نكمل فيها أو تسأل عن شيء محدد؟`;
+      // General natural conversational response without repeating a stiff template
+      return pickVariant([
+        `وصل كلامك (${clean}) 😊\nتحب نشرحه أكثر، ولا نسولف في موضوع ثاني؟`,
+        `أهلاً بك، سمعتك بخصوص «${clean}».\nوش رأيك أنت ووش اللي في بالك الآن؟`,
+        `تمام، فهمت فكرتك 😊\nلو تحب نعطيها حل عملي أو نكمل سوالف عادية أنا جاهز.`
+      ], turn);
     }
 
     function sendAiMessage() {
@@ -2807,6 +2878,7 @@
       const t = nowTimeStr();
       state.aiMessages.push({ id: "ai_u_" + Date.now(), from: "user", text, time: t, ticks: "blue" });
       const reply = buildAiReply(text);
+      state.aiTurnCount = (state.aiTurnCount || 0) + 1;
       state.aiMessages.push({ id: "ai_b_" + (Date.now() + 1), from: "ai", text: reply, time: t });
       inp.value = "";
       saveState();
