@@ -157,15 +157,29 @@
       background: var(--surface-2);
     }
 
+    /* Collapsible Status Strip on Scroll */
     .status-strip {
       display: flex;
       align-items: flex-start;
       gap: 12px;
       padding: 6px 14px 10px;
       overflow-x: auto;
+      overflow-y: hidden;
       scrollbar-width: none;
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
+      max-height: 112px;
+      opacity: 1;
+      transition: max-height 0.24s ease, opacity 0.2s ease, padding 0.24s ease;
+    }
+
+    .status-strip.collapsed {
+      max-height: 0;
+      opacity: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      border-bottom-color: transparent;
+      pointer-events: none;
     }
 
     .status-strip::-webkit-scrollbar {
@@ -269,6 +283,7 @@
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #4deeea, #3b82f6, #a855f7);
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     .filter-chips {
@@ -307,7 +322,7 @@
     .scroll-area {
       flex: 1;
       overflow-y: auto;
-      padding-bottom: 138px;
+      padding-bottom: 156px;
     }
 
     .chat-row {
@@ -407,10 +422,10 @@
       flex-shrink: 0;
     }
 
-    /* Floating Action Buttons (AI + Main FAB) */
+    /* Floating Action Buttons positioned cleanly above Bottom Nav */
     .fab-stack {
       position: fixed;
-      bottom: 76px;
+      bottom: 92px;
       left: max(18px, calc(50% - 222px));
       display: flex;
       flex-direction: column;
@@ -451,7 +466,7 @@
       cursor: pointer;
     }
 
-    /* Modernized Bottom Navigation (Matches Reference IMG_20261209_222904.jpg) */
+    /* Modernized Bottom Navigation */
     .bottom-nav {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -459,7 +474,7 @@
       background: var(--bg);
       padding: 6px 2px 8px;
       flex-shrink: 0;
-      z-index: 12;
+      z-index: 20;
     }
 
     .nav-item {
@@ -1043,51 +1058,70 @@
       text-align: center;
     }
 
-    /* AI Assistant Modal */
+    /* Full-screen AI Chat Modal (Matches video_1.mp4) */
     .ai-modal {
       position: fixed;
       inset: 0;
       max-width: 480px;
       margin: 0 auto;
-      background: rgba(11, 20, 26, 0.55);
+      background: var(--chat-bg);
       z-index: 80;
       display: none;
       flex-direction: column;
-      justify-content: flex-end;
+      overflow: hidden;
     }
 
     .ai-modal.open {
       display: flex;
     }
 
-    .ai-sheet {
-      background: var(--bg);
-      border-top-left-radius: 22px;
-      border-top-right-radius: 22px;
-      height: 82dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.25);
-    }
-
     .ai-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       background: var(--bg);
+      flex-shrink: 0;
     }
 
     .ai-messages {
       flex: 1;
       overflow-y: auto;
-      padding: 12px;
-      background: var(--chat-bg);
+      padding: 12px 10px 16px;
+      background-color: var(--chat-bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%238696a0' stroke-opacity='0.13' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 22h14v10H18zM21 22v-3h8v3'/%3E%3Ccircle cx='80' cy='24' r='8'/%3E%3Cpath d='M77 22h.01M83 22h.01M77 27c1.5 2 4.5 2 6 0'/%3E%3Cpath d='M22 76l8-8 5 5-8 8z'/%3E%3Cpath d='M68 72l6-4 6 4v10H68z'/%3E%3Cpath d='M98 54c2-4 8-4 10 0 2 4-5 9-5 9s-7-5-5-9z'/%3E%3Cpath d='M46 98c4-3 9-3 13 0'/%3E%3C/g%3E%3C/svg%3E");
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .ai-hero-badge {
+      align-self: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 6px;
+      text-align: center;
+    }
+
+    .ai-ring-large {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #7c3aed, #3b82f6, #06b6d4, #a855f7, #7c3aed);
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ai-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--chat-bg);
     }
 
     .ai-prompts-row {
@@ -1096,7 +1130,8 @@
       padding: 8px 10px 0;
       overflow-x: auto;
       scrollbar-width: none;
-      background: var(--surface);
+      background: var(--chat-bg);
+      flex-shrink: 0;
     }
 
     .ai-prompts-row::-webkit-scrollbar {
@@ -1106,21 +1141,30 @@
     .ai-input-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 10px 10px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
+      gap: 6px;
+      padding: 8px 8px 10px;
+      background: var(--chat-bg);
+      flex-shrink: 0;
     }
 
-    .ai-input-bar input {
+    .ai-input-pill {
       flex: 1;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--bubble-in);
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      padding: 3px 12px;
+      min-height: 46px;
+      box-shadow: 0 1px 2px rgba(11, 20, 26, 0.13);
+    }
+
+    .ai-input-pill input {
+      flex: 1;
+      border: none;
+      background: transparent;
       color: var(--text);
-      border-radius: 999px;
-      padding: 9px 14px;
       font-family: var(--font);
-      font-size: 14px;
+      font-size: 15px;
       outline: none;
     }
 
@@ -1543,93 +1587,96 @@
         </div>
       </div>
 
-      <!-- Chats Tab -->
-      <div id="tabChats" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
-        <div class="status-strip" id="chatStatusStrip"></div>
+      <!-- Swipeable Main Content Container -->
+      <div id="swipeStage" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+        <!-- Chats Tab -->
+        <div id="tabChats" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+          <div class="status-strip" id="chatStatusStrip"></div>
 
-        <div class="search-wrap">
-          <div class="search-box">
-            <span class="ai-dot"></span>
-            <input id="mainSearch" type="text" placeholder="اسأل Meta AI أو ابحث" oninput="renderChats()" />
-          </div>
-        </div>
-
-        <div class="filter-chips" id="filterChips">
-          <button class="chip active" data-filter="all" onclick="setFilter('all', this)">الكل</button>
-          <button class="chip" data-filter="unread" onclick="setFilter('unread', this)">غير مقروءة</button>
-          <button class="chip" data-filter="fav" onclick="setFilter('fav', this)">المفضلة</button>
-          <button class="chip" data-filter="groups" onclick="setFilter('groups', this)">المجموعات</button>
-          <button class="chip" data-filter="people" onclick="setFilter('people', this)">الأشخاص</button>
-          <button class="chip" onclick="showToast('الفلاتر الأساسية مفعلة')">+</button>
-        </div>
-
-        <div class="scroll-area" id="chatsList"></div>
-
-        <div class="fab-stack">
-          <button type="button" class="ai-fab" title="الذكاء الاصطناعي" onclick="openAiAssistant()">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="5" r="2.1" fill="#7c3aed"/>
-              <circle cx="18.06" cy="8.5" r="2.1" fill="#9333ea"/>
-              <circle cx="18.06" cy="15.5" r="2.1" fill="#a855f7"/>
-              <circle cx="12" cy="19" r="2.1" fill="#6366f1"/>
-              <circle cx="5.94" cy="15.5" r="2.1" fill="#3b82f6"/>
-              <circle cx="5.94" cy="8.5" r="2.1" fill="#8b5cf6"/>
-            </svg>
-          </button>
-          <button type="button" class="fab" title="دردشة جديدة" onclick="openContactsScreen()">💬</button>
-        </div>
-      </div>
-
-      <!-- Updates Tab -->
-      <div id="tabUpdates" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
-        <div class="scroll-area">
-          <div class="section-heading">
-            <span>الحالة</span>
-            <span>🔒</span>
-          </div>
-
-          <div class="chat-row" onclick="openStatusCreator('text')">
-            <div class="avatar-ring">
-              <div class="avatar-ph" id="updatesMyAvatar">ي</div>
-              <span class="plus-badge">+</span>
-            </div>
-            <div class="chat-main">
-              <div class="chat-name">إضافة حالة</div>
-              <div class="chat-snippet">ما حالتك المزاجية الحالية؟</div>
+          <div class="search-wrap">
+            <div class="search-box">
+              <span class="ai-dot" title="اسأل الذكاء الاصطناعي" onclick="openAiAssistant()"></span>
+              <input id="mainSearch" type="text" placeholder="اسأل Meta AI أو ابحث" oninput="renderChats()" />
             </div>
           </div>
 
-          <div class="section-heading">
-            <span>الحالات الحديثة</span>
+          <div class="filter-chips" id="filterChips">
+            <button class="chip active" data-filter="all" onclick="setFilter('all', this)">الكل</button>
+            <button class="chip" data-filter="unread" onclick="setFilter('unread', this)">غير مقروءة</button>
+            <button class="chip" data-filter="fav" onclick="setFilter('fav', this)">المفضلة</button>
+            <button class="chip" data-filter="groups" onclick="setFilter('groups', this)">المجموعات</button>
+            <button class="chip" data-filter="people" onclick="setFilter('people', this)">الأشخاص</button>
+            <button class="chip" onclick="showToast('الفلاتر الأساسية مفعلة')">+</button>
           </div>
-          <div id="recentStatusesList"></div>
 
-          <div class="section-heading">
-            <span>القنوات</span>
-            <button class="icon-btn" style="width:28px;height:28px;font-size:18px;" onclick="showToast('قنوات مفعلة')">+</button>
+          <div class="scroll-area" id="chatsList" onscroll="handleChatsScroll(this)"></div>
+
+          <div class="fab-stack">
+            <button type="button" class="ai-fab" title="الذكاء الاصطناعي" onclick="openAiAssistant()">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="5" r="2.1" fill="#7c3aed"/>
+                <circle cx="18.06" cy="8.5" r="2.1" fill="#9333ea"/>
+                <circle cx="18.06" cy="15.5" r="2.1" fill="#a855f7"/>
+                <circle cx="12" cy="19" r="2.1" fill="#6366f1"/>
+                <circle cx="5.94" cy="15.5" r="2.1" fill="#3b82f6"/>
+                <circle cx="5.94" cy="8.5" r="2.1" fill="#8b5cf6"/>
+              </svg>
+            </button>
+            <button type="button" class="fab" title="دردشة جديدة" onclick="openContactsScreen()">💬</button>
           </div>
-          <div id="channelsList"></div>
         </div>
-        <button class="fab" style="bottom:76px;left:max(18px, calc(50% - 222px));" title="إضافة حالة" onclick="openStatusCreator('media')">📷</button>
-      </div>
 
-      <!-- Communities Tab -->
-      <div id="tabCommunities" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
-        <div class="scroll-area">
-          <div class="chat-row" onclick="createNewGroupOrCommunity(true)">
-            <div class="avatar-circle" style="background:var(--green-tint);color:var(--green-dark);">👥</div>
-            <div class="chat-main">
-              <div class="chat-name">مجتمع جديد</div>
-              <div class="chat-snippet">تنظيم المجموعات الفرعية والإعلانات</div>
+        <!-- Updates Tab -->
+        <div id="tabUpdates" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+          <div class="scroll-area">
+            <div class="section-heading">
+              <span>الحالة</span>
+              <span>🔒</span>
+            </div>
+
+            <div class="chat-row" onclick="openStatusCreator('text')">
+              <div class="avatar-ring">
+                <div class="avatar-ph" id="updatesMyAvatar">ي</div>
+                <span class="plus-badge">+</span>
+              </div>
+              <div class="chat-main">
+                <div class="chat-name">إضافة حالة</div>
+                <div class="chat-snippet">ما حالتك المزاجية الحالية؟</div>
+              </div>
+            </div>
+
+            <div class="section-heading">
+              <span>الحالات الحديثة</span>
+            </div>
+            <div id="recentStatusesList"></div>
+
+            <div class="section-heading">
+              <span>القنوات</span>
+              <button class="icon-btn" style="width:28px;height:28px;font-size:18px;" onclick="showToast('قنوات مفعلة')">+</button>
+            </div>
+            <div id="channelsList"></div>
+          </div>
+          <button class="fab" style="bottom:92px;left:max(18px, calc(50% - 222px));" title="إضافة حالة" onclick="openStatusCreator('media')">📷</button>
+        </div>
+
+        <!-- Communities Tab -->
+        <div id="tabCommunities" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+          <div class="scroll-area">
+            <div class="chat-row" onclick="createNewGroupOrCommunity(true)">
+              <div class="avatar-circle" style="background:var(--green-tint);color:var(--green-dark);">👥</div>
+              <div class="chat-main">
+                <div class="chat-name">مجتمع جديد</div>
+                <div class="chat-snippet">تنظيم المجموعات الفرعية والإعلانات</div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Calls Tab -->
-      <div id="tabCalls" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
-        <div class="scroll-area" id="callsList"></div>
-        <button class="fab" style="bottom:76px;left:max(18px, calc(50% - 222px));" title="مكالمة جديدة" onclick="openCallFromActive('audio')">📞</button>
+        <!-- Calls Tab -->
+        <div id="tabCalls" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+          <div class="scroll-area" id="callsList"></div>
+          <button class="fab" style="bottom:92px;left:max(18px, calc(50% - 222px));" title="مكالمة جديدة" onclick="openCallFromActive('audio')">📞</button>
+        </div>
       </div>
 
       <!-- Modernized Bottom Navigation -->
@@ -1739,13 +1786,11 @@
         </div>
       </div>
 
-      <!-- In-chat search bar -->
       <div id="inChatSearchBar" class="inchat-search-bar">
         <input id="inChatSearchInput" type="text" placeholder="ابحث في هذه الدردشة..." oninput="renderActiveChatMessages()" />
         <button class="icon-btn" style="width:32px;height:32px;font-size:15px;" onclick="closeInChatSearch()">✕</button>
       </div>
 
-      <!-- Chat Room Three-Dot Menu -->
       <div id="chatRoomMenu" class="dropdown-menu" style="left:10px;top:56px;" onclick="event.stopPropagation()">
         <button type="button" class="dropdown-item" onclick="runChatMenuAction(openGroupPickerModal)">مجموعة جديدة</button>
         <button type="button" class="dropdown-item" onclick="runChatMenuAction(openContactProfileScreen)">عرض جهة الاتصال</button>
@@ -1757,7 +1802,6 @@
         <button type="button" class="dropdown-item" onclick="toggleMoreSubmenu(event)"><span>المزيد</span><span>▸</span></button>
       </div>
 
-      <!-- Submenu for "المزيد" -->
       <div id="chatMoreSubmenu" class="dropdown-menu" style="left:18px;top:110px;z-index:70;" onclick="event.stopPropagation()">
         <button type="button" class="dropdown-item" onclick="runChatMenuAction(reportActiveContact)">إبلاغ</button>
         <button type="button" class="dropdown-item" id="blockMenuBtn" onclick="runChatMenuAction(toggleBlockActiveContact)">حظر</button>
@@ -1769,7 +1813,6 @@
 
       <div class="chat-messages" id="chatMessages" onclick="closePickersOnTap()"></div>
 
-      <!-- Bottom Composer -->
       <div class="composer-wrap" id="chatComposerWrap">
         <div id="blockedBanner" class="blocked-banner" style="display:none;">
           <span>لقد قمت بحظر هذه جهة الاتصال.</span>
@@ -1853,36 +1896,36 @@
       </div>
     </div>
 
-    <!-- AI ASSISTANT MODAL (Green Circle Feature) -->
-    <div id="aiModal" class="ai-modal" onclick="closeAiAssistant()">
-      <div class="ai-sheet" onclick="event.stopPropagation()">
-        <div class="ai-header">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span class="ai-dot" style="width:24px;height:24px;"></span>
-            <div>
-              <div class="sub-title">الذكاء الاصطناعي</div>
-              <div class="sub-subtitle">اسأل أي سؤال أو اطلب مساعدة فورية</div>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:4px;">
-            <button type="button" class="chip" onclick="clearAiChat()">مسح</button>
-            <button type="button" class="icon-btn" onclick="closeAiAssistant()">✕</button>
+    <!-- AI ASSISTANT FULL SCREEN (Matches video_1.mp4) -->
+    <div id="aiModal" class="ai-modal">
+      <div class="ai-header">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="icon-btn" title="رجوع" onclick="closeAiAssistant()">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <span class="ai-dot" style="width:24px;height:24px;"></span>
+          <div>
+            <div class="sub-title">Meta AI</div>
+            <div class="sub-subtitle">مساعد ذكي • جاهز للمحادثة والأسئلة</div>
           </div>
         </div>
+        <button type="button" class="chip" onclick="clearAiChat()">محادثة جديدة</button>
+      </div>
 
-        <div class="ai-messages" id="aiMessages"></div>
+      <div class="ai-messages" id="aiMessages"></div>
 
-        <div class="ai-prompts-row">
-          <button type="button" class="chip" onclick="askAiQuick('اعطني أفكار رسائل لطيفة')">أفكار رسائل</button>
-          <button type="button" class="chip" onclick="askAiQuick('كيف أنظم وقتي اليوم؟')">تنظيم الوقت</button>
-          <button type="button" class="chip" onclick="askAiQuick('اكتب لي نص حالة مميز')">نص حالة</button>
-          <button type="button" class="chip" onclick="askAiQuick('ساعدني في سؤال سريع')">سؤال سريع</button>
+      <div class="ai-prompts-row">
+        <button type="button" class="chip" onclick="askAiQuick('كيف حالك؟')">كيف حالك؟</button>
+        <button type="button" class="chip" onclick="askAiQuick('اعطني أفكار رسائل لطيفة')">أفكار رسائل</button>
+        <button type="button" class="chip" onclick="askAiQuick('كيف أنظم وقتي اليوم؟')">تنظيم الوقت</button>
+        <button type="button" class="chip" onclick="askAiQuick('اكتب لي نص حالة مميز')">نص حالة</button>
+      </div>
+
+      <div class="ai-input-bar">
+        <div class="ai-input-pill">
+          <input id="aiInput" type="text" placeholder="مراسلة" onkeydown="if(event.key==='Enter') sendAiMessage()" />
         </div>
-
-        <div class="ai-input-bar">
-          <input id="aiInput" type="text" placeholder="اسأل الذكاء الاصطناعي..." onkeydown="if(event.key==='Enter') sendAiMessage()" />
-          <button type="button" class="mic-fab" style="width:42px;height:42px;min-width:42px;font-size:16px;" onclick="sendAiMessage()">➤</button>
-        </div>
+        <button type="button" class="mic-fab" title="إرسال" onclick="sendAiMessage()">➤</button>
       </div>
     </div>
 
@@ -2053,7 +2096,7 @@
     <!-- SETTINGS SCREEN -->
     <div id="settingsScreen" class="screen">
       <div class="sub-header">
-        <div class="sub-header-right" onclick="showScreen('mainScreen')">
+        <div class="sub-header-right" onclick="openSubScreen('settingsScreen')">
           <button class="icon-btn" onclick="event.stopPropagation(); showScreen('mainScreen')">
             <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
@@ -2313,7 +2356,8 @@
 
   <script>
     const FIREBASE_CONFIG = null;
-    const STORAGE_KEY = "whatsapp_replica_youssef_v9";
+    const STORAGE_KEY = "whatsapp_replica_youssef_v10";
+    const TAB_ORDER = ["chats", "updates", "communities", "calls"];
 
     const EMOJI_LIST = [
       "😊","😂","🤣","❤️","😍","🥰","😘","👍","🙏","🔥","✨","🎉",
@@ -2341,6 +2385,7 @@
     ];
 
     const defaultState = {
+      activeTab: "chats",
       filter: "all",
       activeChatId: "um_nada",
       profile: {
@@ -2366,9 +2411,7 @@
           status: "جهات اتصالي"
         }
       },
-      aiMessages: [
-        { id: "ai_1", from: "ai", text: "أهلاً بك يا يوسف! أنا مساعد الذكاء الاصطناعي، اسألني أي سؤال أو اطلب أي فكرة أو نص وسأساعدك فوراً.", time: "الآن" }
-      ],
+      aiMessages: [],
       stickers: [
         { id: "stk_1", kind: "emoji", value: "🌹" },
         { id: "stk_2", kind: "emoji", value: "❤️" },
@@ -2491,6 +2534,7 @@
     };
 
     let state = loadState();
+    let lastChatsScrollTop = 0;
     let voiceInterval = null;
     let voiceSeconds = 0;
     let voicePaused = false;
@@ -2523,7 +2567,7 @@
             ...(parsed.settings || {}),
             privacy: { ...structuredClone(defaultState.settings.privacy), ...((parsed.settings && parsed.settings.privacy) || {}) }
           },
-          aiMessages: Array.isArray(parsed.aiMessages) && parsed.aiMessages.length ? parsed.aiMessages : structuredClone(defaultState.aiMessages),
+          aiMessages: Array.isArray(parsed.aiMessages) ? parsed.aiMessages : [],
           stickers: Array.isArray(parsed.stickers) && parsed.stickers.length ? parsed.stickers : structuredClone(defaultState.stickers)
         };
       } catch {
@@ -2612,13 +2656,65 @@
       closeAllMenus();
     });
 
+    /* Collapsible Status Strip on Scroll (Matches video_1.mp4) */
+    function handleChatsScroll(el) {
+      const strip = document.getElementById("chatStatusStrip");
+      if (!strip || !el) return;
+      const cur = el.scrollTop;
+      if (cur > 36 && cur > lastChatsScrollTop) {
+        strip.classList.add("collapsed");
+      } else if (cur < 18 || cur < lastChatsScrollTop - 12) {
+        strip.classList.remove("collapsed");
+      }
+      lastChatsScrollTop = cur;
+    }
+
+    /* Tab Switching & Horizontal Swipe Navigation (Matches video_1.mp4) */
     function switchTab(tab, btn) {
+      if (!TAB_ORDER.includes(tab)) return;
+      state.activeTab = tab;
+      saveState();
       document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+      const targetBtn = btn || document.querySelector(`.nav-item[data-tab="${tab}"]`);
+      if (targetBtn) targetBtn.classList.add("active");
+
       document.getElementById("tabChats").style.display = tab === "chats" ? "flex" : "none";
       document.getElementById("tabUpdates").style.display = tab === "updates" ? "flex" : "none";
       document.getElementById("tabCommunities").style.display = tab === "communities" ? "flex" : "none";
       document.getElementById("tabCalls").style.display = tab === "calls" ? "flex" : "none";
+    }
+
+    function initSwipeNavigation() {
+      const stage = document.getElementById("swipeStage");
+      if (!stage) return;
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+
+      stage.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        tracking = true;
+      }, { passive: true });
+
+      stage.addEventListener("touchend", (e) => {
+        if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+        tracking = false;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+          const idx = TAB_ORDER.indexOf(state.activeTab || "chats");
+          // RTL: swipe left (dx < 0) moves to next tab; swipe right (dx > 0) moves to previous tab
+          const nextIdx = dx < 0 ? idx + 1 : idx - 1;
+          if (nextIdx >= 0 && nextIdx < TAB_ORDER.length) {
+            switchTab(TAB_ORDER[nextIdx]);
+          }
+        }
+      }, { passive: true });
     }
 
     function setFilter(filter, btn) {
@@ -2628,7 +2724,7 @@
       renderChats();
     }
 
-    /* AI Assistant Logic */
+    /* AI Assistant Logic (Matches video_1.mp4 conversational flow) */
     function openAiAssistant() {
       document.getElementById("aiModal").classList.add("open");
       renderAiMessages();
@@ -2640,12 +2736,10 @@
     }
 
     function clearAiChat() {
-      state.aiMessages = [
-        { id: "ai_reset_" + Date.now(), from: "ai", text: "تم بدء محادثة جديدة مع الذكاء الاصطناعي. اسألني ما تريد!", time: nowTimeStr() }
-      ];
+      state.aiMessages = [];
       saveState();
       renderAiMessages();
-      showToast("تم مسح محادثة الذكاء الاصطناعي");
+      showToast("بدأت محادثة جديدة مع الذكاء الاصطناعي");
     }
 
     function askAiQuick(promptText) {
@@ -2654,7 +2748,18 @@
     }
 
     function buildAiReply(userText) {
-      const q = userText.toLowerCase();
+      const clean = userText.trim();
+      const q = clean.toLowerCase();
+
+      if (q.includes("كيف حالك") || q.includes("اخبارك") || q.includes("شخبارك") || q.includes("عامل ايه")) {
+        return "تمام التمام الحمد لله 😄\nطمني عليك، كيف أمورك وكيف يومك اليوم؟";
+      }
+      if (q.includes("مساء الخير") || q.includes("صباح الخير") || q.includes("مرحبا") || q.includes("هلا") || q.includes("السلام")) {
+        return `أهلاً وسهلاً بك يا ${state.profile.name || "صديقي"} ✨\nكيف أقدر أساعدك أو نفتح أي موضوع تحبه؟`;
+      }
+      if (q.includes("تمام") || q.includes("الحمد لله") || q.includes("بخير")) {
+        return "يديمها عليك يا رب 🌸\nفي بالك سؤال معين أو شي نرتبه مع بعض؟";
+      }
       if (q.includes("رسائل") || q.includes("لطيفة")) {
         return "إليك أفكار رسائل لطيفة:\n1. «مساء الخير، حبيت أسأل عنك وأطمن عليك ✨»\n2. «دايماً حضورك يضيف بهجة للمكان 🌸»\n3. «تمنياتي لك بيوم هادئ ومليء بالأخبار الزينة»";
       }
@@ -2664,7 +2769,7 @@
       if (q.includes("حالة") || q.includes("نص")) {
         return "أفكار نصوص حالات جاهزة:\n• «خطوة ورا خطوة، والقادم أجمل بإذن الله ✨»\n• «هدوء البال نعمة عظيمة 🌿»\n• «نركز على المهم ونترك الباقي»";
       }
-      return `فهمت سؤالك عن «${userText}».\nبشكل مختصر: قسّم الموضوع إلى نقاط واضحة، ابدأ بالخطوة الأسهل والأكثر تأثيراً، وإذا حبيت نفصل أكثر في زاوية معينة اكتب لي وسأوضحها لك.`;
+      return `فهمت قصدك في «${clean}».\nباختصار: خذها خطوة بخطوة وركز على النقطة الأهم حالياً، وإذا حبيت نفصل أو نناقشها أكثر اكتب لي وسأكون معك.`;
     }
 
     function sendAiMessage() {
@@ -2672,7 +2777,7 @@
       const text = (inp.value || "").trim();
       if (!text) return;
       const t = nowTimeStr();
-      state.aiMessages.push({ id: "ai_u_" + Date.now(), from: "user", text, time: t });
+      state.aiMessages.push({ id: "ai_u_" + Date.now(), from: "user", text, time: t, ticks: "blue" });
       const reply = buildAiReply(text);
       state.aiMessages.push({ id: "ai_b_" + (Date.now() + 1), from: "ai", text: reply, time: t });
       inp.value = "";
@@ -2683,16 +2788,29 @@
     function renderAiMessages() {
       const box = document.getElementById("aiMessages");
       if (!box) return;
-      box.innerHTML = state.aiMessages.map((m) => {
+      const handle = (state.profile.username || "@kakashyalsdy").replace(/^@/, "");
+      const heroHtml = `
+        <div class="ai-hero-badge">
+          <div class="ai-ring-large"><div class="ai-ring-inner"></div></div>
+          <div style="font-size:17px;font-weight:700;">مساء الخير يا ${handle}</div>
+        </div>
+      `;
+
+      const msgsHtml = state.aiMessages.map((m) => {
         const isUser = m.from === "user";
         return `
           <div class="msg-bubble ${isUser ? "msg-out" : "msg-in"}" style="white-space:pre-line;">
-            ${!isUser ? `<div style="font-size:11.5px;font-weight:700;color:var(--green-dark);margin-bottom:2px;">الذكاء الاصطناعي</div>` : ""}
+            ${!isUser ? `<div style="font-size:11.5px;font-weight:700;color:var(--green-dark);margin-bottom:2px;">Meta AI</div>` : ""}
             <span>${m.text}</span>
-            <div class="msg-meta"><span>${m.time || ""}</span></div>
+            <div class="msg-meta">
+              <span>${m.time || ""}</span>
+              ${isUser ? renderTicksHtml(true, m.ticks || "blue") : ""}
+            </div>
           </div>
         `;
       }).join("");
+
+      box.innerHTML = heroHtml + msgsHtml;
       box.scrollTop = box.scrollHeight;
     }
 
@@ -2935,6 +3053,7 @@
       renderCalls();
       updateUnreadBadge();
       updateMicSendIcon();
+      switchTab(state.activeTab || "chats");
     }
 
     function updateUnreadBadge() {
@@ -4100,6 +4219,7 @@
       showToast("تم تحديد الكل كمقروء");
     }
 
+    initSwipeNavigation();
     renderAll();
   </script>
 </body>
