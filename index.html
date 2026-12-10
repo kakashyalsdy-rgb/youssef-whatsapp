@@ -157,7 +157,7 @@
       background: var(--surface-2);
     }
 
-    /* Collapsible Status Strip on Scroll */
+    /* Smooth horizontal status strip without scroll lag */
     .status-strip {
       display: flex;
       align-items: flex-start;
@@ -165,21 +165,11 @@
       padding: 6px 14px 10px;
       overflow-x: auto;
       overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
-      max-height: 112px;
-      opacity: 1;
-      transition: max-height 0.24s ease, opacity 0.2s ease, padding 0.24s ease;
-    }
-
-    .status-strip.collapsed {
-      max-height: 0;
-      opacity: 0;
-      padding-top: 0;
-      padding-bottom: 0;
-      border-bottom-color: transparent;
-      pointer-events: none;
+      will-change: scroll-position;
     }
 
     .status-strip::-webkit-scrollbar {
@@ -292,6 +282,7 @@
       gap: 8px;
       padding: 6px 14px 10px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       flex-shrink: 0;
     }
@@ -319,10 +310,20 @@
       color: var(--green-dark);
     }
 
+    .tab-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      overflow: hidden;
+    }
+
     .scroll-area {
       flex: 1;
       overflow-y: auto;
-      padding-bottom: 156px;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 145px;
+      transform: translateZ(0);
     }
 
     .chat-row {
@@ -422,15 +423,15 @@
       flex-shrink: 0;
     }
 
-    /* Floating Action Buttons positioned cleanly above Bottom Nav */
+    /* Floating Action Buttons strictly inside tab panel above bottom-nav */
     .fab-stack {
-      position: fixed;
-      bottom: 92px;
-      left: max(18px, calc(50% - 222px));
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       z-index: 15;
     }
 
@@ -466,6 +467,13 @@
       cursor: pointer;
     }
 
+    .single-fab {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      z-index: 15;
+    }
+
     /* Modernized Bottom Navigation */
     .bottom-nav {
       display: grid;
@@ -474,7 +482,8 @@
       background: var(--bg);
       padding: 6px 2px 8px;
       flex-shrink: 0;
-      z-index: 20;
+      z-index: 25;
+      position: relative;
     }
 
     .nav-item {
@@ -499,7 +508,7 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      transition: background 0.15s ease;
+      transition: background 0.12s ease;
     }
 
     .nav-pill svg {
@@ -659,6 +668,7 @@
     .chat-messages {
       flex: 1;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 10px 10px 14px;
       background-color: var(--chat-bg);
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%238696a0' stroke-opacity='0.13' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 22h14v10H18zM21 22v-3h8v3'/%3E%3Ccircle cx='80' cy='24' r='8'/%3E%3Cpath d='M77 22h.01M83 22h.01M77 27c1.5 2 4.5 2 6 0'/%3E%3Cpath d='M22 76l8-8 5 5-8 8z'/%3E%3Cpath d='M68 72l6-4 6 4v10H68z'/%3E%3Cpath d='M98 54c2-4 8-4 10 0 2 4-5 9-5 9s-7-5-5-9z'/%3E%3Cpath d='M46 98c4-3 9-3 13 0'/%3E%3C/g%3E%3C/svg%3E");
@@ -1058,7 +1068,6 @@
       text-align: center;
     }
 
-    /* Full-screen AI Chat Modal (Matches video_1.mp4) */
     .ai-modal {
       position: fixed;
       inset: 0;
@@ -1088,6 +1097,7 @@
     .ai-messages {
       flex: 1;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 12px 10px 16px;
       background-color: var(--chat-bg);
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%238696a0' stroke-opacity='0.13' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 22h14v10H18zM21 22v-3h8v3'/%3E%3Ccircle cx='80' cy='24' r='8'/%3E%3Cpath d='M77 22h.01M83 22h.01M77 27c1.5 2 4.5 2 6 0'/%3E%3Cpath d='M22 76l8-8 5 5-8 8z'/%3E%3Cpath d='M68 72l6-4 6 4v10H68z'/%3E%3Cpath d='M98 54c2-4 8-4 10 0 2 4-5 9-5 9s-7-5-5-9z'/%3E%3Cpath d='M46 98c4-3 9-3 13 0'/%3E%3C/g%3E%3C/svg%3E");
@@ -1168,7 +1178,6 @@
       outline: none;
     }
 
-    /* Call Screen */
     .call-screen {
       position: fixed;
       inset: 0;
@@ -1590,7 +1599,7 @@
       <!-- Swipeable Main Content Container -->
       <div id="swipeStage" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
         <!-- Chats Tab -->
-        <div id="tabChats" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+        <div id="tabChats" class="tab-panel">
           <div class="status-strip" id="chatStatusStrip"></div>
 
           <div class="search-wrap">
@@ -1609,7 +1618,7 @@
             <button class="chip" onclick="showToast('الفلاتر الأساسية مفعلة')">+</button>
           </div>
 
-          <div class="scroll-area" id="chatsList" onscroll="handleChatsScroll(this)"></div>
+          <div class="scroll-area" id="chatsList"></div>
 
           <div class="fab-stack">
             <button type="button" class="ai-fab" title="الذكاء الاصطناعي" onclick="openAiAssistant()">
@@ -1627,7 +1636,7 @@
         </div>
 
         <!-- Updates Tab -->
-        <div id="tabUpdates" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+        <div id="tabUpdates" class="tab-panel" style="display:none;">
           <div class="scroll-area">
             <div class="section-heading">
               <span>الحالة</span>
@@ -1656,11 +1665,11 @@
             </div>
             <div id="channelsList"></div>
           </div>
-          <button class="fab" style="bottom:92px;left:max(18px, calc(50% - 222px));" title="إضافة حالة" onclick="openStatusCreator('media')">📷</button>
+          <button type="button" class="fab single-fab" title="إضافة حالة" onclick="openStatusCreator('media')">📷</button>
         </div>
 
         <!-- Communities Tab -->
-        <div id="tabCommunities" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+        <div id="tabCommunities" class="tab-panel" style="display:none;">
           <div class="scroll-area">
             <div class="chat-row" onclick="createNewGroupOrCommunity(true)">
               <div class="avatar-circle" style="background:var(--green-tint);color:var(--green-dark);">👥</div>
@@ -1673,9 +1682,9 @@
         </div>
 
         <!-- Calls Tab -->
-        <div id="tabCalls" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+        <div id="tabCalls" class="tab-panel" style="display:none;">
           <div class="scroll-area" id="callsList"></div>
-          <button class="fab" style="bottom:92px;left:max(18px, calc(50% - 222px));" title="مكالمة جديدة" onclick="openCallFromActive('audio')">📞</button>
+          <button type="button" class="fab single-fab" title="مكالمة جديدة" onclick="openCallFromActive('audio')">📞</button>
         </div>
       </div>
 
@@ -1896,7 +1905,7 @@
       </div>
     </div>
 
-    <!-- AI ASSISTANT FULL SCREEN (Matches video_1.mp4) -->
+    <!-- AI ASSISTANT FULL SCREEN -->
     <div id="aiModal" class="ai-modal">
       <div class="ai-header">
         <div style="display:flex;align-items:center;gap:8px;">
@@ -2356,7 +2365,7 @@
 
   <script>
     const FIREBASE_CONFIG = null;
-    const STORAGE_KEY = "whatsapp_replica_youssef_v10";
+    const STORAGE_KEY = "whatsapp_replica_youssef_v11";
     const TAB_ORDER = ["chats", "updates", "communities", "calls"];
 
     const EMOJI_LIST = [
@@ -2534,7 +2543,6 @@
     };
 
     let state = loadState();
-    let lastChatsScrollTop = 0;
     let voiceInterval = null;
     let voiceSeconds = 0;
     let voicePaused = false;
@@ -2586,7 +2594,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 1800);
+      el._t = setTimeout(() => el.classList.remove("show"), 1500);
     }
 
     function showScreen(id) {
@@ -2656,24 +2664,9 @@
       closeAllMenus();
     });
 
-    /* Collapsible Status Strip on Scroll (Matches video_1.mp4) */
-    function handleChatsScroll(el) {
-      const strip = document.getElementById("chatStatusStrip");
-      if (!strip || !el) return;
-      const cur = el.scrollTop;
-      if (cur > 36 && cur > lastChatsScrollTop) {
-        strip.classList.add("collapsed");
-      } else if (cur < 18 || cur < lastChatsScrollTop - 12) {
-        strip.classList.remove("collapsed");
-      }
-      lastChatsScrollTop = cur;
-    }
-
-    /* Tab Switching & Horizontal Swipe Navigation (Matches video_1.mp4) */
     function switchTab(tab, btn) {
       if (!TAB_ORDER.includes(tab)) return;
       state.activeTab = tab;
-      saveState();
       document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
       const targetBtn = btn || document.querySelector(`.nav-item[data-tab="${tab}"]`);
       if (targetBtn) targetBtn.classList.add("active");
@@ -2682,6 +2675,7 @@
       document.getElementById("tabUpdates").style.display = tab === "updates" ? "flex" : "none";
       document.getElementById("tabCommunities").style.display = tab === "communities" ? "flex" : "none";
       document.getElementById("tabCalls").style.display = tab === "calls" ? "flex" : "none";
+      saveState();
     }
 
     function initSwipeNavigation() {
@@ -2706,9 +2700,8 @@
         const dx = t.clientX - startX;
         const dy = t.clientY - startY;
 
-        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+        if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.25) {
           const idx = TAB_ORDER.indexOf(state.activeTab || "chats");
-          // RTL: swipe left (dx < 0) moves to next tab; swipe right (dx > 0) moves to previous tab
           const nextIdx = dx < 0 ? idx + 1 : idx - 1;
           if (nextIdx >= 0 && nextIdx < TAB_ORDER.length) {
             switchTab(TAB_ORDER[nextIdx]);
@@ -2724,11 +2717,10 @@
       renderChats();
     }
 
-    /* AI Assistant Logic (Matches video_1.mp4 conversational flow) */
     function openAiAssistant() {
       document.getElementById("aiModal").classList.add("open");
       renderAiMessages();
-      setTimeout(() => document.getElementById("aiInput")?.focus(), 100);
+      setTimeout(() => document.getElementById("aiInput")?.focus(), 80);
     }
 
     function closeAiAssistant() {
