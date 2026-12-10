@@ -707,7 +707,107 @@
       margin-top: 2px;
     }
 
-    /* Subscriptions & Meta One screens from video_1 */
+    /* Linked Devices styles from video_1 */
+    .linked-hero-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px 16px 12px;
+    }
+
+    .linked-phone-mock {
+      width: 58px;
+      height: 104px;
+      border-radius: 12px;
+      border: 3px solid #202c33;
+      background: #e9edef;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px;
+    }
+
+    .linked-laptop-mock {
+      width: 124px;
+      height: 78px;
+      border-radius: 10px 10px 3px 3px;
+      border: 3px solid #202c33;
+      background: #e9edef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .linked-laptop-mock::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: -12px;
+      right: -12px;
+      height: 5px;
+      border-radius: 0 0 6px 6px;
+      background: #202c33;
+    }
+
+    .linked-link-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 999px;
+      background: var(--green-bright);
+      color: #092616;
+      font-family: var(--font);
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qr-scan-guide-box {
+      margin: 10px auto 18px;
+      width: 245px;
+      height: 165px;
+      border-radius: 14px;
+      background: #f5f5f5;
+      color: #111b21;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+    }
+
+    .qr-guide-pc {
+      width: 108px;
+      height: 74px;
+      border: 2px solid #9ca3af;
+      border-radius: 6px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #4b5563;
+    }
+
+    .qr-guide-phone {
+      width: 58px;
+      height: 98px;
+      border-radius: 10px;
+      background: #1f2937;
+      border: 2px solid #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    /* Subscriptions & Meta One styles */
     .subs-gradient-bg {
       background: linear-gradient(155deg, #f3ecff 0%, #ffffff 42%, #e8f5ff 100%);
     }
@@ -1097,7 +1197,6 @@
   <div class="app-shell">
     <input id="avatarFileInput" type="file" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event)" />
 
-    <!-- LOADING OVERLAY FOR SUBSCRIPTIONS / META ONE -->
     <div id="subsLoader" class="subs-loader">
       <button class="icon-btn" style="position:fixed;top:10px;left:10px;" onclick="cancelSubsLoader()">✕</button>
       <div class="subs-spinner"></div>
@@ -1277,7 +1376,7 @@
           </div>
         </div>
 
-        <div class="setting-row" onclick="showToast('الأجهزة المرتبطة: لا توجد أجهزة مرتبطة')">
+        <div class="setting-row" onclick="openLinkedDevicesScreen()">
           <div class="setting-left">
             <div class="setting-icon">💻</div>
             <div>
@@ -1331,7 +1430,131 @@
       <div class="scroll-area" id="settingsSearchResults" style="display:none;padding:10px 16px;"></div>
     </div>
 
-    <!-- SUBSCRIPTIONS SCREEN (Matches video_1) -->
+    <!-- LINKED DEVICES SCREEN (Matches video_1) -->
+    <div id="linkedDevicesScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openSettingsScreen()">→</button>
+          <div class="sub-title">الأجهزة المرتبطة</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:0 18px 24px;">
+        <div class="linked-hero-art">
+          <div class="linked-phone-mock">
+            <span style="color:var(--green);font-weight:700;font-size:15px;">☎</span>
+            <span style="width:24px;height:3px;border-radius:3px;background:#9ca3af;"></span>
+            <span style="width:32px;height:3px;border-radius:3px;background:#9ca3af;"></span>
+          </div>
+          <div class="linked-laptop-mock">
+            <span style="background:var(--green-soft);color:var(--green-dark);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;">♥</span>
+          </div>
+        </div>
+
+        <div style="text-align:center;font-size:22px;font-weight:500;line-height:1.35;margin-top:6px;">
+          استخدام واتساب<br />على أجهزة أخرى
+        </div>
+
+        <div style="text-align:center;font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:10px;">
+          يمكنك ربط الأجهزة الأخرى بهذا الحساب، بما في ذلك الأجهزة التي تعمل بأنظمة Windows وأجهزة Mac والويب.
+          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات الأجهزة المرتبطة')">معرفة المزيد</span>
+        </div>
+
+        <div style="height:1px;background:var(--border);margin:20px -18px 10px;"></div>
+
+        <div style="font-size:13px;color:var(--muted);font-weight:600;padding:4px 0;">الخدمات</div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="openLinkedCalendarsScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">📅</div>
+            <div class="setting-title">التقويمات المرتبطة</div>
+          </div>
+          <span style="color:var(--muted);font-size:18px;">‹</span>
+        </div>
+
+        <div style="margin-top:14px;">
+          <button class="linked-link-btn" onclick="openQrScanDeviceScreen()">ربط جهاز</button>
+        </div>
+
+        <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px;">
+          🔒 رسائلك الشخصية <strong>مشفرة تماما بين الطرفين</strong> على جميع أجهزتك.
+        </div>
+      </div>
+    </div>
+
+    <!-- LINKED CALENDARS SCREEN (Matches video_1) -->
+    <div id="linkedCalendarsScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openLinkedDevicesScreen()">→</button>
+          <div class="sub-title">التقويمات المرتبطة</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:16px 18px 24px;">
+        <div style="font-size:14.5px;color:var(--muted);line-height:1.55;">
+          يمكنك جدولة مكالمات واتساب مباشرة من تطبيق التقويم.
+          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات جدولة المكالمات من التقويم')">معرفة المزيد</span>
+        </div>
+
+        <div style="height:1px;background:var(--border);margin:16px -18px 14px;"></div>
+
+        <div style="font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px;">التقويمات التي يمكنك ربطها</div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="installCalendarPlugin('تقويم Google')">
+          <div class="setting-left">
+            <div style="width:28px;height:28px;border-radius:6px;background:#2563eb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">31</div>
+            <div>
+              <div class="setting-title">تقويم Google</div>
+              <div class="setting-sub" id="gcalPluginStatus">تثبيت المكون الإضافي</div>
+            </div>
+          </div>
+          <span style="color:var(--muted);font-size:18px;">‹</span>
+        </div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="installCalendarPlugin('Microsoft Outlook')">
+          <div class="setting-left">
+            <div style="width:28px;height:28px;border-radius:6px;background:#0ea5e9;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">O</div>
+            <div>
+              <div class="setting-title">Microsoft Outlook</div>
+              <div class="setting-sub" id="outlookPluginStatus">تثبيت المكون الإضافي</div>
+            </div>
+          </div>
+          <span style="color:var(--muted);font-size:18px;">‹</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- QR SCAN DEVICE SCREEN (Matches video_1) -->
+    <div id="qrScanDeviceScreen" class="screen" style="background:#000;color:#fff;">
+      <div class="sub-header" style="background:#000;color:#fff;">
+        <div class="sub-header-right">
+          <button class="icon-btn" style="color:#fff;" onclick="openLinkedDevicesScreen()">→</button>
+          <div class="sub-title" style="color:#fff;">مسح ضوئي لرمز QR</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:12px 18px 24px;text-align:center;">
+        <div style="font-size:14.5px;color:#d1d5db;line-height:1.5;margin-bottom:14px;">
+          افتح web.whatsapp.com أو تطبيق الكمبيوتر، أو الأجهزة الأخرى.
+        </div>
+
+        <div class="qr-scan-guide-box">
+          <div class="qr-guide-pc">QR</div>
+          <div class="qr-guide-phone">
+            <div style="width:36px;height:36px;border:2px dashed #4ade80;border-radius:6px;"></div>
+          </div>
+        </div>
+
+        <button class="linked-link-btn" onclick="confirmDeviceQrScan()">موافق</button>
+
+        <div style="margin-top:26px;font-size:14px;color:#e5e7eb;cursor:pointer;" onclick="showToast('الربط برقم الهاتف')">
+          الربط برقم الهاتف بدلاً من ذلك
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBSCRIPTIONS SCREEN -->
     <div id="subscriptionsScreen" class="screen subs-gradient-bg">
       <div class="sub-header" style="background:transparent;">
         <div class="sub-title" style="padding-right:6px;">الاشتراكات</div>
@@ -1367,7 +1590,7 @@
       </div>
     </div>
 
-    <!-- WHATSAPP PLUS SCREEN (Matches video_1) -->
+    <!-- WHATSAPP PLUS SCREEN -->
     <div id="whatsappPlusScreen" class="screen subs-gradient-bg">
       <div class="sub-header" style="background:transparent;">
         <div class="sub-title" style="padding-right:6px;">Whatsapp Plus</div>
@@ -1388,7 +1611,7 @@
       </div>
     </div>
 
-    <!-- META ONE SCREEN (Matches video_1) -->
+    <!-- META ONE SCREEN -->
     <div id="metaOneScreen" class="screen subs-gradient-bg">
       <div class="sub-header" style="background:transparent;">
         <button class="icon-btn" title="إغلاق" onclick="showScreen('subscriptionsScreen')">✕</button>
@@ -1402,7 +1625,6 @@
           <div style="font-size:14px;color:var(--muted);margin-top:2px;">اختيار خطتك</div>
         </div>
 
-        <!-- Core Card -->
         <div class="meta-tier-card">
           <div style="text-align:center;margin-bottom:14px;">
             <div style="font-size:21px;font-weight:700;">Core</div>
@@ -1429,7 +1651,6 @@
           <button class="meta-all-btn" onclick="showMetaPlanFeatures('Core')">عرض كل المزايا</button>
         </div>
 
-        <!-- Premium Card -->
         <div class="meta-tier-card">
           <div style="text-align:center;margin-bottom:14px;">
             <div style="font-size:21px;font-weight:700;">Premium</div>
@@ -1709,7 +1930,8 @@
       { title: "الاشتراكات", section: "الاشتراكات", action: "openSubscriptionsWithLoader()" },
       { title: "Whatsapp Plus", section: "الاشتراكات", action: "openWhatsappPlusScreen()" },
       { title: "Meta One", section: "الاشتراكات", action: "openMetaOneWithLoader()" },
-      { title: "الأجهزة المرتبطة", section: "الأجهزة المرتبطة", action: "showToast('الأجهزة المرتبطة')" },
+      { title: "الأجهزة المرتبطة", section: "الأجهزة المرتبطة", action: "openLinkedDevicesScreen()" },
+      { title: "التقويمات المرتبطة", section: "الأجهزة المرتبطة", action: "openLinkedCalendarsScreen()" },
       { title: "حول", section: "الملف الشخصي", action: "openAboutScreen()" },
       { title: "روابط", section: "الملف الشخصي", action: "openLinksScreen()" }
     ];
@@ -1732,6 +1954,7 @@
       filter: "all",
       darkMode: false,
       activeChatId: "ahmed",
+      linkedCalendars: { gcal: false, outlook: false },
       profile: {
         name: "kakashyalsdy",
         about: 'تعيين قسم "حول"',
@@ -1833,6 +2056,7 @@
         return {
           ...structuredClone(defaultState),
           ...p,
+          linkedCalendars: { ...structuredClone(defaultState.linkedCalendars), ...(p.linkedCalendars || {}) },
           profile: {
             ...structuredClone(defaultState.profile),
             ...(p.profile || {}),
@@ -1861,6 +2085,37 @@
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
+    }
+
+    function openLinkedDevicesScreen() {
+      showScreen("linkedDevicesScreen");
+    }
+
+    function openLinkedCalendarsScreen() {
+      document.getElementById("gcalPluginStatus").textContent = state.linkedCalendars.gcal ? "مثبّت" : "تثبيت المكون الإضافي";
+      document.getElementById("outlookPluginStatus").textContent = state.linkedCalendars.outlook ? "مثبّت" : "تثبيت المكون الإضافي";
+      showScreen("linkedCalendarsScreen");
+    }
+
+    function installCalendarPlugin(name) {
+      if (name.includes("Google")) {
+        state.linkedCalendars.gcal = !state.linkedCalendars.gcal;
+        document.getElementById("gcalPluginStatus").textContent = state.linkedCalendars.gcal ? "مثبّت" : "تثبيت المكون الإضافي";
+        showToast(state.linkedCalendars.gcal ? "تم تثبيت مكون تقويم Google" : "تم إلغاء مكون تقويم Google");
+      } else {
+        state.linkedCalendars.outlook = !state.linkedCalendars.outlook;
+        document.getElementById("outlookPluginStatus").textContent = state.linkedCalendars.outlook ? "مثبّت" : "تثبيت المكون الإضافي";
+        showToast(state.linkedCalendars.outlook ? "تم تثبيت مكون Microsoft Outlook" : "تم إلغاء مكون Microsoft Outlook");
+      }
+      saveState();
+    }
+
+    function openQrScanDeviceScreen() {
+      showScreen("qrScanDeviceScreen");
+    }
+
+    function confirmDeviceQrScan() {
+      showToast("وجّه الكاميرا نحو رمز QR في web.whatsapp.com");
     }
 
     function openSubsLoader(text, callback, delayMs = 650) {
