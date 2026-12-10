@@ -157,24 +157,22 @@
       background: var(--surface-2);
     }
 
-    /* Collapsible header block (Status strip + Search) for smooth scroll motion */
-    .collapsible-top {
+    /* Native smooth scrolling container without layout thrashing */
+    .tab-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
       overflow: hidden;
-      max-height: 165px;
-      opacity: 1;
-      transform: translateY(0);
-      transition: max-height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.2s ease,
-                  transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: max-height, opacity, transform;
-      flex-shrink: 0;
     }
 
-    .collapsible-top.collapsed {
-      max-height: 0;
-      opacity: 0;
-      transform: translateY(-10px);
-      pointer-events: none;
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding-bottom: 145px;
+      contain: layout style;
     }
 
     .status-strip {
@@ -262,7 +260,6 @@
 
     .search-wrap {
       padding: 8px 14px 6px;
-      flex-shrink: 0;
     }
 
     .search-box {
@@ -301,9 +298,7 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      flex-shrink: 0;
       background: var(--bg);
-      z-index: 9;
     }
 
     .filter-chips::-webkit-scrollbar {
@@ -327,23 +322,6 @@
     .chip.active {
       background: var(--green-tint);
       color: var(--green-dark);
-    }
-
-    .tab-panel {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      overflow: hidden;
-    }
-
-    .scroll-area {
-      flex: 1;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-      padding-bottom: 145px;
-      transform: translateZ(0);
     }
 
     .chat-row {
@@ -526,7 +504,6 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      transition: background 0.12s ease;
     }
 
     .nav-pill svg {
@@ -1605,7 +1582,7 @@
           <button class="icon-btn" title="الكاميرا" onclick="openStatusCreator('media')">
             <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
           </button>
-          <button class="icon-btn" title="بحث" onclick="expandTopAndFocusSearch()">
+          <button class="icon-btn" title="بحث" onclick="focusMainSearch()">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </button>
           <button class="icon-btn" title="المزيد" onclick="toggleDropdown(event)">
@@ -1617,26 +1594,27 @@
       <div id="swipeStage" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
         <!-- Chats Tab -->
         <div id="tabChats" class="tab-panel">
-          <div id="collapsibleTop" class="collapsible-top">
+          <div class="scroll-area" id="chatsScrollArea">
             <div class="status-strip" id="chatStatusStrip"></div>
+
             <div class="search-wrap">
               <div class="search-box">
                 <span class="ai-dot" title="اسأل الذكاء الاصطناعي" onclick="openAiAssistant()"></span>
                 <input id="mainSearch" type="text" placeholder="اسأل Meta AI أو ابحث" oninput="renderChats()" />
               </div>
             </div>
-          </div>
 
-          <div class="filter-chips" id="filterChips">
-            <button class="chip active" data-filter="all" onclick="setFilter('all', this)">الكل</button>
-            <button class="chip" data-filter="unread" onclick="setFilter('unread', this)">غير مقروءة</button>
-            <button class="chip" data-filter="fav" onclick="setFilter('fav', this)">المفضلة</button>
-            <button class="chip" data-filter="groups" onclick="setFilter('groups', this)">المجموعات</button>
-            <button class="chip" data-filter="people" onclick="setFilter('people', this)">الأشخاص</button>
-            <button class="chip" onclick="showToast('الفلاتر الأساسية مفعلة')">+</button>
-          </div>
+            <div class="filter-chips" id="filterChips">
+              <button class="chip active" data-filter="all" onclick="setFilter('all', this)">الكل</button>
+              <button class="chip" data-filter="unread" onclick="setFilter('unread', this)">غير مقروءة</button>
+              <button class="chip" data-filter="fav" onclick="setFilter('fav', this)">المفضلة</button>
+              <button class="chip" data-filter="groups" onclick="setFilter('groups', this)">المجموعات</button>
+              <button class="chip" data-filter="people" onclick="setFilter('people', this)">الأشخاص</button>
+              <button class="chip" onclick="showToast('الفلاتر الأساسية مفعلة')">+</button>
+            </div>
 
-          <div class="scroll-area" id="chatsList" onscroll="handleChatsScroll(this)"></div>
+            <div id="chatsList"></div>
+          </div>
 
           <div class="fab-stack">
             <button type="button" class="ai-fab" title="الذكاء الاصطناعي" onclick="openAiAssistant()">
@@ -1943,9 +1921,9 @@
 
       <div class="ai-prompts-row">
         <button type="button" class="chip" onclick="askAiQuick('كيف حالك؟')">كيف حالك؟</button>
-        <button type="button" class="chip" onclick="askAiQuick('كم عدد الدول في العالم؟')">كم عدد الدول؟</button>
-        <button type="button" class="chip" onclick="askAiQuick('كيف أنظم وقتي اليوم؟')">تنظيم الوقت</button>
-        <button type="button" class="chip" onclick="askAiQuick('اكتب لي نص حالة مميز')">نص حالة</button>
+        <button type="button" class="chip" onclick="askAiQuick('كم عدد الدول؟')">كم عدد الدول؟</button>
+        <button type="button" class="chip" onclick="askAiQuick('كم عدد الدول العربية؟')">الدول العربية</button>
+        <button type="button" class="chip" onclick="askAiQuick('كيف أنظم وقتي؟')">تنظيم الوقت</button>
       </div>
 
       <div class="ai-input-bar">
@@ -2383,7 +2361,7 @@
 
   <script>
     const FIREBASE_CONFIG = null;
-    const STORAGE_KEY = "whatsapp_replica_youssef_v12";
+    const STORAGE_KEY = "whatsapp_replica_youssef_v13";
     const TAB_ORDER = ["chats", "updates", "communities", "calls"];
 
     const EMOJI_LIST = [
@@ -2561,7 +2539,6 @@
     };
 
     let state = loadState();
-    let lastChatsScrollTop = 0;
     let voiceInterval = null;
     let voiceSeconds = 0;
     let voicePaused = false;
@@ -2627,23 +2604,10 @@
       showScreen(id);
     }
 
-    /* Smooth collapse/expand of status strip & search on chat list scroll */
-    function handleChatsScroll(el) {
-      const topBlock = document.getElementById("collapsibleTop");
-      if (!topBlock || !el) return;
-      const cur = el.scrollTop;
-      if (cur > 28 && cur > lastChatsScrollTop + 6) {
-        topBlock.classList.add("collapsed");
-      } else if (cur <= 12 || cur < lastChatsScrollTop - 6) {
-        topBlock.classList.remove("collapsed");
-      }
-      lastChatsScrollTop = cur;
-    }
-
-    function expandTopAndFocusSearch() {
-      const topBlock = document.getElementById("collapsibleTop");
-      if (topBlock) topBlock.classList.remove("collapsed");
-      setTimeout(() => document.getElementById("mainSearch")?.focus(), 80);
+    function focusMainSearch() {
+      const area = document.getElementById("chatsScrollArea");
+      if (area) area.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => document.getElementById("mainSearch")?.focus(), 120);
     }
 
     function toggleDropdown(e) {
@@ -2738,7 +2702,7 @@
         const dx = t.clientX - startX;
         const dy = t.clientY - startY;
 
-        if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.45) {
           const idx = TAB_ORDER.indexOf(state.activeTab || "chats");
           const nextIdx = dx < 0 ? idx + 1 : idx - 1;
           if (nextIdx >= 0 && nextIdx < TAB_ORDER.length) {
@@ -2777,13 +2741,13 @@
       sendAiMessage();
     }
 
-    /* Direct, natural, polite AI responses (masculine & respectful) */
+    /* Fast, friendly, contextual AI responses matching video_1 style */
     function buildAiReply(userText) {
       const clean = userText.trim();
       const q = clean.toLowerCase();
       const userName = state.profile.name || "يوسف";
 
-      // Simple math expression check (e.g., 12 + 8 or 5 * 6)
+      // Simple math check
       const mathMatch = clean.replace(/\s+/g, "").match(/^(-?\d+(?:\.\d+)?)([\+\-\*\/×÷])(-?\d+(?:\.\d+)?)$/);
       if (mathMatch) {
         const a = parseFloat(mathMatch[1]);
@@ -2793,36 +2757,47 @@
         if (op === "+") res = a + b;
         else if (op === "-") res = a - b;
         else if (op === "*" || op === "×") res = a * b;
-        else if (op === "/" || op === "÷") res = b !== 0 ? a / b : "غير معرف (القسمة على صفر)";
-        return `الناتج هو: ${res} ✅\nتحب نحسب شي ثاني يا ${userName}؟`;
+        else if (op === "/" || op === "÷") res = b !== 0 ? a / b : "غير معرف";
+        return `الجواب: ${res} ✅\nتحب نحسب شي ثاني؟`;
       }
 
       if (q.includes("كيف حالك") || q.includes("اخبارك") || q.includes("شخبارك") || q.includes("عامل ايه")) {
-        return `أهلاً بك يا ${userName}، أنا بخير والحمد لله 😄\nتسلم على سؤالك اللطيف، كيف حالك أنت وكيف يومك؟`;
-      }
-      if (q.includes("مساء الخير") || q.includes("صباح الخير") || q.includes("مرحبا") || q.includes("هلا") || q.includes("السلام")) {
-        return `وعليكم السلام وأهلاً وسهلاً بك يا ${userName} 🌟\nنوّرت، وش السؤال أو الموضوع اللي حاب نبدأ فيه؟`;
-      }
-      if (q.includes("حلو") || q.includes("ممتاز") || q.includes("رائع") || q.includes("تسلم") || q.includes("شكرا")) {
-        return `العفو يا ${userName}، هذا من ذوقك واحترامك 😊\nأمرني بأي سؤال أو فكرة في بالك وأنا حاضر.`;
-      }
-      if (q.includes("عدد الدول") || q.includes("كم دولة") || q.includes("الدول في العالم")) {
-        return `في العالم يوجد تقريباً **195 دولة**:\n• **193 دولة** عضو في الأمم المتحدة.\n• **دولتان مراقبتان** غير عضوين (فلسطين والفاتيكان).\n\nوإذا حسبت بعض الكيانات ذات الاعتراف الجزئي أو المحدود فقد يختلف العدد قليلاً بحسب التصنيف.`;
-      }
-      if (q.includes("كم عدد القارات") || q.includes("القارات")) {
-        return `يوجد **7 قارات** في العالم:\nآسيا، أفريقيا، أمريكا الشمالية، أمريكا الجنوبية، القارة القطبية الجنوبية (أنتاركتيكا)، أوروبا، وأستراليا (أوقيانوسيا).`;
-      }
-      if (q.includes("عاصمة اليمن") || q.includes("اليمن")) {
-        return `عاصمة اليمن هي **صنعاء**، وتضم اليمن مدناً عريقة وتاريخية متعددة مثل عدن وتعز وحضرموت وإب وغيرها.`;
-      }
-      if (q.includes("وقت") || q.includes("تنظيم")) {
-        return `طريقة بسيطة ومريحة لتنظيم يومك يا ${userName}:\n1. اختر أهم 3 مهام تنجزها أولاً.\n2. اشتغل بتركيز لمدة 30–45 دقيقة ثم خذ راحة قصيرة.\n3. لا تضغط نفسك فوق طاقتها، واللي يتأجل لبكرة نرتبه بهدوء.`;
-      }
-      if (q.includes("حالة") || q.includes("نص")) {
-        return `إليك مقترحات حالات جاهزة:\n• «خطوة ورا خطوة، والقادم أجمل بإذن الله ✨»\n• «راحة البال وسعة الصدر تسوى الكثير 🌿»\n• «نركز على هدفنا بهدوء وثقة»`;
+        return `أنا بخير الحمد لله 😊\nوأنت كيفك اليوم؟ إن شاء الله مرتاح وأمورك تمام؟`;
       }
 
-      return `أهلاً بك يا ${userName} 🌸\nبخصوص سؤالك عن «${clean}»: الفكرة الأساسية واضحة ومباشرة، ولو تحب نوضح نقطة محددة فيها أو نربطها بشيء معين اكتب لي وراح أجاوبك بكل وضوح واحترام.`;
+      if (q === "تمام" || q.startsWith("تمام ") || q.includes("الحمد لله")) {
+        return `تم التمام 😄\nوش الأخبار اليوم؟ قولي وش في بالك؟`;
+      }
+
+      if (q === "غريب" || q === "غريبه" || q.includes("غريب")) {
+        return `إيش الغريب؟ 😄\nأنا ولا الكلام؟ قولي وش اللي استغربت منه؟`;
+      }
+
+      if (q === "كيف" || q.startsWith("كيف ") && q.length <= 8) {
+        return `كيف إيش؟ 😄\nكمّل سؤالك عشان أجاوبك صح.`;
+      }
+
+      if (q.includes("مساء الخير") || q.includes("صباح الخير") || q.includes("مرحبا") || q.includes("هلا") || q.includes("السلام")) {
+        return `أهلاً وسهلاً بك يا ${userName} 🌟\nنوّرت، وش تحب نسولف فيه أو نسأل عنه؟`;
+      }
+
+      if (q.includes("عرب") || q.includes("الدول العربية")) {
+        return `الدول العربية **22 دولة**:\n\n**في آسيا (12):**\nالسعودية، اليمن، عُمان، الإمارات، قطر، البحرين، الكويت، العراق، الأردن، سوريا، لبنان، فلسطين.\n\n**في أفريقيا (10):**\nمصر، السودان، ليبيا، تونس، الجزائر، المغرب، موريتانيا، الصومال، جيبوتي، جزر القمر.`;
+      }
+
+      if (q.includes("عدد الدول") || q.includes("كم دولة") || q.includes("الدول")) {
+        return `لسه نفس العدد 😄\n**195 دولة** معترف فيها تقريباً:\n• **193** في الأمم المتحدة + **فلسطين** و**الفاتيكان**.\n\nتحب أقول لك كم دولة في كل قارة؟`;
+      }
+
+      if (q.includes("قارة") || q.includes("قارات")) {
+        return `يوجد **7 قارات** في العالم:\nآسيا، أفريقيا، أمريكا الشمالية، أمريكا الجنوبية، القارة القطبية الجنوبية، أوروبا، وأستراليا.`;
+      }
+
+      if (q.includes("وقت") || q.includes("تنظيم")) {
+        return `خذها ببساطة يا ${userName}:\n1. حدد أهم مهمة تخلصها اليوم.\n2. اشتغل بتركيز فترة قصيرة ثم خذ راحة.\n3. لا تضغط نفسك والباقي نكمله بهدوء.`;
+      }
+
+      return `أهلاً بك يا ${userName} 😊\nفهمت قصدك بخصوص «${clean}»، تحب نكمل فيها أو تسأل عن شيء محدد؟`;
     }
 
     function sendAiMessage() {
@@ -2849,7 +2824,7 @@
       const heroHtml = `
         <div class="ai-hero-badge">
           <div class="ai-ring-large"><div class="ai-ring-inner"></div></div>
-          <div style="font-size:17px;font-weight:700;">أهلاً بك يا ${handle}</div>
+          <div style="font-size:17px;font-weight:700;">نهاراً سعيداً يا ${handle}</div>
         </div>
       `;
 
