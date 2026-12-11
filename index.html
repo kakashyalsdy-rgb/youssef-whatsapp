@@ -1456,6 +1456,133 @@
       flex-shrink: 0;
       color: var(--text);
     }
+
+    /* === NEW ADDITIONS: FAVORITES ADD / MUTE / PICKER === */
+    .add-green-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 500;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .favorite-member-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 4px;
+    }
+    .favorite-remove-btn {
+      border: none;
+      background: var(--surface);
+      color: var(--danger);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mute-option-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 2px;
+      cursor: pointer;
+      font-size: 15.5px;
+    }
+    .mute-radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mute-radio.checked {
+      border-color: var(--green);
+    }
+    .mute-radio.checked::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .picker-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 12px 16px 6px;
+    }
+    .picker-contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+    .picker-contact-row:active {
+      background: var(--surface);
+    }
+    .picker-check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .picker-check-circle.selected {
+      background: var(--green-bright);
+      border-color: var(--green-bright);
+    }
+    .invite-pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--green-dark);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .picker-fab-check {
+      position: absolute;
+      bottom: 22px;
+      left: 20px;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: none;
+      background: var(--green-bright);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 25;
+    }
   </style>
 </head>
 <body>
@@ -2735,14 +2862,15 @@
       </div>
     </div>
 
-    <!-- LIST DETAIL SCREEN (Matches video_2: ← غير مقروءة / ← المجموعات / ← المجتمعات / إلخ) -->
+    <!-- LIST DETAIL SCREEN (Matches video_2: ← المفضلة + إضافة أشخاص أو مجموعات + كتم الإشعارات) -->
     <div id="listDetailScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
           <button class="icon-btn" onclick="openListsScreen()">→</button>
-          <div class="sub-title" id="listDetailTitle">غير مقروءة</div>
+          <div class="sub-title" id="listDetailTitle">المفضلة</div>
         </div>
         <div class="top-actions">
+          <button class="icon-btn" title="إعادة الترتيب" onclick="showToast('تم تفعيل وضع إعادة الترتيب')">✎</button>
           <button class="icon-btn" title="حذف القائمة" onclick="promptDeleteFromListDetail()">🗑</button>
         </div>
       </div>
@@ -2751,8 +2879,63 @@
         <div id="listDetailDescription" style="font-size:14.5px;color:var(--muted);line-height:1.6;margin-bottom:22px;"></div>
 
         <div class="section-group-title" style="padding:0 0 10px;">مضمنة</div>
+
+        <div id="favAddPeopleRow" class="included-pill-card" style="display:none;margin-bottom:6px;" onclick="openAddToListScreen()">
+          <div class="add-green-circle">+</div>
+          <div class="setting-title">إضافة أشخاص أو مجموعات</div>
+        </div>
+
         <div id="listDetailIncludedList"></div>
+
+        <div id="favMuteSection" style="display:none;">
+          <div class="section-divider" style="margin:18px -18px 14px;"></div>
+          <div class="section-group-title" style="padding:0 0 6px;">الإشعارات</div>
+          <div class="setting-row" style="padding:10px 2px;" onclick="toggleMuteFavoritesSwitch()">
+            <div class="setting-title">كتم الإشعارات</div>
+            <label class="wa-switch" onclick="event.stopPropagation()">
+              <input id="muteFavoritesToggle" type="checkbox" onchange="onMuteFavoritesToggleChange(this.checked)" />
+              <span class="wa-slider"></span>
+            </label>
+          </div>
+          <div id="muteFavoritesStatusText" style="font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:6px;">
+            يمكنك هنا تعديل المفضلة أو إعادة ترتيب كيفية ظهور عناصرها في علامة تبويب المكالمات.
+          </div>
+        </div>
       </div>
+    </div>
+
+    <!-- ADD TO LIST SCREEN (← إضافة إلى القائمة - MATCHES VIDEO_2 EXACTLY) -->
+    <div id="addToListScreen" class="screen">
+      <div id="addToListNormalHeader" class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openListDetailScreen('preset_fav')">→</button>
+          <div>
+            <div class="sub-title">إضافة إلى القائمة</div>
+            <div id="addToListSelectedCount" style="font-size:12px;color:var(--muted);"></div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" title="بحث" onclick="openPickerSearch()">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="addToListSearchHeader" class="sub-header" style="display:none;border-bottom:1px solid var(--border);">
+        <button class="icon-btn" onclick="closePickerSearch()">→</button>
+        <input id="pickerSearchInput" class="sub-search-input" type="text" placeholder="بحث..." oninput="renderPickerContacts()" />
+        <button class="icon-btn" onclick="clearPickerSearch()">✕</button>
+      </div>
+
+      <div class="scroll-area" style="padding:0 0 90px;">
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.55;padding:12px 16px 8px;">
+          أضف أشخاصاً أو مجموعات قدراً ما تشاء. ولا يمكن لأحد سواك رؤية العناصر المتضمنة في قوائمك.
+        </div>
+
+        <div id="pickerContactsContainer"></div>
+      </div>
+
+      <button type="button" class="picker-fab-check" title="حفظ المحددين" onclick="confirmAddContactsToFavorites()">✓</button>
     </div>
 
     <!-- NEW LIST SCREEN (قائمة جديدة) -->
@@ -3059,6 +3242,37 @@
       </div>
     </div>
 
+    <!-- MUTE NOTIFICATIONS DIALOG (كتم صوت إشعارات الرسائل) -->
+    <div id="muteFavoritesDialogBackdrop" class="confirm-dialog-backdrop" onclick="cancelMuteFavoritesDialog()">
+      <div class="confirm-dialog-box" onclick="event.stopPropagation()">
+        <div style="font-size:18.5px;font-weight:700;margin-bottom:10px;">كتم صوت إشعارات الرسائل</div>
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:8px;">
+          لن يرى الأعضاء الآخرون أنك كتمت هذه الدردشات، وستظل تتلقى إشعارات إذا تم ذكرك.
+        </div>
+        <div style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">
+          كتم صوت جميع الدردشات في المفضلة
+        </div>
+
+        <div class="mute-option-row" onclick="selectMuteDuration('8h')">
+          <span class="mute-radio" id="muteOpt_8h"></span>
+          <span>٨ ساعات</span>
+        </div>
+        <div class="mute-option-row" onclick="selectMuteDuration('1w')">
+          <span class="mute-radio" id="muteOpt_1w"></span>
+          <span>أسبوع</span>
+        </div>
+        <div class="mute-option-row" onclick="selectMuteDuration('always')">
+          <span class="mute-radio" id="muteOpt_always"></span>
+          <span>دائماً</span>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:flex-end;gap:22px;margin-top:16px;">
+          <button type="button" style="border:none;background:transparent;color:var(--green-dark);font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;" onclick="cancelMuteFavoritesDialog()">إلغاء</button>
+          <button type="button" style="border:none;background:transparent;color:var(--green-dark);font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;" onclick="confirmMuteFavoritesDialog()">موافق</button>
+        </div>
+      </div>
+    </div>
+
     <!-- CONFIRM DELETE LIST DIALOG -->
     <div id="confirmDeleteListBackdrop" class="confirm-dialog-backdrop" onclick="closeDeleteListDialog()">
       <div class="confirm-dialog-box" onclick="event.stopPropagation()">
@@ -3089,6 +3303,31 @@
     const DURATION_OPTS = ["١ ساعة", "٨ ساعات", "١ يوم", "٢ يومان", "١ أسبوع", "مخصص"];
     const AUDIENCE_OPTS = ["الكل", "جهات اتصالي", "جهات اتصالي باستثناء...", "لا أحد"];
 
+    const PICKER_CONTACTS = [
+      { id: "meta_ai", name: "Meta AI", section: "frequent", verified: true, badge: "AI", bg: "#e0f2fe", fg: "#0284c7" },
+      { id: "um_nada", name: "ام نداء", section: "frequent", avatar: "ن" },
+      { id: "um_abdelhakim", name: "ام عبدالحكيم", section: "frequent", avatar: "ع" },
+      { id: "wathiqa", name: "الواثقة بالله", section: "recent", avatar: "و" },
+      { id: "um_tawfiq", name: "ام توفيق", section: "recent", avatar: "ت" },
+      { id: "ahmed", name: "ahmed", section: "recent", avatar: "A" },
+      { id: "ibrahim", name: "ابراهيم", section: "recent", avatar: "إ" },
+      { id: "nasser", name: "ناصر خالد 78", section: "recent", avatar: "ن" },
+      { id: "mohammed_khaled", name: "محمد خالد", section: "recent", avatar: "م" },
+      { id: "nasser_bro", name: "ناصر اخي", section: "recent", avatar: "ن" },
+      { id: "um_ahmed", name: "ام احمد", section: "recent", avatar: "أ" },
+      { id: "amal", name: "أمل", section: "recent", avatar: "أ" },
+      { id: "nada", name: "نداء", section: "recent", avatar: "ن" },
+      { id: "qadriya", name: "قدريه", section: "recent", avatar: "ق" },
+      { id: "um_taha", name: "ام طه", section: "recent", avatar: "ط" },
+      { id: "bro_yahya", name: "اخي يحيى", section: "recent", avatar: "ي" },
+      { id: "yasmin", name: "ياسمين", section: "recent", avatar: "ي" },
+      { id: "marwa_1", name: "مروى", section: "recent", avatar: "م" },
+      { id: "marwa_2", name: "مروى", section: "recent", avatar: "م" },
+      { id: "abu_mohammed", name: "أبو محمد", section: "recent", avatar: "أ" },
+      { id: "hourieh_mobile", name: "حوريه موبايل", section: "invite", avatar: "ح" },
+      { id: "mareb", name: "مارب", section: "invite", avatar: "م" }
+    ];
+
     const SETTINGS_SEARCH_INDEX = [
       { title: "إضافة حساب", section: "الحساب", action: "openAccountScreen()" },
       { title: "مفاتيح المرور", section: "الحساب", action: "openPasskeysScreen()" },
@@ -3109,6 +3348,7 @@
       { title: "الأجهزة المرتبطة", section: "الأجهزة المرتبطة", action: "openLinkedDevicesScreen()" },
       { title: "التقويمات المرتبطة", section: "الأجهزة المرتبطة", action: "openLinkedCalendarsScreen()" },
       { title: "القوائم", section: "الإعدادات", action: "openListsScreen()" },
+      { title: "إضافة أشخاص أو مجموعات", section: "المفضلة", action: "openAddToListScreen()" },
       { title: "إنشاء قائمة مخصصة", section: "القوائم", action: "openNewListScreen()" },
       { title: "تعديل القوائم", section: "القوائم", action: "openEditListsScreen()" },
       { title: "الجدول الزمني لوضع التركيز", section: "القوائم", action: "openFocusScheduleScreen()" },
@@ -3251,6 +3491,9 @@
           { id: "preset_people", name: "الأشخاص", subtitle: "تعيين مسبق", isPreset: true, custom: false },
           { id: "preset_communities", name: "المجتمعات", subtitle: "تعيين مسبق", isPreset: true, custom: false }
         ],
+        favoriteIds: [],
+        mutedFavorites: false,
+        muteDuration: "8h",
         focusSchedule: {
           enabled: false,
           timeRange: "الاثنين–الجمعة، ٩ ص - ٥م",
@@ -3266,6 +3509,8 @@
     let passwordModeContext = "password";
     let pendingDeleteListId = null;
     let activeInspectedListId = null;
+    let tempMuteDuration = state.listsFeature.muteDuration || "8h";
+    let tempSelectedFavoriteIds = new Set(state.listsFeature.favoriteIds || []);
 
     function loadState() {
       try {
@@ -3297,6 +3542,7 @@
             items: Array.isArray(p.listsFeature?.items)
               ? p.listsFeature.items
               : structuredClone(defaultState.listsFeature.items),
+            favoriteIds: Array.isArray(p.listsFeature?.favoriteIds) ? p.listsFeature.favoriteIds : [],
             focusSchedule: {
               ...structuredClone(defaultState.listsFeature.focusSchedule),
               ...((p.listsFeature && p.listsFeature.focusSchedule) || {})
@@ -3843,9 +4089,10 @@
     function renderChats() {
       const q = (document.getElementById("mainSearchInput")?.value || "").trim().toLowerCase();
       const box = document.getElementById("chatsList");
+      const favIdsSet = new Set(state.listsFeature.favoriteIds || []);
       const list = state.chats.filter((c) => {
         if (state.filter === "unread" && !(c.unread > 0)) return false;
-        if (state.filter === "fav" && !c.fav) return false;
+        if (state.filter === "fav" && !(c.fav || favIdsSet.has(c.id))) return false;
         if (state.filter === "groups" && !c.isGroup) return false;
         if (q && !c.name.toLowerCase().includes(q) && !c.snippet.toLowerCase().includes(q)) return false;
         return true;
@@ -4202,7 +4449,7 @@
       `).join("");
     }
 
-    /* === LISTS, DETAIL & EDIT JS (MATCHING VIDEO_2 EXACTLY) === */
+    /* === LISTS, DETAIL, FAVORITES ADD/MUTE & EDIT JS (MATCHING VIDEO_2 EXACTLY) === */
     const DEFAULT_PRESET_LISTS = [
       { id: "preset_unread", name: "غير مقروءة", subtitle: "تعيين مسبق", isPreset: true, custom: false },
       { id: "preset_fav", name: "المفضلة", subtitle: "إضافة أشخاص أو مجموعات", isPreset: true, custom: false },
@@ -4232,8 +4479,8 @@
       }
       if (item.id === "preset_fav") {
         return {
-          desc: "تظهر هنا الدردشات والأشخاص والمجموعات التي أضفتها إلى المفضلة.",
-          included: [{ icon: "♡", label: "دردشات المفضلة" }]
+          desc: 'استخدم أيقونة القلم الرصاص لإعادة ترتيب كمية الظهور القوائم في علامة تبويب "الدردشات".',
+          included: []
         };
       }
       if (item.id === "preset_people") {
@@ -4256,15 +4503,21 @@
     function renderListsScreen() {
       const activeBox = document.getElementById("activeListsContainer");
       const items = state.listsFeature.items || [];
-      activeBox.innerHTML = items.map((item) => `
-        <div class="lists-item-row" onclick="openListDetailScreen('${item.id}')">
-          <div>
-            <div class="setting-title">${item.name}</div>
-            <div class="setting-sub">${item.subtitle || (item.custom ? "قائمة مخصصة" : "تعيين مسبق")}</div>
+      const favCount = (state.listsFeature.favoriteIds || []).length;
+      activeBox.innerHTML = items.map((item) => {
+        const subText = item.id === "preset_fav" && favCount > 0
+          ? `${favCount} من الأشخاص أو المجموعات`
+          : (item.subtitle || (item.custom ? "قائمة مخصصة" : "تعيين مسبق"));
+        return `
+          <div class="lists-item-row" onclick="openListDetailScreen('${item.id}')">
+            <div>
+              <div class="setting-title">${item.name}</div>
+              <div class="setting-sub">${subText}</div>
+            </div>
+            <span style="color:var(--muted);font-size:18px;">‹</span>
           </div>
-          <span style="color:var(--muted);font-size:18px;">‹</span>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       const missing = getMissingPresetLists();
       const presetsSec = document.getElementById("availablePresetsSection");
@@ -4295,16 +4548,208 @@
       const item = (state.listsFeature.items || []).find((x) => x.id === id);
       if (!item) return;
       activeInspectedListId = id;
+      const isFav = id === "preset_fav";
       const cfg = getListMetaConfig(item);
       document.getElementById("listDetailTitle").textContent = item.name;
       document.getElementById("listDetailDescription").textContent = cfg.desc;
-      document.getElementById("listDetailIncludedList").innerHTML = cfg.included.map((inc) => `
-        <div class="included-pill-card" onclick="showToast('${inc.label}')">
-          <div class="included-icon-circle">${inc.icon}</div>
-          <div class="setting-title">${inc.label}</div>
-        </div>
-      `).join("");
+
+      document.getElementById("favAddPeopleRow").style.display = isFav ? "flex" : "none";
+      document.getElementById("favMuteSection").style.display = isFav ? "block" : "none";
+
+      if (isFav) {
+        const favIds = state.listsFeature.favoriteIds || [];
+        document.getElementById("listDetailIncludedList").innerHTML = favIds.map((cid) => {
+          const c = PICKER_CONTACTS.find((x) => x.id === cid);
+          if (!c) return "";
+          return `
+            <div class="favorite-member-row">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="avatar-circle" style="width:42px;height:42px;font-size:16px;">${c.avatar || c.badge || c.name[0]}</div>
+                <div class="setting-title">${c.name}</div>
+              </div>
+              <button type="button" class="favorite-remove-btn" onclick="removeFavoriteMember('${c.id}')">إزالة</button>
+            </div>
+          `;
+        }).join("");
+        document.getElementById("muteFavoritesToggle").checked = !!state.listsFeature.mutedFavorites;
+        updateMuteFavoritesStatusText();
+      } else {
+        document.getElementById("listDetailIncludedList").innerHTML = cfg.included.map((inc) => `
+          <div class="included-pill-card" onclick="showToast('${inc.label}')">
+            <div class="included-icon-circle">${inc.icon}</div>
+            <div class="setting-title">${inc.label}</div>
+          </div>
+        `).join("");
+      }
+
       showScreen("listDetailScreen");
+    }
+
+    function removeFavoriteMember(cid) {
+      state.listsFeature.favoriteIds = (state.listsFeature.favoriteIds || []).filter((x) => x !== cid);
+      saveState();
+      renderChats();
+      openListDetailScreen("preset_fav");
+      showToast("تمت الإزالة من المفضلة");
+    }
+
+    function toggleMuteFavoritesSwitch() {
+      const el = document.getElementById("muteFavoritesToggle");
+      el.checked = !el.checked;
+      onMuteFavoritesToggleChange(el.checked);
+    }
+
+    function onMuteFavoritesToggleChange(checked) {
+      if (checked) {
+        tempMuteDuration = state.listsFeature.muteDuration || "8h";
+        syncMuteDialogRadios();
+        document.getElementById("muteFavoritesDialogBackdrop").classList.add("open");
+      } else {
+        state.listsFeature.mutedFavorites = false;
+        saveState();
+        updateMuteFavoritesStatusText();
+        showToast("تم إلغاء كتم إشعارات المفضلة");
+      }
+    }
+
+    function selectMuteDuration(key) {
+      tempMuteDuration = key;
+      syncMuteDialogRadios();
+    }
+
+    function syncMuteDialogRadios() {
+      ["8h", "1w", "always"].forEach((k) => {
+        const el = document.getElementById("muteOpt_" + k);
+        if (el) el.classList.toggle("checked", tempMuteDuration === k);
+      });
+    }
+
+    function cancelMuteFavoritesDialog() {
+      document.getElementById("muteFavoritesDialogBackdrop").classList.remove("open");
+      document.getElementById("muteFavoritesToggle").checked = !!state.listsFeature.mutedFavorites;
+    }
+
+    function confirmMuteFavoritesDialog() {
+      state.listsFeature.mutedFavorites = true;
+      state.listsFeature.muteDuration = tempMuteDuration;
+      saveState();
+      document.getElementById("muteFavoritesDialogBackdrop").classList.remove("open");
+      document.getElementById("muteFavoritesToggle").checked = true;
+      updateMuteFavoritesStatusText();
+      const labels = { "8h": "٨ ساعات", "1w": "أسبوع", "always": "دائماً" };
+      showToast(`تم كتم الإشعارات لمدة: ${labels[tempMuteDuration] || "٨ ساعات"}`);
+    }
+
+    function updateMuteFavoritesStatusText() {
+      const labels = { "8h": "٨ ساعات", "1w": "أسبوع", "always": "دائماً" };
+      const el = document.getElementById("muteFavoritesStatusText");
+      if (state.listsFeature.mutedFavorites) {
+        el.textContent = `إشعارات المفضلة مكتومة (${labels[state.listsFeature.muteDuration] || "٨ ساعات"}). يمكنك هنا تعديل المفضلة أو إعادة ترتيب كيفية ظهور عناصرها في علامة تبويب المكالمات.`;
+      } else {
+        el.textContent = 'يمكنك هنا تعديل المفضلة أو إعادة ترتيب كيفية ظهور عناصرها في علامة تبويب المكالمات.';
+      }
+    }
+
+    /* === ADD TO LIST SCREEN (← إضافة إلى القائمة - EXACT VIDEO_2) === */
+    function openAddToListScreen() {
+      tempSelectedFavoriteIds = new Set(state.listsFeature.favoriteIds || []);
+      closePickerSearch();
+      updatePickerSelectedCount();
+      renderPickerContacts();
+      showScreen("addToListScreen");
+    }
+
+    function openPickerSearch() {
+      document.getElementById("addToListNormalHeader").style.display = "none";
+      document.getElementById("addToListSearchHeader").style.display = "flex";
+      const inp = document.getElementById("pickerSearchInput");
+      inp.value = "";
+      inp.focus();
+      renderPickerContacts();
+    }
+
+    function closePickerSearch() {
+      document.getElementById("addToListNormalHeader").style.display = "flex";
+      document.getElementById("addToListSearchHeader").style.display = "none";
+    }
+
+    function clearPickerSearch() {
+      const inp = document.getElementById("pickerSearchInput");
+      if (inp.value.trim()) {
+        inp.value = "";
+        renderPickerContacts();
+      } else {
+        closePickerSearch();
+      }
+    }
+
+    function updatePickerSelectedCount() {
+      const el = document.getElementById("addToListSelectedCount");
+      const n = tempSelectedFavoriteIds.size;
+      el.textContent = n > 0 ? `تم تحديد ${n}` : "";
+    }
+
+    function togglePickerSelection(id) {
+      if (tempSelectedFavoriteIds.has(id)) tempSelectedFavoriteIds.delete(id);
+      else tempSelectedFavoriteIds.add(id);
+      updatePickerSelectedCount();
+      renderPickerContacts();
+    }
+
+    function renderPickerContacts() {
+      const q = (document.getElementById("pickerSearchInput")?.value || "").trim().toLowerCase();
+      const box = document.getElementById("pickerContactsContainer");
+      const filtered = q
+        ? PICKER_CONTACTS.filter((c) => c.name.toLowerCase().includes(q))
+        : PICKER_CONTACTS;
+
+      const frequent = filtered.filter((c) => c.section === "frequent");
+      const recent = filtered.filter((c) => c.section === "recent");
+      const invite = filtered.filter((c) => c.section === "invite");
+
+      function renderRow(c, isInvite = false) {
+        const checked = tempSelectedFavoriteIds.has(c.id);
+        const av = c.badge
+          ? `<div class="avatar-circle" style="width:44px;height:44px;font-size:13px;background:${c.bg};color:${c.fg};">${c.badge}</div>`
+          : `<div class="avatar-circle" style="width:44px;height:44px;font-size:16px;">${c.avatar || c.name[0]}</div>`;
+        return `
+          <div class="picker-contact-row" onclick="${isInvite ? `showToast('تم إرسال دعوة إلى ${c.name}')` : `togglePickerSelection('${c.id}')`}">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+              ${av}
+              <div class="setting-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                ${c.name} ${c.verified ? `<span style="color:#0284c7;font-size:14px;">✔</span>` : ""}
+              </div>
+            </div>
+            ${isInvite
+              ? `<button type="button" class="invite-pill-btn" onclick="event.stopPropagation(); showToast('تم إرسال دعوة إلى ${c.name}')">دعوة</button>`
+              : `<span class="picker-check-circle ${checked ? "selected" : ""}">${checked ? "✓" : ""}</span>`
+            }
+          </div>
+        `;
+      }
+
+      let html = "";
+      if (frequent.length) {
+        html += `<div class="picker-section-title">تتواصل معهم باستمرار</div>` + frequent.map((c) => renderRow(c)).join("");
+      }
+      if (recent.length) {
+        html += `<div class="picker-section-title">الدردشات الحديثة</div>` + recent.map((c) => renderRow(c)).join("");
+      }
+      if (invite.length) {
+        html += `<div class="picker-section-title">دعوة لاستخدام واتساب</div>` + invite.map((c) => renderRow(c, true)).join("");
+      }
+      if (!html) {
+        html = `<div style="text-align:center;color:var(--muted);padding:32px 16px;font-size:14.5px;">لا توجد نتائج مطابقة</div>`;
+      }
+      box.innerHTML = html;
+    }
+
+    function confirmAddContactsToFavorites() {
+      state.listsFeature.favoriteIds = Array.from(tempSelectedFavoriteIds);
+      saveState();
+      renderChats();
+      openListDetailScreen("preset_fav");
+      showToast(`تم حفظ ${state.listsFeature.favoriteIds.length} في المفضلة`);
     }
 
     function promptDeleteFromListDetail() {
