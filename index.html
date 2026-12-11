@@ -1312,6 +1312,125 @@
     .toast.show {
       opacity: 1;
     }
+
+    /* === ADDED MODULAR STYLES FOR VIDEO_1 LISTS SCREEN === */
+    .lists-hero-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 16px 8px;
+    }
+    .lists-badge-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid var(--green-bright);
+      background: var(--green-tint);
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .lists-create-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 16px;
+      background: var(--green-tint);
+      color: var(--green-dark);
+      font-family: var(--font);
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 12px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .lists-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 6px;
+      cursor: pointer;
+    }
+    .lists-item-row:active {
+      background: var(--surface);
+    }
+    .lists-plus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .lists-plus-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      color: #fff;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .plus-promo-sheet {
+      background: linear-gradient(165deg, #f3ecff 0%, #ffffff 45%, #e6f6ec 100%);
+    }
+    body.dark .plus-promo-sheet {
+      background: linear-gradient(165deg, #1d1830 0%, #111b21 50%, #0e261b 100%);
+    }
+    .plus-promo-cta {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 999px;
+      background: var(--green-bright);
+      color: #072414;
+      font-family: var(--font);
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .confirm-dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.52);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .confirm-dialog-backdrop.open {
+      display: flex;
+    }
+    .confirm-dialog-box {
+      width: 100%;
+      background: var(--bg);
+      border-radius: 22px;
+      padding: 22px 20px 18px;
+      box-shadow: var(--shadow);
+    }
+    .focus-bottom-cta {
+      position: sticky;
+      bottom: 0;
+      background: var(--bg);
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
@@ -1527,7 +1646,7 @@
           </div>
         </div>
 
-        <div class="setting-row" onclick="showToast('القوائم: إدارة الأشخاص والمجموعات')">
+        <div class="setting-row" onclick="openListsScreen()">
           <div class="setting-left">
             <div class="setting-icon">📋</div>
             <div>
@@ -1551,7 +1670,7 @@
       <div class="scroll-area" id="settingsSearchResults" style="display:none;padding:10px 16px;"></div>
     </div>
 
-    <!-- ACCOUNT SCREEN (Matches video_1) -->
+    <!-- ACCOUNT SCREEN -->
     <div id="accountScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
@@ -1654,7 +1773,7 @@
       </div>
     </div>
 
-    <!-- PASSKEYS SCREEN (Matches video_1) -->
+    <!-- PASSKEYS SCREEN -->
     <div id="passkeysScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
@@ -1688,7 +1807,7 @@
       </div>
     </div>
 
-    <!-- CREATE PASSWORD SCREEN (Matches video_1) -->
+    <!-- CREATE PASSWORD SCREEN -->
     <div id="createPasswordScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
@@ -1722,7 +1841,7 @@
       </div>
     </div>
 
-    <!-- ACCOUNT EMAIL SCREEN (Matches video_1) -->
+    <!-- ACCOUNT EMAIL SCREEN -->
     <div id="accountEmailScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
@@ -1750,7 +1869,7 @@
       </div>
     </div>
 
-    <!-- SECURITY NOTIFICATIONS SCREEN (Matches video_1) -->
+    <!-- SECURITY NOTIFICATIONS SCREEN -->
     <div id="securityNotificationsScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
@@ -1794,7 +1913,7 @@
       </div>
     </div>
 
-    <!-- TWO STEP VERIFICATION SCREEN (Matches video_1) -->
+    <!-- TWO STEP VERIFICATION SCREEN -->
     <div id="twoStepScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
@@ -1834,7 +1953,7 @@
       </div>
     </div>
 
-    <!-- TRUSTED DEVICES SCREEN (Matches video_1) -->
+    <!-- TRUSTED DEVICES SCREEN -->
     <div id="trustedDevicesScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
@@ -1853,7 +1972,7 @@
       </div>
     </div>
 
-    <!-- RESERVE USERNAME SCREEN (Matches video_1) -->
+    <!-- RESERVE USERNAME SCREEN -->
     <div id="accountUsernameScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
@@ -1897,7 +2016,7 @@
       </div>
     </div>
 
-    <!-- CHANGE NUMBER SCREEN (Matches video_1) -->
+    <!-- CHANGE NUMBER SCREEN -->
     <div id="changeNumberScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
@@ -1927,7 +2046,7 @@
       </div>
     </div>
 
-    <!-- AD PREFERENCES SCREEN (Matches video_1) -->
+    <!-- AD PREFERENCES SCREEN -->
     <div id="adPreferencesScreen" class="screen">
       <div class="sub-header">
         <div class="sub-header-right">
@@ -1964,7 +2083,7 @@
       </div>
     </div>
 
-    <!-- ADVERTISERS VISITED SCREEN (Matches video_1) -->
+    <!-- ADVERTISERS VISITED SCREEN -->
     <div id="advertisersVisitedScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
@@ -1985,7 +2104,7 @@
       </div>
     </div>
 
-    <!-- ACCOUNT INFO REQUEST SCREEN (Matches video_1) -->
+    <!-- ACCOUNT INFO REQUEST SCREEN -->
     <div id="accountInfoRequestScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
@@ -2099,7 +2218,7 @@
       </div>
     </div>
 
-    <!-- ACCOUNT INFO HELP ARTICLE SCREEN (Matches video_1) -->
+    <!-- ACCOUNT INFO HELP ARTICLE SCREEN -->
     <div id="accountInfoHelpScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
@@ -2547,7 +2666,223 @@
       </div>
     </div>
 
-    <!-- ACCOUNT SWITCHER SHEET (Matches video_1) -->
+    <!-- === ADDED MODULAR SCREENS FOR VIDEO_1 LISTS FEATURE === -->
+
+    <!-- LISTS SCREEN (القوائم) -->
+    <div id="listsScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openSettingsScreen()">→</button>
+          <div class="sub-title">القوائم</div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" title="تعديل القوائم" onclick="openEditListsScreen()">✎</button>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:6px 16px 32px;">
+        <div class="lists-hero-badges">
+          <div class="lists-badge-circle">+</div>
+          <div class="lists-badge-circle">💼</div>
+          <div class="lists-badge-circle">💚</div>
+        </div>
+
+        <div style="text-align:center;font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:6px;">
+          أي قائمة تنشئها تتحول إلى فلتر في أعلى علامة تبويب الدردشات لديك.
+        </div>
+
+        <button class="lists-create-btn" onclick="openNewListScreen()">
+          <span>+</span>
+          <span>إنشاء قائمة مخصصة</span>
+        </button>
+
+        <div class="section-group-title" style="padding:6px 4px;">قوائمك</div>
+        <div id="activeListsContainer"></div>
+
+        <div id="availablePresetsSection" style="display:none;margin-top:16px;">
+          <div class="section-divider" style="margin-bottom:10px;"></div>
+          <div class="section-group-title" style="padding:6px 4px;">التعيينات المسبقة المتوفرة</div>
+          <div style="font-size:13px;color:var(--muted);padding:0 4px 8px;line-height:1.5;">
+            إذا أزلت قائمة تم تعيينها مسبقاً، مثل قائمة "غير مقروءة" أو "المجموعات"، فستصير متوفرة هنا.
+          </div>
+          <div id="availablePresetsContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEW LIST SCREEN (قائمة جديدة) -->
+    <div id="newListScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openListsScreen()">✕</button>
+          <div class="sub-title">قائمة جديدة</div>
+        </div>
+        <div class="top-actions">
+          <button id="saveNewListHeaderBtn" class="icon-btn" style="color:var(--green);font-weight:700;" onclick="saveCustomList()" title="حفظ">✓</button>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 16px 32px;">
+        <div class="wa-field-box" style="display:flex;align-items:center;gap:10px;">
+          <button type="button" class="icon-btn" style="width:30px;height:30px;font-size:18px;" onclick="insertListEmoji()">☺</button>
+          <input id="newListNameInput" class="wa-field-input" type="text" placeholder="مثال: العمل، الأصدقاء" oninput="onNewListInput()" />
+        </div>
+
+        <div style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:14px;">
+          أي قائمة تنشئها تصير فلتر في أعلى علامة تبويب الدردشات لديك.
+        </div>
+
+        <div class="lists-plus-badge" onclick="openPlusPromoSheet('lists')">
+          <span class="lists-plus-dot">+</span>
+          <span>Whatsapp Plus</span>
+        </div>
+
+        <div class="setting-row" style="padding:12px 4px;" onclick="openFocusScheduleScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">🔔</div>
+            <div>
+              <div class="setting-title">الجدول الزمني لوضع التركيز</div>
+              <div class="setting-sub" id="newListFocusSub"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:12px 4px;" onclick="openPlusPromoSheet('theme')">
+          <div class="setting-left">
+            <div class="setting-icon">🎨</div>
+            <div>
+              <div class="setting-title">السمة</div>
+              <div class="setting-sub" id="newListThemeSub"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:12px 4px;" onclick="openPlusPromoSheet('ringtone')">
+          <div class="setting-left">
+            <div class="setting-icon">🔔</div>
+            <div>
+              <div class="setting-title">نغمة الرنين</div>
+              <div class="setting-sub" id="newListRingtoneSub">افتراضي</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:12px 4px;" onclick="openPlusPromoSheet('notif')">
+          <div class="setting-left">
+            <div class="setting-icon">🔔</div>
+            <div>
+              <div class="setting-title">نغمة الإشعارات</div>
+              <div class="setting-sub" id="newListNotifSub">افتراضي</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px;">
+          اشترك في Whatsapp Plus لتخصيص قوائمك، وتثبيت دردشات إضافية، وغير ذلك المزيد.
+          <span style="color:var(--green-dark);font-weight:700;cursor:pointer;" onclick="openPlusPromoSheet('explore')">استكشاف المزايا</span>
+        </div>
+
+        <button id="addPeopleOrGroupsBtn" class="primary-pill-btn" style="margin-top:26px;" disabled onclick="addPeopleToNewList()">إضافة أشخاص أو مجموعات</button>
+      </div>
+    </div>
+
+    <!-- EDIT LISTS SCREEN (تعديل القوائم) -->
+    <div id="editListsScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openListsScreen()">✕</button>
+          <div class="sub-title">تعديل القوائم</div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" style="color:var(--green);font-weight:700;" onclick="openListsScreen()" title="تم">✓</button>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:10px 16px 32px;">
+        <div style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:12px;">
+          يمكنك هنا تعديل القوائم والغائها أو إعادة ترتيب كمية ظهورها في علامة تبويب "الدردشات".
+        </div>
+
+        <div class="section-group-title" style="padding:6px 2px;">قوائمك</div>
+        <div id="editActiveListsContainer"></div>
+
+        <div id="editPresetsSection" style="display:none;margin-top:16px;">
+          <div class="section-divider" style="margin-bottom:10px;"></div>
+          <div class="section-group-title" style="padding:6px 2px;">التعيينات المسبقة المتوفرة</div>
+          <div style="font-size:13px;color:var(--muted);padding:0 2px 8px;line-height:1.5;">
+            إذا أزلت قائمة تم تعيينها مسبقاً، مثل قائمة "غير مقروءة" أو "المجموعات"، فستصير متوفرة هنا.
+          </div>
+          <div id="editAvailablePresetsContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOCUS SCHEDULE SCREEN (الجدول الزمني لوضع التركيز) -->
+    <div id="focusScheduleScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="showScreen('newListScreen')">→</button>
+          <div class="sub-title">الجدول الزمني لوضع التركيز</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 24px;">
+        <div class="setting-row" style="padding:10px 2px;" onclick="toggleFocusScheduleSwitch()">
+          <div class="setting-title">تشغيل الجدول الزمني</div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="focusScheduleToggle" type="checkbox" onchange="onFocusScheduleToggle(this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="section-group-title" style="padding:14px 2px 6px;">الأوقات المسموح بها</div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="editFocusScheduleSlot()">
+          <div class="setting-left">
+            <div class="setting-icon">🕒</div>
+            <div class="setting-title" id="focusScheduleTimeRange">الاثنين–الجمعة، ٩ ص - ٥م</div>
+          </div>
+          <span style="color:var(--muted);">✎</span>
+        </div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="addFocusScheduleSlot()">
+          <div class="setting-left">
+            <div class="setting-icon" style="font-size:20px;font-weight:700;">+</div>
+            <div class="setting-title">إضافة أوقات</div>
+          </div>
+        </div>
+
+        <div class="section-group-title" style="padding:14px 2px 6px;">خارج الأوقات المسموح بها</div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="toggleFocusOptionRow('muteOutsideFocus')">
+          <div class="setting-title">كتم صوت هذه الدردشات</div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="muteOutsideFocus" type="checkbox" checked onchange="onFocusOptionChange('muteOutsideFocus', this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="toggleFocusOptionRow('hideOutsideFocus')">
+          <div class="setting-title">إخفاء هذه الدردشات</div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="hideOutsideFocus" type="checkbox" onchange="onFocusOptionChange('hideOutsideFocus', this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="focus-bottom-cta">
+        <div style="text-align:center;font-size:13px;color:var(--muted);margin-bottom:10px;">
+          عيّن جداول زمنية للتركيز من خلال Whatsapp Plus.
+        </div>
+        <button class="plus-promo-cta" onclick="openPlusPromoSheet('focus')">
+          <span>✚</span>
+          <span>الحصول على Whatsapp Plus</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ACCOUNT SWITCHER SHEET -->
     <div id="accountSwitcherBackdrop" class="sheet-backdrop" onclick="closeSheets()">
       <div class="bottom-sheet" onclick="event.stopPropagation()">
         <div style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">
@@ -2584,7 +2919,7 @@
       </div>
     </div>
 
-    <!-- PASSKEY PROMPT SHEET (Matches video_1) -->
+    <!-- PASSKEY PROMPT SHEET -->
     <div id="passkeyPromptBackdrop" class="sheet-backdrop" onclick="closeSheets()">
       <div class="bottom-sheet" onclick="event.stopPropagation()">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
@@ -2646,6 +2981,52 @@
         <button class="primary-pill-btn" onclick="closeSheets()">تم</button>
       </div>
     </div>
+
+    <!-- === ADDED MODULAR SHEET & DIALOG FOR VIDEO_1 PLUS PROMO & DELETE CONFIRM === -->
+
+    <!-- WHATSAPP PLUS PROMO SHEET -->
+    <div id="plusPromoBackdrop" class="sheet-backdrop" onclick="closeSheets()">
+      <div class="bottom-sheet plus-promo-sheet" onclick="event.stopPropagation()">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <button class="icon-btn" onclick="closeSheets()">✕</button>
+          <div style="width:38px;"></div>
+        </div>
+
+        <div style="text-align:center;margin-bottom:14px;">
+          <div style="width:66px;height:66px;margin:0 auto 10px;border-radius:18px;background:var(--green-tint);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;">☎+</div>
+          <div style="font-size:21px;font-weight:700;line-height:1.35;">جرّب Whatsapp Plus</div>
+          <div style="font-size:15.5px;font-weight:600;color:var(--muted);margin-top:2px;">مجاناً لمدة شهر واحد</div>
+          <div style="font-size:13.5px;color:var(--muted);margin-top:4px;">طرق أكثر لجعل واتساب يناسبك تماماً</div>
+        </div>
+
+        <div id="plusPromoFeaturesBox" style="background:rgba(255,255,255,0.72);border-radius:16px;padding:10px 14px;margin-bottom:14px;">
+          <div class="meta-feature-item"><span>🎨</span><span>تغيير سمة تطبيقك</span></div>
+          <div class="meta-feature-item"><span>🔔</span><span>الحصول على نغمات رنين حصرية</span></div>
+          <div class="meta-feature-item"><span>📌</span><span>تثبيت دردشات إضافية</span></div>
+          <div class="meta-feature-item"><span>☺</span><span>اختيار انفعالاتك الافتراضية</span></div>
+          <div class="meta-feature-item"><span>⏰</span><span>تعيين الجداول الزمنية للتركيز</span></div>
+        </div>
+
+        <div style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-bottom:12px;">
+          بالمتابعة، فإنك توافق على شروط الخدمة وسياسة الخصوصية من Meta. يُجدد اشتراك Meta هذا حتى يُلغى. تعرف على المزيد
+        </div>
+
+        <button class="plus-promo-cta" onclick="activatePlusTrialFromSheet()">تجربة مقابل 0,00 US$</button>
+        <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px;">يمكنك الإلغاء في أي وقت.</div>
+      </div>
+    </div>
+
+    <!-- CONFIRM DELETE LIST DIALOG -->
+    <div id="confirmDeleteListBackdrop" class="confirm-dialog-backdrop" onclick="closeDeleteListDialog()">
+      <div class="confirm-dialog-box" onclick="event.stopPropagation()">
+        <div id="confirmDeleteListTitle" style="font-size:19px;font-weight:700;margin-bottom:10px;">هل تريد حذف القائمة؟</div>
+        <div id="confirmDeleteListBody" style="font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px;"></div>
+        <div style="display:flex;align-items:center;justify-content:flex-end;gap:22px;">
+          <button type="button" style="border:none;background:transparent;color:var(--green-dark);font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;" onclick="closeDeleteListDialog()">إلغاء</button>
+          <button type="button" style="border:none;background:transparent;color:var(--danger);font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;" onclick="confirmDeleteListAction()">حذف</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -2684,6 +3065,10 @@
       { title: "Meta One", section: "الاشتراكات", action: "openMetaOneWithLoader()" },
       { title: "الأجهزة المرتبطة", section: "الأجهزة المرتبطة", action: "openLinkedDevicesScreen()" },
       { title: "التقويمات المرتبطة", section: "الأجهزة المرتبطة", action: "openLinkedCalendarsScreen()" },
+      { title: "القوائم", section: "الإعدادات", action: "openListsScreen()" },
+      { title: "إنشاء قائمة مخصصة", section: "القوائم", action: "openNewListScreen()" },
+      { title: "تعديل القوائم", section: "القوائم", action: "openEditListsScreen()" },
+      { title: "الجدول الزمني لوضع التركيز", section: "القوائم", action: "openFocusScheduleScreen()" },
       { title: "حول", section: "الملف الشخصي", action: "openAboutScreen()" },
       { title: "روابط", section: "الملف الشخصي", action: "openLinksScreen()" }
     ];
@@ -2814,12 +3199,29 @@
       calls: [
         { id: "c1", name: "ahmed", meta: "مكالمة صوتية • اليوم، ٦:٠٩ م" },
         { id: "c2", name: "ام نداء", meta: "مكالمة فيديو • أمس، ٨:١٥ م" }
-      ]
+      ],
+      listsFeature: {
+        items: [
+          { id: "preset_unread", name: "غير مقروءة", subtitle: "تعيين مسبق", isPreset: true, custom: false },
+          { id: "preset_fav", name: "المفضلة", subtitle: "إضافة أشخاص أو مجموعات", isPreset: true, custom: false },
+          { id: "preset_groups", name: "المجموعات", subtitle: "تعيين مسبق", isPreset: true, custom: false },
+          { id: "preset_people", name: "الأشخاص", subtitle: "تعيين مسبق", isPreset: true, custom: false },
+          { id: "preset_communities", name: "المجتمعات", subtitle: "تعيين مسبق", isPreset: true, custom: false }
+        ],
+        focusSchedule: {
+          enabled: false,
+          timeRange: "الاثنين–الجمعة، ٩ ص - ٥م",
+          muteOutside: true,
+          hideOutside: false
+        },
+        plusTrialActive: false
+      }
     };
 
     let state = loadState();
     let subsLoaderTimer = null;
     let passwordModeContext = "password";
+    let pendingDeleteListId = null;
 
     function loadState() {
       try {
@@ -2844,6 +3246,17 @@
             ...structuredClone(defaultState.profile),
             ...(p.profile || {}),
             links: { ...structuredClone(defaultState.profile.links), ...((p.profile && p.profile.links) || {}) }
+          },
+          listsFeature: {
+            ...structuredClone(defaultState.listsFeature),
+            ...(p.listsFeature || {}),
+            items: Array.isArray(p.listsFeature?.items)
+              ? p.listsFeature.items
+              : structuredClone(defaultState.listsFeature.items),
+            focusSchedule: {
+              ...structuredClone(defaultState.listsFeature.focusSchedule),
+              ...((p.listsFeature && p.listsFeature.focusSchedule) || {})
+            }
           }
         };
       } catch {
@@ -3661,6 +4074,7 @@
       document.getElementById("audienceSheetBackdrop").classList.remove("open");
       document.getElementById("accountSwitcherBackdrop").classList.remove("open");
       document.getElementById("passkeyPromptBackdrop").classList.remove("open");
+      document.getElementById("plusPromoBackdrop").classList.remove("open");
     }
 
     function openLinksScreen() {
@@ -3742,6 +4156,282 @@
           <span>📞</span>
         </div>
       `).join("");
+    }
+
+    /* === ADDED MODULAR JS FOR VIDEO_1 LISTS, FOCUS SCHEDULE, PLUS PROMO & EDIT/DELETE === */
+    const DEFAULT_PRESET_LISTS = [
+      { id: "preset_unread", name: "غير مقروءة", subtitle: "تعيين مسبق", isPreset: true, custom: false },
+      { id: "preset_fav", name: "المفضلة", subtitle: "إضافة أشخاص أو مجموعات", isPreset: true, custom: false },
+      { id: "preset_groups", name: "المجموعات", subtitle: "تعيين مسبق", isPreset: true, custom: false },
+      { id: "preset_people", name: "الأشخاص", subtitle: "تعيين مسبق", isPreset: true, custom: false },
+      { id: "preset_communities", name: "المجتمعات", subtitle: "تعيين مسبق", isPreset: true, custom: false }
+    ];
+
+    function getMissingPresetLists() {
+      const currentIds = new Set((state.listsFeature.items || []).map((x) => x.id));
+      return DEFAULT_PRESET_LISTS.filter((p) => !currentIds.has(p.id));
+    }
+
+    function renderListsScreen() {
+      const activeBox = document.getElementById("activeListsContainer");
+      const items = state.listsFeature.items || [];
+      activeBox.innerHTML = items.map((item) => `
+        <div class="lists-item-row" onclick="showToast('فلتر القائمة: ${item.name}')">
+          <div>
+            <div class="setting-title">${item.name}</div>
+            <div class="setting-sub">${item.subtitle || (item.custom ? "قائمة مخصصة" : "تعيين مسبق")}</div>
+          </div>
+          <span style="color:var(--muted);font-size:18px;">‹</span>
+        </div>
+      `).join("");
+
+      const missing = getMissingPresetLists();
+      const presetsSec = document.getElementById("availablePresetsSection");
+      const presetsBox = document.getElementById("availablePresetsContainer");
+      if (missing.length > 0) {
+        presetsSec.style.display = "block";
+        presetsBox.innerHTML = missing.map((p) => `
+          <div class="lists-item-row" onclick="restorePresetList('${p.id}')">
+            <div>
+              <div class="setting-title">${p.name}</div>
+              <div class="setting-sub">${p.subtitle}</div>
+            </div>
+            <span style="color:var(--green-dark);font-weight:700;font-size:14px;">+ إضافة</span>
+          </div>
+        `).join("");
+      } else {
+        presetsSec.style.display = "none";
+        presetsBox.innerHTML = "";
+      }
+    }
+
+    function openListsScreen() {
+      renderListsScreen();
+      showScreen("listsScreen");
+    }
+
+    function restorePresetList(presetId) {
+      const preset = DEFAULT_PRESET_LISTS.find((p) => p.id === presetId);
+      if (!preset) return;
+      state.listsFeature.items.push({ ...preset });
+      saveState();
+      renderListsScreen();
+      showToast(`تمت إضافة "${preset.name}" إلى قوائمك`);
+    }
+
+    function openNewListScreen() {
+      document.getElementById("newListNameInput").value = "";
+      updateNewListSubtexts();
+      onNewListInput();
+      showScreen("newListScreen");
+    }
+
+    function insertListEmoji() {
+      const inp = document.getElementById("newListNameInput");
+      inp.value = (inp.value || "") + " ⭐";
+      onNewListInput();
+      inp.focus();
+    }
+
+    function onNewListInput() {
+      const val = (document.getElementById("newListNameInput").value || "").trim();
+      document.getElementById("addPeopleOrGroupsBtn").disabled = val.length === 0;
+    }
+
+    function updateNewListSubtexts() {
+      const fs = state.listsFeature.focusSchedule;
+      document.getElementById("newListFocusSub").textContent = fs.enabled ? fs.timeRange : "";
+      document.getElementById("newListThemeSub").textContent = state.listsFeature.plusTrialActive ? "سمة مخصصة" : "";
+      document.getElementById("newListRingtoneSub").textContent = "افتراضي";
+      document.getElementById("newListNotifSub").textContent = "افتراضي";
+    }
+
+    function saveCustomList() {
+      const val = (document.getElementById("newListNameInput").value || "").trim();
+      if (!val) {
+        showToast("اكتب اسم القائمة أولاً");
+        return;
+      }
+      state.listsFeature.items.unshift({
+        id: "custom_" + Date.now(),
+        name: val,
+        subtitle: "قائمة مخصصة",
+        isPreset: false,
+        custom: true
+      });
+      saveState();
+      openListsScreen();
+      showToast(`تم إنشاء القائمة "${val}"`);
+    }
+
+    function addPeopleToNewList() {
+      const val = (document.getElementById("newListNameInput").value || "").trim();
+      if (!val) return;
+      state.listsFeature.items.unshift({
+        id: "custom_" + Date.now(),
+        name: val,
+        subtitle: "أشخاص ومجموعات مخصصة",
+        isPreset: false,
+        custom: true
+      });
+      saveState();
+      openListsScreen();
+      showToast(`تم حفظ "${val}" وإضافة الأشخاص والمجموعات`);
+    }
+
+    function openPlusPromoSheet(contextKey) {
+      const box = document.getElementById("plusPromoFeaturesBox");
+      if (contextKey === "focus") {
+        box.innerHTML = `
+          <div class="meta-feature-item"><span>⏰</span><span>تعيين الجداول الزمنية للتركيز</span></div>
+          <div class="meta-feature-item"><span>✉</span><span>إرسال ملصقات حصرية</span></div>
+          <div class="meta-feature-item"><span>🧩</span><span>اختيار أيقونة تطبيق مخصصة</span></div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="meta-feature-item"><span>🎨</span><span>تغيير سمة تطبيقك</span></div>
+          <div class="meta-feature-item"><span>🔔</span><span>الحصول على نغمات رنين حصرية</span></div>
+          <div class="meta-feature-item"><span>📌</span><span>تثبيت دردشات إضافية</span></div>
+          <div class="meta-feature-item"><span>☺</span><span>اختيار انفعالاتك الافتراضية</span></div>
+          <div class="meta-feature-item"><span>⏰</span><span>تعيين الجداول الزمنية للتركيز</span></div>
+        `;
+      }
+      document.getElementById("plusPromoBackdrop").classList.add("open");
+    }
+
+    function activatePlusTrialFromSheet() {
+      state.listsFeature.plusTrialActive = true;
+      saveState();
+      closeSheets();
+      updateNewListSubtexts();
+      showToast("تم تفعيل تجربة Whatsapp Plus المجانية لمدة شهر");
+    }
+
+    function openEditListsScreen() {
+      renderEditListsScreen();
+      showScreen("editListsScreen");
+    }
+
+    function renderEditListsScreen() {
+      const box = document.getElementById("editActiveListsContainer");
+      const items = state.listsFeature.items || [];
+      box.innerHTML = items.map((item) => `
+        <div class="lists-item-row" style="cursor:default;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span style="color:var(--muted);font-size:18px;cursor:grab;">=</span>
+            <div>
+              <div class="setting-title">${item.name}</div>
+              <div class="setting-sub">${item.subtitle || (item.custom ? "قائمة مخصصة" : "تعيين مسبق")}</div>
+            </div>
+          </div>
+          <button type="button" class="icon-btn" style="color:var(--muted);" title="حذف ${item.name}" onclick="promptDeleteList('${item.id}')">🗑</button>
+        </div>
+      `).join("");
+
+      const missing = getMissingPresetLists();
+      const presetsSec = document.getElementById("editPresetsSection");
+      const presetsBox = document.getElementById("editAvailablePresetsContainer");
+      if (missing.length > 0) {
+        presetsSec.style.display = "block";
+        presetsBox.innerHTML = missing.map((p) => `
+          <div class="lists-item-row" onclick="restorePresetList('${p.id}'); renderEditListsScreen();">
+            <div>
+              <div class="setting-title">${p.name}</div>
+              <div class="setting-sub">${p.subtitle}</div>
+            </div>
+            <span style="color:var(--green-dark);font-weight:700;font-size:14px;">+ استعادة</span>
+          </div>
+        `).join("");
+      } else {
+        presetsSec.style.display = "none";
+        presetsBox.innerHTML = "";
+      }
+    }
+
+    function promptDeleteList(id) {
+      const item = (state.listsFeature.items || []).find((x) => x.id === id);
+      if (!item) return;
+      pendingDeleteListId = id;
+      document.getElementById("confirmDeleteListTitle").textContent = `هل تريد حذف ${item.name}؟`;
+      document.getElementById("confirmDeleteListBody").textContent = item.isPreset
+        ? `سيؤدي حذف هذه القائمة مسبقة التعيين إلى إخفائها عن العرض. ولن يتم حذف دردشاتك مع الأفراد والمجموعات. لإضافة هذه القائمة مرة أخرى، انتقل إلى "القوائم" من الإعدادات.`
+        : `سيؤدي حذف هذه القائمة المخصصة إلى إزالتها من فلاتر الدردشات ولن يتم حذف أي دردشات.`;
+      document.getElementById("confirmDeleteListBackdrop").classList.add("open");
+    }
+
+    function closeDeleteListDialog() {
+      pendingDeleteListId = null;
+      document.getElementById("confirmDeleteListBackdrop").classList.remove("open");
+    }
+
+    function confirmDeleteListAction() {
+      if (!pendingDeleteListId) return;
+      state.listsFeature.items = (state.listsFeature.items || []).filter((x) => x.id !== pendingDeleteListId);
+      saveState();
+      closeDeleteListDialog();
+      renderEditListsScreen();
+      renderListsScreen();
+      showToast("تم حذف القائمة");
+    }
+
+    function openFocusScheduleScreen() {
+      const fs = state.listsFeature.focusSchedule;
+      document.getElementById("focusScheduleToggle").checked = !!fs.enabled;
+      document.getElementById("focusScheduleTimeRange").textContent = fs.timeRange || "الاثنين–الجمعة، ٩ ص - ٥م";
+      document.getElementById("muteOutsideFocus").checked = !!fs.muteOutside;
+      document.getElementById("hideOutsideFocus").checked = !!fs.hideOutside;
+      showScreen("focusScheduleScreen");
+    }
+
+    function toggleFocusScheduleSwitch() {
+      const el = document.getElementById("focusScheduleToggle");
+      el.checked = !el.checked;
+      onFocusScheduleToggle(el.checked);
+    }
+
+    function onFocusScheduleToggle(checked) {
+      state.listsFeature.focusSchedule.enabled = !!checked;
+      saveState();
+      updateNewListSubtexts();
+      showToast(checked ? "تم تشغيل الجدول الزمني لوضع التركيز" : "تم إيقاف الجدول الزمني لوضع التركيز");
+    }
+
+    function editFocusScheduleSlot() {
+      const cur = state.listsFeature.focusSchedule.timeRange || "الاثنين–الجمعة، ٩ ص - ٥م";
+      const next = prompt("عدل الأوقات المسموح بها لوضع التركيز:", cur);
+      if (next && next.trim()) {
+        state.listsFeature.focusSchedule.timeRange = next.trim();
+        document.getElementById("focusScheduleTimeRange").textContent = next.trim();
+        saveState();
+        updateNewListSubtexts();
+        showToast("تم تحديث الأوقات المسموح بها");
+      }
+    }
+
+    function addFocusScheduleSlot() {
+      const extra = prompt("أضف فترة زمنية إضافية (مثال: السبت، ١٠ ص - ٢ م):", "السبت، ١٠ ص - ٢ م");
+      if (extra && extra.trim()) {
+        const cur = state.listsFeature.focusSchedule.timeRange;
+        const combined = `${cur} • ${extra.trim()}`;
+        state.listsFeature.focusSchedule.timeRange = combined;
+        document.getElementById("focusScheduleTimeRange").textContent = combined;
+        saveState();
+        updateNewListSubtexts();
+        showToast("تمت إضافة فترة زمنية جديدة");
+      }
+    }
+
+    function toggleFocusOptionRow(key) {
+      const el = document.getElementById(key);
+      if (!el) return;
+      el.checked = !el.checked;
+      onFocusOptionChange(key, el.checked);
+    }
+
+    function onFocusOptionChange(key, checked) {
+      state.listsFeature.focusSchedule[key] = !!checked;
+      saveState();
+      showToast(checked ? "تم التفعيل" : "تم الإيقاف");
     }
 
     syncProfileUI();
