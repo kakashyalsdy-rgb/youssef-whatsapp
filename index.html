@@ -826,7 +826,6 @@
       font-weight: 600;
     }
 
-    /* Linked Devices styles */
     .linked-hero-art {
       display: flex;
       align-items: center;
@@ -931,7 +930,6 @@
       padding: 6px;
     }
 
-    /* Subscriptions & Meta One styles */
     .subs-gradient-bg {
       background: linear-gradient(155deg, #f3ecff 0%, #ffffff 42%, #e8f5ff 100%);
     }
@@ -1330,7 +1328,6 @@
       opacity: 1;
     }
 
-    /* === LISTS, DETAIL & EDIT STYLES === */
     .lists-hero-badges {
       display: flex;
       align-items: center;
@@ -1473,7 +1470,6 @@
       color: var(--text);
     }
 
-    /* === FAVORITES ADD / MUTE / PICKER STYLES === */
     .add-green-circle {
       width: 44px;
       height: 44px;
@@ -1600,7 +1596,6 @@
       z-index: 25;
     }
 
-    /* === IN-APP BROWSER & HELP ARTICLE STYLES === */
     .browser-url-bar {
       display: flex;
       align-items: center;
@@ -1673,12 +1668,7 @@
             <div>يجب إفراغ مساحة تخزين لمتابعة استخدام واتساب. <button type="button" class="inline-link-btn" style="color:inherit;text-decoration:underline;" onclick="openHelpArticle('storage')">إفراغ مساحة التخزين</button></div>
           </div>
 
-          <div id="filterChips" class="filter-chips">
-            <button class="chip active" data-filter="all" onclick="setFilter('all', this)">الكل</button>
-            <button class="chip" data-filter="unread" onclick="setFilter('unread', this)">غير مقروءة ٢</button>
-            <button class="chip" data-filter="fav" onclick="setFilter('fav', this)">المفضلة</button>
-            <button class="chip" data-filter="groups" onclick="setFilter('groups', this)">المجموعات</button>
-          </div>
+          <div id="filterChips" class="filter-chips"></div>
 
           <div id="chatsList"></div>
         </div>
@@ -2229,7 +2219,7 @@
         </div>
 
         <div style="font-size:14.5px;line-height:1.65;margin-bottom:14px;">
-          يؤدي تغيير رقم هاتفك إلى نقل معلومات حسابك والمجموعات والإعدادات إلى الرقم الجديد، وسلحذف.
+          يؤدي تغيير رقم هاتفك إلى نقل معلومات حسابك والمجموعات والإعدادات إلى الرقم الجديد.
         </div>
         <div style="font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:14px;">
           قبل المتابعة، تأكد من إمكانية استلامك رسائل SMS أو مكالمات على رقمك الجديد.
@@ -2402,7 +2392,7 @@
           <div>
             <div class="setting-title">السماح بتقارير المعالجة المراعية للخصوصية</div>
             <div class="setting-sub" style="line-height:1.5;margin-top:4px;">
-              يمكنك إنشاء تقارير على الجهاز عن الطلبات التي إرسالها لجهاز المعالجة المراعية للخصوصية.
+              يمكنك إنشاء تقارير على الجهاز عن الطلبات التي يتم إرسالها لجهاز المعالجة المراعية للخصوصية.
               <button type="button" class="inline-link-btn" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</button>
             </div>
           </div>
@@ -2917,9 +2907,7 @@
       </div>
     </div>
 
-    <!-- === LISTS SCREENS === -->
-
-    <!-- LISTS SCREEN (القوائم) -->
+    <!-- LISTS SCREEN -->
     <div id="listsScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
@@ -3127,7 +3115,7 @@
 
       <div class="scroll-area" style="padding:10px 14px 32px;">
         <div style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:12px;">
-          يمكنك هنا تعديل القوائم والغائها أو إعادة ترتيب كمية ظهورها في علامة تبويب "الدردشات".
+          يمكنك هنا تعديل القوائم وحذفها أو إعادة ترتيب ظهورها في علامة تبويب "الدردشات".
         </div>
 
         <div class="section-group-title" style="padding:6px 2px;">قوائمك</div>
@@ -3261,7 +3249,7 @@
           هل تريد إنشاء مفتاح مرور لتسجيل الدخول إلى "واتساب"؟
         </div>
         <div style="font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:14px;">
-          سيتم حفظ مفتاح المرور هذا في "مدير كلمات المرور في Google" ضمن الحساب <span id="passkeyGoogleAccount">kakashyalsdy@gmail.com</span>. يمكنك استخدامه على الأجهزة الأخرى، وسيتم استخدام قفل الشاشة لتشعير بياناتك.
+          سيتم حفظ مفتاح المرور هذا في "مدير كلمات المرور في Google" ضمن الحساب <span id="passkeyGoogleAccount">kakashyalsdy@gmail.com</span>. يمكنك استخدامه على الأجهزة الأخرى، وسيتم استخدام قفل الشاشة لحماية بياناتك.
         </div>
 
         <div style="padding:12px;border-radius:14px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
@@ -3388,7 +3376,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "whatsapp_match_video1_v1";
+    const STORAGE_KEY = "whatsapp_match_video1_v2";
 
     const HELP_ARTICLES = {
       email: {
@@ -3673,7 +3661,6 @@
           ]
         },
         {
-          id: 1,
           id: "amal",
           name: "أمل",
           time: "أمس",
@@ -3789,7 +3776,6 @@
       document.getElementById(id).classList.add("active");
     }
 
-    /* === HELP ARTICLE & IN-APP BROWSER === */
     function openHelpArticle(topicKey) {
       const cur = getCurrentActiveScreenId();
       if (cur !== "helpArticleScreen") helpReturnScreenId = cur;
@@ -4282,11 +4268,43 @@
       saveState();
     }
 
-    function setFilter(f, btn) {
+    function setFilter(f) {
       state.filter = f;
-      document.querySelectorAll("#filterChips .chip").forEach((c) => c.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+      saveState();
+      renderFilterChips();
       renderChats();
+    }
+
+    function renderFilterChips() {
+      const box = document.getElementById("filterChips");
+      if (!box) return;
+      const unreadCount = state.chats.reduce((acc, c) => acc + (c.unread || 0), 0);
+      const listIds = new Set((state.listsFeature.items || []).map((x) => x.id));
+
+      const chips = [{ key: "all", label: "الكل" }];
+      if (listIds.has("preset_unread")) {
+        chips.push({ key: "unread", label: unreadCount > 0 ? `غير مقروءة ${unreadCount}` : "غير مقروءة" });
+      }
+      if (listIds.has("preset_fav")) {
+        chips.push({ key: "fav", label: "المفضلة" });
+      }
+      if (listIds.has("preset_groups")) {
+        chips.push({ key: "groups", label: "المجموعات" });
+      }
+      (state.listsFeature.items || [])
+        .filter((item) => item.custom)
+        .forEach((customItem) => {
+          chips.push({ key: `custom:${customItem.id}`, label: customItem.name });
+        });
+
+      const validKeys = new Set(chips.map((c) => c.key));
+      if (!validKeys.has(state.filter)) {
+        state.filter = "all";
+      }
+
+      box.innerHTML = chips.map((ch) => `
+        <button type="button" class="chip ${state.filter === ch.key ? "active" : ""}" onclick="setFilter('${ch.key}')">${ch.label}</button>
+      `).join("");
     }
 
     function renderAvatarContent(el, name) {
@@ -4363,6 +4381,7 @@
         if (state.filter === "unread" && !(c.unread > 0)) return false;
         if (state.filter === "fav" && !(c.fav || favIdsSet.has(c.id))) return false;
         if (state.filter === "groups" && !c.isGroup) return false;
+        if (state.filter.startsWith("custom:") && !c.fav && !favIdsSet.has(c.id)) return false;
         if (q && !c.name.toLowerCase().includes(q) && !c.snippet.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -4392,6 +4411,7 @@
       const badge = document.getElementById("navUnreadBadge");
       badge.textContent = totalUnread;
       badge.style.display = totalUnread > 0 ? "inline-flex" : "none";
+      renderFilterChips();
     }
 
     function openChat(id) {
@@ -4609,7 +4629,8 @@
       state.profile.aboutDuration = op;
       saveState();
       document.getElementById("aboutDurationBtn").textContent = `${op} ⌄`;
-      openDurationSheet();
+      closeSheets();
+      showToast(`تم تحديد المدة: ${op}`);
     }
 
     function openAudienceSheet() {
@@ -4626,7 +4647,8 @@
       state.profile.aboutAudience = op;
       saveState();
       document.getElementById("aboutAudienceBtn").textContent = `${op} ⌄`;
-      openAudienceSheet();
+      closeSheets();
+      showToast(`تم تحديد الجمهور: ${op}`);
     }
 
     function closeSheets() {
@@ -4718,7 +4740,6 @@
       `).join("");
     }
 
-    /* === LISTS, DETAIL, FAVORITES ADD/MUTE & EDIT JS === */
     const DEFAULT_PRESET_LISTS = [
       { id: "preset_unread", name: "غير مقروءة", subtitle: "تعيين مسبق", isPreset: true, custom: false },
       { id: "preset_fav", name: "المفضلة", subtitle: "إضافة أشخاص أو مجموعات", isPreset: true, custom: false },
@@ -4748,7 +4769,7 @@
       }
       if (item.id === "preset_fav") {
         return {
-          desc: 'استخدم أيقونة القلم الرصاص لإعادة ترتيب كمية الظهور القوائم في علامة تبويب "الدردشات".',
+          desc: 'استخدم أيقونة القلم الرصاص لإعادة ترتيب ظهور القوائم في علامة تبويب "الدردشات".',
           included: []
         };
       }
@@ -4806,6 +4827,7 @@
         presetsSec.style.display = "none";
         presetsBox.innerHTML = "";
       }
+      renderFilterChips();
     }
 
     function openListsScreen() {
@@ -4919,7 +4941,6 @@
       }
     }
 
-    /* === ADD TO LIST SCREEN === */
     function openAddToListScreen() {
       tempSelectedFavoriteIds = new Set(state.listsFeature.favoriteIds || []);
       closePickerSearch();
@@ -5162,6 +5183,7 @@
         presetsSec.style.display = "none";
         presetsBox.innerHTML = "";
       }
+      renderFilterChips();
     }
 
     function promptDeleteList(id) {
