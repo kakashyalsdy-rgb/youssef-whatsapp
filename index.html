@@ -616,6 +616,22 @@
       outline: none;
     }
 
+    .inline-link-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      color: #0284c7;
+      font-family: var(--font);
+      font-size: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline;
+    }
+
+    body.dark .inline-link-btn {
+      color: #38bdf8;
+    }
+
     .emoji-today-pill {
       align-self: flex-start;
       margin: 2px 16px 8px;
@@ -1314,7 +1330,7 @@
       opacity: 1;
     }
 
-    /* === MODULAR STYLES FOR VIDEO_1 / VIDEO_2 LISTS, DETAIL & EDIT === */
+    /* === LISTS, DETAIL & EDIT STYLES === */
     .lists-hero-badges {
       display: flex;
       align-items: center;
@@ -1457,7 +1473,7 @@
       color: var(--text);
     }
 
-    /* === NEW ADDITIONS: FAVORITES ADD / MUTE / PICKER === */
+    /* === FAVORITES ADD / MUTE / PICKER STYLES === */
     .add-green-circle {
       width: 44px;
       height: 44px;
@@ -1583,6 +1599,34 @@
       cursor: pointer;
       z-index: 25;
     }
+
+    /* === IN-APP BROWSER & HELP ARTICLE STYLES === */
+    .browser-url-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .browser-preview-card {
+      margin: 14px 16px;
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .help-step-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
   </style>
 </head>
 <body>
@@ -1626,7 +1670,7 @@
           <div id="storageBanner" class="storage-banner">
             <button class="storage-banner-close" onclick="document.getElementById('storageBanner').style.display='none'">✕</button>
             <div style="font-weight:700;margin-bottom:2px;">مساحة تخزين الجهاز على وشك الامتلاء</div>
-            <div>يجب إفراغ مساحة تخزين لمتابعة استخدام واتساب. <span style="font-weight:700;cursor:pointer;" onclick="showToast('إدارة مساحة التخزين')">إفراغ مساحة التخزين</span></div>
+            <div>يجب إفراغ مساحة تخزين لمتابعة استخدام واتساب. <button type="button" class="inline-link-btn" style="color:inherit;text-decoration:underline;" onclick="openHelpArticle('storage')">إفراغ مساحة التخزين</button></div>
           </div>
 
           <div id="filterChips" class="filter-chips">
@@ -1788,7 +1832,7 @@
           </div>
         </div>
 
-        <div class="setting-row" onclick="showToast('الخصوصية: الحسابات المحظورة، الرسائل ذاتية الاختفاء')">
+        <div class="setting-row" onclick="openHelpArticle('privacy')">
           <div class="setting-left">
             <div class="setting-icon">🔒</div>
             <div>
@@ -1838,7 +1882,7 @@
 
       <div id="accountMoreMenu" class="dropdown-menu" onclick="event.stopPropagation()">
         <button class="dropdown-item" onclick="closeAccountMenu(); openAccountInfoRequestScreen()">طلب معلومات الحساب</button>
-        <button class="dropdown-item" style="color:var(--danger);" onclick="closeAccountMenu(); showToast('حذف الحساب')">حذف الحساب</button>
+        <button class="dropdown-item" style="color:var(--danger);" onclick="closeAccountMenu(); openHelpArticle('delete_account')">حذف الحساب</button>
       </div>
 
       <div class="scroll-area" style="padding-bottom:28px;">
@@ -2005,7 +2049,7 @@
       <div class="scroll-area" style="padding:14px 18px 28px;">
         <div style="font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:22px;">
           يساعدنا البريد الإلكتروني في التواصل معك بخصوص تسجيل الدخول أو الدعم أو تحديثات الحساب. ولا يظهر عنوان بريدك الإلكتروني للآخرين.
-          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات البريد الإلكتروني')">معرفة المزيد</span>
+          <button type="button" class="inline-link-btn" onclick="openHelpArticle('email')">معرفة المزيد</button>
         </div>
 
         <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">البريد الإلكتروني</div>
@@ -2046,7 +2090,7 @@
         <div class="meta-feature-item"><span>📍</span><span>مشاركة الموقع</span></div>
         <div class="meta-feature-item"><span>◎</span><span>الحالات الجديدة</span></div>
 
-        <div style="color:#0284c7;font-size:14px;font-weight:600;margin:8px 0 18px;cursor:pointer;" onclick="showToast('معلومات التشفير التام بين الطرفين')">معرفة المزيد</div>
+        <div style="margin:8px 0 18px;"><button type="button" class="inline-link-btn" style="font-size:14px;" onclick="openHelpArticle('encryption')">معرفة المزيد</button></div>
         <div class="section-divider"></div>
 
         <div class="setting-row" style="padding:14px 2px;" onclick="toggleSecurityNotificationsSwitch()">
@@ -2054,7 +2098,7 @@
             <div class="setting-title">إظهار إشعارات الأمان على هذا الجهاز</div>
             <div class="setting-sub" style="line-height:1.5;margin-top:6px;">
               يمكنك تلقي إشعارات بتغيّر رمز الأمان المستخدم مع هاتف إحدى جهات الاتصال في دردشة مشفرة تماماً بين الطرفين. إذا كانت لديك أجهزة متعددة، يجب تمكين هذا الإعداد على كل جهاز تريد تلقي الإشعارات عليه.
-              <span style="color:#0284c7;font-weight:600;">معرفة المزيد</span>
+              <button type="button" class="inline-link-btn" onclick="event.stopPropagation(); openHelpArticle('encryption')">معرفة المزيد</button>
             </div>
           </div>
           <label class="wa-switch" onclick="event.stopPropagation()">
@@ -2079,7 +2123,7 @@
           <div style="width:84px;height:78px;margin:0 auto 12px;border-radius:18px;background:var(--green-tint);display:flex;align-items:center;justify-content:center;font-size:38px;">🔐</div>
           <div style="font-size:14px;color:var(--muted);line-height:1.55;">
             ساعد في حماية حسابك عن طريق إعدادات حماية إضافية.
-            <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات التحقق بخطوتين')">معرفة المزيد</span>
+            <button type="button" class="inline-link-btn" onclick="openHelpArticle('two_step')">معرفة المزيد</button>
           </div>
         </div>
 
@@ -2117,7 +2161,7 @@
       <div class="scroll-area" style="padding:14px 18px 28px;">
         <div style="font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:20px;">
           عند تفعيل ميزة التحقق بخطوتين، يمكنك تسجيل الدخول بشكل أسرع على الأجهزة التي تثق بها.
-          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات الأجهزة الموثوق بها')">معرفة المزيد</span>
+          <button type="button" class="inline-link-btn" onclick="openHelpArticle('two_step')">معرفة المزيد</button>
         </div>
 
         <div id="trustedDevicesList"></div>
@@ -2146,7 +2190,7 @@
           </div>
           <div class="meta-feature-item">
             <span style="font-size:18px;">💬</span>
-            <span>يمكنك إضافة مفتاح للتحكم في الأشخاص الذين يمكنهم التواصل معك من خلال اسم المستخدم الخاص بك. <span style="color:#0284c7;font-weight:600;">معرفة المزيد</span></span>
+            <span>يمكنك إضافة مفتاح للتحكم في الأشخاص الذين يمكنهم التواصل معك من خلال اسم المستخدم الخاص بك. <button type="button" class="inline-link-btn" onclick="openHelpArticle('username')">معرفة المزيد</button></span>
           </div>
 
           <button class="linked-link-btn" style="margin-top:24px;" onclick="openUsernameEditorPanel()">إنشاء اسم مستخدم</button>
@@ -2210,10 +2254,10 @@
       <div class="scroll-area" style="padding:14px 18px 28px;">
         <div style="font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:14px;">
           يمكنك عرض تفاصيل الإعلان وإخفاء أو إلغاء إخفاء المعلن. توجد الإعلانات في الحالة والقنوات فقط.
-          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات تفضيلات الإعلانات')">معرفة المزيد</span>
+          <button type="button" class="inline-link-btn" onclick="openHelpArticle('ads')">معرفة المزيد</button>
         </div>
 
-        <div class="setting-row" style="padding:14px 2px;" onclick="showToast('أحدث نشاط إعلاني')">
+        <div class="setting-row" style="padding:14px 2px;" onclick="openHelpArticle('ad_activity')">
           <div class="setting-left">
             <div class="setting-icon">🕒</div>
             <div class="setting-title">أحدث نشاط إعلاني</div>
@@ -2288,7 +2332,7 @@
             <div class="setting-icon">🕒</div>
             <div>
               <div class="setting-title">إنشاء التقارير تلقائياً</div>
-              <div class="setting-sub">سيتم إنشاء تقرير جديد كل شهر. <span style="color:#0284c7;font-weight:600;" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</span></div>
+              <div class="setting-sub">سيتم إنشاء تقرير جديد كل شهر. <button type="button" class="inline-link-btn" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</button></div>
             </div>
           </div>
           <label class="wa-switch" onclick="event.stopPropagation()">
@@ -2305,7 +2349,7 @@
             <div class="setting-icon">📄</div>
             <div>
               <div class="setting-title">طلب تقرير القنوات</div>
-              <div class="setting-sub" style="line-height:1.5;">أنشئ تقريراً بتحديثات قناتك ومعلوماتها، والذي يمكنك الوصول إليه أو نقله إلى تطبيق آخر. <span style="color:#0284c7;font-weight:600;" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</span></div>
+              <div class="setting-sub" style="line-height:1.5;">أنشئ تقريراً بتحديثات قناتك ومعلوماتها، والذي يمكنك الوصول إليه أو نقله إلى تطبيق آخر. <button type="button" class="inline-link-btn" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</button></div>
             </div>
           </div>
         </div>
@@ -2332,7 +2376,7 @@
             <div class="setting-icon">📄</div>
             <div>
               <div class="setting-title">طلب تقرير الإعلانات</div>
-              <div class="setting-sub" style="line-height:1.5;">يمكنك إنشاء تقرير بمعلومات إعلاناتك من الحالة والقنوات. ويمكنك الوصول إليه أو نقله إلى تطبيق آخر. <span style="color:#0284c7;font-weight:600;" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</span></div>
+              <div class="setting-sub" style="line-height:1.5;">يمكنك إنشاء تقرير بمعلومات إعلاناتك من الحالة والقنوات. ويمكنك الوصول إليه أو نقله إلى تطبيق آخر. <button type="button" class="inline-link-btn" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</button></div>
             </div>
           </div>
         </div>
@@ -2359,7 +2403,7 @@
             <div class="setting-title">السماح بتقارير المعالجة المراعية للخصوصية</div>
             <div class="setting-sub" style="line-height:1.5;margin-top:4px;">
               يمكنك إنشاء تقارير على الجهاز عن الطلبات التي إرسالها لجهاز المعالجة المراعية للخصوصية.
-              <span style="color:#0284c7;font-weight:600;" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</span>
+              <button type="button" class="inline-link-btn" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</button>
             </div>
           </div>
           <label class="wa-switch" onclick="event.stopPropagation()">
@@ -2396,6 +2440,61 @@
       </div>
     </div>
 
+    <!-- GENERAL HELP ARTICLE SCREEN -->
+    <div id="helpArticleScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="closeHelpArticle()">→</button>
+          <div class="sub-title">مقالة للمساعدة</div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" title="فتح في المتصفح" onclick="openInAppBrowser('https://faq.whatsapp.com/', 'مركز مساعدة واتساب')">🌐</button>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:18px 18px 28px;">
+        <div id="helpArticleHeading" style="font-size:21px;font-weight:700;margin-bottom:12px;"></div>
+        <div id="helpArticleSummary" style="font-size:14.5px;color:var(--muted);line-height:1.7;margin-bottom:16px;"></div>
+        <div id="helpArticleSteps"></div>
+        <button class="meta-all-btn" style="margin-top:14px;" onclick="openInAppBrowser('https://faq.whatsapp.com/', 'مركز مساعدة واتساب')">فتح المقالة في المتصفح</button>
+      </div>
+    </div>
+
+    <!-- IN-APP BROWSER SCREEN -->
+    <div id="inAppBrowserScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="closeInAppBrowser()">✕</button>
+          <div class="sub-title" id="browserPageTitle">المتصفح</div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" title="إعادة تحميل" onclick="reloadInAppBrowser()">↻</button>
+          <button class="icon-btn" title="نسخ الرابط" onclick="copyInAppBrowserUrl()">📋</button>
+        </div>
+      </div>
+
+      <div class="browser-url-bar">
+        <span id="browserCurrentUrl" style="direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;">https://web.whatsapp.com</span>
+        <span style="color:var(--green-dark);font-weight:700;flex-shrink:0;">🔒 آمن</span>
+      </div>
+
+      <div class="scroll-area" style="padding-bottom:28px;">
+        <div id="browserLoadingBar" style="padding:28px 16px;display:flex;justify-content:center;">
+          <div class="wa-green-spinner"></div>
+        </div>
+
+        <div id="browserContentCard" class="browser-preview-card" style="display:none;">
+          <div style="font-size:18px;font-weight:700;margin-bottom:8px;" id="browserCardTitle">واتساب ويب</div>
+          <div style="font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:14px;" id="browserCardDesc">
+            تم فتح الرابط داخل المتصفح المدمج. يمكنك متابعة التصفح أو فتح الرابط مباشرة في متصفح الجهاز.
+          </div>
+          <a id="browserExternalLink" href="https://web.whatsapp.com" target="_blank" rel="noopener noreferrer" class="linked-link-btn" style="display:block;text-align:center;text-decoration:none;">
+            فتح في المتصفح الخارجي
+          </a>
+        </div>
+      </div>
+    </div>
+
     <!-- LINKED DEVICES SCREEN -->
     <div id="linkedDevicesScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
@@ -2423,7 +2522,7 @@
 
         <div style="text-align:center;font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:10px;">
           يمكنك ربط الأجهزة الأخرى بهذا الحساب، بما في ذلك الأجهزة التي تعمل بأنظمة Windows وأجهزة Mac والويب.
-          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات الأجهزة المرتبطة')">معرفة المزيد</span>
+          <button type="button" class="inline-link-btn" onclick="openHelpArticle('linked_devices')">معرفة المزيد</button>
         </div>
 
         <div style="height:1px;background:var(--border);margin:20px -18px 10px;"></div>
@@ -2460,7 +2559,7 @@
       <div class="scroll-area" style="padding:16px 18px 24px;">
         <div style="font-size:14.5px;color:var(--muted);line-height:1.55;">
           يمكنك جدولة مكالمات واتساب مباشرة من تطبيق التقويم.
-          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات جدولة المكالمات من التقويم')">معرفة المزيد</span>
+          <button type="button" class="inline-link-btn" onclick="openHelpArticle('calendars')">معرفة المزيد</button>
         </div>
 
         <div style="height:1px;background:var(--border);margin:16px -18px 14px;"></div>
@@ -2502,7 +2601,7 @@
 
       <div class="scroll-area" style="padding:12px 18px 24px;text-align:center;">
         <div style="font-size:14.5px;color:#d1d5db;line-height:1.5;margin-bottom:14px;">
-          افتح web.whatsapp.com أو تطبيق الكمبيوتر، أو الأجهزة الأخرى.
+          افتح <button type="button" class="inline-link-btn" style="color:#4ade80;text-decoration:underline;" onclick="openInAppBrowser('https://web.whatsapp.com', 'واتساب ويب')">web.whatsapp.com</button> أو تطبيق الكمبيوتر، أو الأجهزة الأخرى.
         </div>
 
         <div class="qr-scan-guide-box">
@@ -2514,7 +2613,7 @@
 
         <button class="linked-link-btn" onclick="confirmDeviceQrScan()">موافق</button>
 
-        <div style="margin-top:26px;font-size:14px;color:#e5e7eb;cursor:pointer;" onclick="showToast('الربط برقم الهاتف')">
+        <div style="margin-top:26px;font-size:14px;color:#e5e7eb;cursor:pointer;" onclick="openHelpArticle('linked_devices')">
           الربط برقم الهاتف بدلاً من ذلك
         </div>
       </div>
@@ -2572,7 +2671,7 @@
           <div class="meta-feature-item"><span>📌</span><span>تثبيت عدد أكبر من الدردشات في الأعلى</span></div>
           <div class="meta-feature-item"><span>🔔</span><span>نغمات وتنبيهات مخصصة لكل جهة اتصال</span></div>
 
-          <button class="meta-all-btn" onclick="showToast('جميع مزايا Whatsapp Plus مفعّلة للمعاينة')">عرض كل المزايا</button>
+          <button class="meta-all-btn" onclick="openPlusPromoSheet('lists')">عرض كل المزايا</button>
         </div>
       </div>
     </div>
@@ -2769,7 +2868,7 @@
         </div>
 
         <div style="font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:16px;">
-          لإدارة من يستطيع رؤية روابطك، انتقل إلى <span style="font-weight:700;cursor:pointer;" onclick="showToast('إعدادات الخصوصية')">إعدادات الخصوصية</span>.
+          لإدارة من يستطيع رؤية روابطك، انتقل إلى <button type="button" class="inline-link-btn" style="color:inherit;text-decoration:underline;" onclick="openHelpArticle('privacy')">إعدادات الخصوصية</button>.
         </div>
       </div>
     </div>
@@ -2798,7 +2897,7 @@
         <div id="qrLinkText" style="font-size:13.5px;color:var(--muted);margin-top:4px;direction:ltr;">wa.me/967780690961</div>
 
         <div style="font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:12px;">
-          تتيح مشاركة رمز QR الخاص بك للآخرين إضافتك كجهة اتصال، ومشاركة رابط wa.me الخاص بك تتيح للآخرين بدء دردشة معك. <strong>معرفة المزيد</strong>
+          تتيح مشاركة رمز QR الخاص بك للآخرين إضافتك كجهة اتصال، ومشاركة رابط wa.me الخاص بك تتيح للآخرين بدء دردشة معك. <button type="button" class="inline-link-btn" style="color:inherit;text-decoration:underline;" onclick="openHelpArticle('qr')">معرفة المزيد</button>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;margin-top:22px;">
@@ -2818,7 +2917,7 @@
       </div>
     </div>
 
-    <!-- === LISTS SCREENS (MATCHING VIDEO_2 EXACT FLOW) === -->
+    <!-- === LISTS SCREENS === -->
 
     <!-- LISTS SCREEN (القوائم) -->
     <div id="listsScreen" class="screen">
@@ -2862,7 +2961,7 @@
       </div>
     </div>
 
-    <!-- LIST DETAIL SCREEN (Matches video_2: ← المفضلة + إضافة أشخاص أو مجموعات + كتم الإشعارات) -->
+    <!-- LIST DETAIL SCREEN -->
     <div id="listDetailScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
@@ -2904,7 +3003,7 @@
       </div>
     </div>
 
-    <!-- ADD TO LIST SCREEN (← إضافة إلى القائمة - MATCHES VIDEO_2 EXACTLY) -->
+    <!-- ADD TO LIST SCREEN -->
     <div id="addToListScreen" class="screen">
       <div id="addToListNormalHeader" class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
@@ -2938,7 +3037,7 @@
       <button type="button" class="picker-fab-check" title="حفظ المحددين" onclick="confirmAddContactsToFavorites()">✓</button>
     </div>
 
-    <!-- NEW LIST SCREEN (قائمة جديدة) -->
+    <!-- NEW LIST SCREEN -->
     <div id="newListScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
@@ -3007,14 +3106,14 @@
 
         <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px;">
           اشترك في Whatsapp Plus لتخصيص قوائمك، وتثبيت دردشات إضافية، وغير ذلك المزيد.
-          <span style="color:var(--green-dark);font-weight:700;cursor:pointer;" onclick="openPlusPromoSheet('explore')">استكشاف المزايا</span>
+          <button type="button" class="inline-link-btn" style="color:var(--green-dark);font-weight:700;" onclick="openPlusPromoSheet('explore')">استكشاف المزايا</button>
         </div>
 
         <button id="addPeopleOrGroupsBtn" class="primary-pill-btn" style="margin-top:26px;" disabled onclick="addPeopleToNewList()">إضافة أشخاص أو مجموعات</button>
       </div>
     </div>
 
-    <!-- EDIT LISTS SCREEN (تعديل القوائم) -->
+    <!-- EDIT LISTS SCREEN -->
     <div id="editListsScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
@@ -3045,7 +3144,7 @@
       </div>
     </div>
 
-    <!-- FOCUS SCHEDULE SCREEN (الجدول الزمني لوضع التركيز) -->
+    <!-- FOCUS SCHEDULE SCREEN -->
     <div id="focusScheduleScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
@@ -3187,7 +3286,7 @@
         </div>
         <div class="sheet-option" onclick="closePhotoSheet(); showToast('تشغيل الكاميرا')"><span>الكاميرا</span><span>📷</span></div>
         <div class="sheet-option" onclick="closePhotoSheet(); document.getElementById('avatarFileInput').click()"><span>المعرض</span><span>🖼️</span></div>
-        <div class="sheet-option" onclick="closePhotoSheet(); showToast('استيراد من فيسبوك')"><span>استيراد من فيسبوك</span><span>f</span></div>
+        <div class="sheet-option" onclick="closePhotoSheet(); openInAppBrowser('https://www.facebook.com', 'فيسبوك')"><span>استيراد من فيسبوك</span><span>f</span></div>
         <div class="sheet-option" onclick="closePhotoSheet(); generateAiAvatar()"><span>صور الذكاء الاصطناعي</span><span>✨</span></div>
       </div>
     </div>
@@ -3234,7 +3333,7 @@
         </div>
 
         <div style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-bottom:12px;">
-          بالمتابعة، فإنك توافق على شروط الخدمة وسياسة الخصوصية من Meta. يُجدد اشتراك Meta هذا حتى يُلغى. تعرف على المزيد
+          بالمتابعة، فإنك توافق على شروط الخدمة وسياسة الخصوصية من Meta. يُجدد اشتراك Meta هذا حتى يُلغى. <button type="button" class="inline-link-btn" style="color:inherit;text-decoration:underline;" onclick="closeSheets(); openHelpArticle('terms')">تعرف على المزيد</button>
         </div>
 
         <button class="plus-promo-cta" onclick="activatePlusTrialFromSheet()">تجربة مقابل 0,00 US$</button>
@@ -3242,7 +3341,7 @@
       </div>
     </div>
 
-    <!-- MUTE NOTIFICATIONS DIALOG (كتم صوت إشعارات الرسائل) -->
+    <!-- MUTE NOTIFICATIONS DIALOG -->
     <div id="muteFavoritesDialogBackdrop" class="confirm-dialog-backdrop" onclick="cancelMuteFavoritesDialog()">
       <div class="confirm-dialog-box" onclick="event.stopPropagation()">
         <div style="font-size:18.5px;font-weight:700;margin-bottom:10px;">كتم صوت إشعارات الرسائل</div>
@@ -3290,6 +3389,114 @@
 
   <script>
     const STORAGE_KEY = "whatsapp_match_video1_v1";
+
+    const HELP_ARTICLES = {
+      email: {
+        title: "إضافة بريد إلكتروني إلى حسابك أو تحديثه",
+        summary: "يساعد البريد الإلكتروني المؤكد على استعادة الوصول إلى حسابك وتلقي تنبيهات تسجيل الدخول والدعم الفني.",
+        steps: [
+          "١. افتح الإعدادات ثم انتقل إلى الحساب > البريد الإلكتروني.",
+          "٢. اضغط على أيقونة التعديل ✎ لإدخال عنوان بريدك الإلكتروني الجديد.",
+          "٣. يُبقى البريد الإلكتروني خاصاً ولا يظهر لجهات الاتصال الأخرى."
+        ]
+      },
+      encryption: {
+        title: "حول التشفير التام بين الطرفين وإشعارات الأمان",
+        summary: "تضمن ميزة التشفير التام بين الطرفين أن رسائلك ومكالماتك لا يقرؤها أو يسمعها سوى الطرفين المشاركين في الدردشة.",
+        steps: [
+          "١. ينطبق التشفير تلقائياً على الرسائل النصية والصوتية والصور والفيديوهات والمكالمات والموقع.",
+          "٢. يمكنك تفعيل إظهار إشعارات الأمان لتنبيهك عند تغيّر رمز الأمان لدردشة معينة."
+        ]
+      },
+      two_step: {
+        title: "إعداد التحقق بخطوتين وإدارته",
+        summary: "يضيف التحقق بخطوتين طبقة حماية إضافية عند تسجيل رقم هاتفك على واتساب مرة أخرى.",
+        steps: [
+          "١. افتح الحساب > التحقق بخطوتين وفعّل المفتاح.",
+          "٢. راجع قائمة الأجهزة الموثوق بها لإدارة الأجهزة التي تم اعتمادها مسبقاً."
+        ]
+      },
+      username: {
+        title: "حول أسماء المستخدم وخصوصية الرقم",
+        summary: "يتيح لك اسم المستخدم التواصل مع الآخرين دون مشاركة رقم هاتفك مباشرة.",
+        steps: [
+          "١. افتح الحساب > اسم المستخدم واختر إنشاء اسم مستخدم أو استيراده.",
+          "٢. يمكنك التحكم في من يستطيع مراسلتك عبر اسم المستخدم."
+        ]
+      },
+      ads: {
+        title: "تفضيلات إعلانات الحالة والقنوات",
+        summary: "تظهر الإعلانات في الحالة والقنوات فقط ولا تعتمد على محتوى رسائلك أو مكالماتك الخاصة.",
+        steps: [
+          "١. افتح الحساب > تفضيلات إعلانات الحالة والقنوات.",
+          "٢. استعرض المعلنين الذين شاهدت صفحاتهم لإخفائهم أو إلغاء إخفائهم."
+        ]
+      },
+      ad_activity: {
+        title: "أحدث نشاط إعلاني",
+        summary: "يعرض هذا القسم ملخصاً بأحدث التفاعلات الإعلانية في الحالة والقنوات وإمكانية إدارة تفضيلات العرض.",
+        steps: [
+          "١. راجع المعلنين الذين زرت صفحاتهم من شاشة تفضيلات الإعلانات.",
+          "٢. اضغط على أي معلن لتبديل حالة الإخفاء بسهولة."
+        ]
+      },
+      linked_devices: {
+        title: "ربط الأجهزة واستخدام واتساب ويب",
+        summary: "يمكنك ربط أجهزة كمبيوتر أو متصفحات إضافية بحسابك والعمل بشكل مستقل عن الهاتف أحياناً.",
+        steps: [
+          "١. افتح web.whatsapp.com أو تطبيق سطح المكتب على الجهاز الآخر.",
+          "٢. في واتساب على هاتفك، افتح الأجهزة المرتبطة > ربط جهاز وامسح رمز QR."
+        ]
+      },
+      calendars: {
+        title: "التقويمات المرتبطة وجدولة المكالمات",
+        summary: "تتيح لك التقويمات المرتبطة ربط تقويم Google أو Microsoft Outlook لجدولة المكالمات بسهولة.",
+        steps: [
+          "١. افتح الأجهزة المرتبطة > التقويمات المرتبطة.",
+          "٢. اختر التقويم المطلوب لتثبيت المكون الإضافي أو إدارته."
+        ]
+      },
+      privacy: {
+        title: "الخصوصية والتحكم بالحساب",
+        summary: "تحكم في ظهور معلوماتك الشخصية، والرسائل ذاتية الاختفاء، والحسابات المحظورة، وقوائم الدردشات.",
+        steps: [
+          "١. راجع إعدادات الخصوصية والقوائم لتنظيم الدردشات حسب اهتماماتك.",
+          "٢. يمكنك كتم إشعارات قائمة المفضلة أو تخصيصها متى شئت."
+        ]
+      },
+      storage: {
+        title: "إدارة مساحة التخزين وتفريغها",
+        summary: "يساعدك مراجعة الملفات الكبيرة والوسائط المتكررة على توفير مساحة تخزين على جهازك.",
+        steps: [
+          "١. احذف الملفات أو الفيديوهات الكبيرة غير الضرورية من جهازك.",
+          "٢. أعد تحميل الصفحة أو نظّف ذاكرة التخزين المؤقت عند الحاجة."
+        ]
+      },
+      qr: {
+        title: "مشاركة رمز QR ورابط wa.me",
+        summary: "يمكن للآخرين مسح رمز QR الخاص بك أو فتح رابط wa.me لبدء محادثة معك بسرعة.",
+        steps: [
+          "١. افتح الإعدادات ثم اضغط على أيقونة QR أعلى الشاشة.",
+          "٢. شارك الرابط أو انسخه أو انتقل إلى تبويب مسح الرمز."
+        ]
+      },
+      delete_account: {
+        title: "قبل حذف حسابك على واتساب",
+        summary: "حذف الحساب إجراء نهائي يزيل معلومات حسابك ونسخك الاحتياطية المرتبطة وعضويتك في المجموعات.",
+        steps: [
+          "١. تأكد من حفظ أي بيانات مهمة قبل المتابعة.",
+          "٢. إذا كنت تواجه مشكلة مؤقتة، جرّب تسجيل الخروج أو طلب معلومات الحساب أولاً."
+        ]
+      },
+      terms: {
+        title: "شروط الخدمة وسياسة الخصوصية",
+        summary: "توضح شروط الخدمة وسياسة الخصوصية كيفية تشغيل المزايا والاشتراكات وحماية بياناتك.",
+        steps: [
+          "١. يمكنك إدارة الاشتراكات وإلغاؤها في أي وقت من قسم الاشتراكات.",
+          "٢. تبقى الرسائل الشخصية مشفرة تماماً بين الطرفين."
+        ]
+      }
+    };
 
     const ABOUT_SUGGESTIONS = [
       { emoji: "🌙", text: "غير متاح، أترك رسالة" },
@@ -3340,7 +3547,7 @@
       { title: "تفضيلات إعلانات الحالة والقنوات", section: "الحساب", action: "openAdPreferencesScreen()" },
       { title: "المعلنون الذين شاهدت صفحاتهم", section: "الحساب", action: "openAdvertisersVisitedScreen()" },
       { title: "طلب معلومات الحساب", section: "الحساب", action: "openAccountInfoRequestScreen()" },
-      { title: "حذف الحساب", section: "الحساب", action: "showToast('إعدادات حذف الحساب')" },
+      { title: "حذف الحساب", section: "الحساب", action: "openHelpArticle('delete_account')" },
       { title: "تسجيل الخروج", section: "الحساب", action: "showToast('تسجيل الخروج')" },
       { title: "الاشتراكات", section: "الاشتراكات", action: "openSubscriptionsWithLoader()" },
       { title: "Whatsapp Plus", section: "الاشتراكات", action: "openWhatsappPlusScreen()" },
@@ -3466,6 +3673,7 @@
           ]
         },
         {
+          id: 1,
           id: "amal",
           name: "أمل",
           time: "أمس",
@@ -3511,6 +3719,9 @@
     let activeInspectedListId = null;
     let tempMuteDuration = state.listsFeature.muteDuration || "8h";
     let tempSelectedFavoriteIds = new Set(state.listsFeature.favoriteIds || []);
+    let helpReturnScreenId = "accountScreen";
+    let browserReturnScreenId = "linkedDevicesScreen";
+    let currentBrowserUrl = "https://web.whatsapp.com";
 
     function loadState() {
       try {
@@ -3568,9 +3779,67 @@
       el._t = setTimeout(() => el.classList.remove("show"), 1650);
     }
 
+    function getCurrentActiveScreenId() {
+      const active = document.querySelector(".screen.active");
+      return active ? active.id : "mainScreen";
+    }
+
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
+    }
+
+    /* === HELP ARTICLE & IN-APP BROWSER === */
+    function openHelpArticle(topicKey) {
+      const cur = getCurrentActiveScreenId();
+      if (cur !== "helpArticleScreen") helpReturnScreenId = cur;
+      const art = HELP_ARTICLES[topicKey] || HELP_ARTICLES.privacy;
+      document.getElementById("helpArticleHeading").textContent = art.title;
+      document.getElementById("helpArticleSummary").textContent = art.summary;
+      document.getElementById("helpArticleSteps").innerHTML = (art.steps || [])
+        .map((st) => `<div class="help-step-card">${st}</div>`)
+        .join("");
+      showScreen("helpArticleScreen");
+    }
+
+    function closeHelpArticle() {
+      showScreen(helpReturnScreenId || "accountScreen");
+    }
+
+    function openInAppBrowser(url, titleText) {
+      const cur = getCurrentActiveScreenId();
+      if (cur !== "inAppBrowserScreen") browserReturnScreenId = cur;
+      const normalized = /^https?:\/\//i.test(url) ? url : "https://" + url;
+      currentBrowserUrl = normalized;
+      document.getElementById("browserPageTitle").textContent = titleText || "المتصفح";
+      document.getElementById("browserCurrentUrl").textContent = normalized;
+      document.getElementById("browserCardTitle").textContent = titleText || "صفحة ويب";
+      document.getElementById("browserCardDesc").textContent = `تم فتح الرابط ${normalized} داخل المتصفح المدمج. يمكنك متابعة التصفح أو فتحه مباشرة في متصفح الجهاز.`;
+      document.getElementById("browserExternalLink").href = normalized;
+      showScreen("inAppBrowserScreen");
+      reloadInAppBrowser();
+    }
+
+    function reloadInAppBrowser() {
+      document.getElementById("browserLoadingBar").style.display = "flex";
+      document.getElementById("browserContentCard").style.display = "none";
+      setTimeout(() => {
+        if (document.getElementById("inAppBrowserScreen").classList.contains("active")) {
+          document.getElementById("browserLoadingBar").style.display = "none";
+          document.getElementById("browserContentCard").style.display = "block";
+        }
+      }, 350);
+    }
+
+    function copyInAppBrowserUrl() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentBrowserUrl).catch(() => {});
+      }
+      showToast("تم نسخ الرابط");
+    }
+
+    function closeInAppBrowser() {
+      showScreen(browserReturnScreenId || "linkedDevicesScreen");
     }
 
     function toggleAccountMenu(e) {
@@ -4449,7 +4718,7 @@
       `).join("");
     }
 
-    /* === LISTS, DETAIL, FAVORITES ADD/MUTE & EDIT JS (MATCHING VIDEO_2 EXACTLY) === */
+    /* === LISTS, DETAIL, FAVORITES ADD/MUTE & EDIT JS === */
     const DEFAULT_PRESET_LISTS = [
       { id: "preset_unread", name: "غير مقروءة", subtitle: "تعيين مسبق", isPreset: true, custom: false },
       { id: "preset_fav", name: "المفضلة", subtitle: "إضافة أشخاص أو مجموعات", isPreset: true, custom: false },
@@ -4644,13 +4913,13 @@
       const labels = { "8h": "٨ ساعات", "1w": "أسبوع", "always": "دائماً" };
       const el = document.getElementById("muteFavoritesStatusText");
       if (state.listsFeature.mutedFavorites) {
-        el.textContent = `إشعارات المفضلة مكتومة (${labels[state.listsFeature.muteDuration] || "٨ ساعات"}). يمكنك هنا تعديل المفضلة أو إعادة ترتيب كيفية ظهور عناصرها في علامة تبويب المكالمات.`;
+        el.textContent = `إشعارات المفضلة مكتومة (${labels[tempMuteDuration] || "٨ ساعات"}). يمكنك هنا تعديل المفضلة أو إعادة ترتيب كيفية ظهور عناصرها في علامة تبويب المكالمات.`;
       } else {
         el.textContent = 'يمكنك هنا تعديل المفضلة أو إعادة ترتيب كيفية ظهور عناصرها في علامة تبويب المكالمات.';
       }
     }
 
-    /* === ADD TO LIST SCREEN (← إضافة إلى القائمة - EXACT VIDEO_2) === */
+    /* === ADD TO LIST SCREEN === */
     function openAddToListScreen() {
       tempSelectedFavoriteIds = new Set(state.listsFeature.favoriteIds || []);
       closePickerSearch();
