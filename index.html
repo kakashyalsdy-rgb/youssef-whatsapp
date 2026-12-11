@@ -221,7 +221,8 @@
     }
 
     .avatar-ph img,
-    .avatar-circle img {
+    .avatar-circle img,
+    .profile-hero-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -615,11 +616,22 @@
       outline: none;
     }
 
+    .emoji-today-pill {
+      align-self: flex-start;
+      margin: 2px 16px 8px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
     .settings-profile-hero {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px 16px 14px;
+      padding: 8px 16px 14px;
       text-align: center;
       cursor: pointer;
     }
@@ -758,6 +770,459 @@
       top: 2.5px;
     }
 
+    .wa-field-box {
+      border: 2px solid var(--green);
+      border-radius: 14px;
+      padding: 10px 14px;
+      position: relative;
+      margin-bottom: 12px;
+      background: var(--bg);
+    }
+
+    .wa-field-label {
+      font-size: 12px;
+      color: var(--green-dark);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .wa-field-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .check-rule-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .check-rule-row.ok {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Linked Devices styles */
+    .linked-hero-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px 16px 12px;
+    }
+
+    .linked-phone-mock {
+      width: 58px;
+      height: 104px;
+      border-radius: 12px;
+      border: 3px solid #202c33;
+      background: #e9edef;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px;
+    }
+
+    .linked-laptop-mock {
+      width: 124px;
+      height: 78px;
+      border-radius: 10px 10px 3px 3px;
+      border: 3px solid #202c33;
+      background: #e9edef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .linked-laptop-mock::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: -12px;
+      right: -12px;
+      height: 5px;
+      border-radius: 0 0 6px 6px;
+      background: #202c33;
+    }
+
+    .linked-link-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 999px;
+      background: var(--green-bright);
+      color: #092616;
+      font-family: var(--font);
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .linked-link-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .qr-scan-guide-box {
+      margin: 10px auto 18px;
+      width: 245px;
+      height: 165px;
+      border-radius: 14px;
+      background: #f5f5f5;
+      color: #111b21;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+    }
+
+    .qr-guide-pc {
+      width: 108px;
+      height: 74px;
+      border: 2px solid #9ca3af;
+      border-radius: 6px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #4b5563;
+    }
+
+    .qr-guide-phone {
+      width: 58px;
+      height: 98px;
+      border-radius: 10px;
+      background: #1f2937;
+      border: 2px solid #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    /* Subscriptions & Meta One styles */
+    .subs-gradient-bg {
+      background: linear-gradient(155deg, #f3ecff 0%, #ffffff 42%, #e8f5ff 100%);
+    }
+
+    body.dark .subs-gradient-bg {
+      background: linear-gradient(155deg, #1b172b 0%, #111b21 48%, #0f222e 100%);
+    }
+
+    .subs-loader {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      z-index: 85;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(155deg, #f3ecff 0%, #ffffff 50%, #e6f4ff 100%);
+    }
+
+    body.dark .subs-loader {
+      background: linear-gradient(155deg, #1b172b 0%, #111b21 50%, #0f222e 100%);
+    }
+
+    .subs-loader.open {
+      display: flex;
+    }
+
+    .subs-spinner {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 4px solid rgba(59, 130, 246, 0.2);
+      border-top-color: #2563eb;
+      animation: subsSpin 0.8s linear infinite;
+    }
+
+    .wa-green-spinner {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3.5px solid rgba(30, 169, 98, 0.2);
+      border-top-color: var(--green);
+      animation: subsSpin 0.8s linear infinite;
+    }
+
+    @keyframes subsSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .sub-plan-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(17, 27, 33, 0.08);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    body.dark .sub-plan-card {
+      background: rgba(32, 44, 51, 0.92);
+      border-color: var(--border);
+    }
+
+    .sub-badge-plus {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #e7f9ee;
+      color: #16a34a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .sub-badge-meta {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .meta-tier-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(17, 27, 33, 0.08);
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    body.dark .meta-tier-card {
+      background: #202c33;
+      border-color: var(--border);
+    }
+
+    .meta-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 0;
+      font-size: 14.5px;
+    }
+
+    .meta-all-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .profile-photo-wrap {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      margin: 12px auto 22px;
+    }
+
+    .profile-photo-circle {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .profile-cam-btn {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      background: var(--green-bright);
+      color: #fff;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .about-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .about-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .about-select-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .suggestion-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 4px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .suggestion-row:active {
+      background: var(--surface);
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 75;
+      display: none;
+      align-items: flex-end;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .bottom-sheet {
+      width: 100%;
+      background: var(--bg);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 16px 18px 22px;
+      box-shadow: var(--shadow);
+      max-height: 85dvh;
+      overflow-y: auto;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .sheet-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 4px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .primary-pill-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 999px;
+      background: var(--green-bright);
+      color: #0b2918;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .qr-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qr-tab {
+      border: none;
+      background: transparent;
+      padding: 12px;
+      font-family: var(--font);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+
+    .qr-tab.active {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+
     .chat-messages {
       flex: 1;
       overflow-y: auto;
@@ -838,7 +1303,7 @@
       padding: 9px 16px;
       border-radius: 999px;
       font-size: 13px;
-      z-index: 120;
+      z-index: 95;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
@@ -849,29 +1314,27 @@
       opacity: 1;
     }
 
-    /* === VIDEO_2 EXACT LISTS, FAVORITES DETAIL, MUTE DIALOG & ADD TO LIST === */
+    /* === MODULAR STYLES FOR VIDEO_1 / VIDEO_2 LISTS, DETAIL & EDIT === */
     .lists-hero-badges {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 14px 16px 8px;
+      gap: 10px;
+      padding: 16px 16px 8px;
     }
-
-    .lists-badge-sq {
-      width: 52px;
-      height: 40px;
-      border-radius: 12px;
+    .lists-badge-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid var(--green-bright);
       background: var(--green-tint);
-      border: 1.5px solid #9be7b8;
-      color: var(--green);
+      color: var(--green-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
     }
-
     .lists-create-btn {
       width: 100%;
       padding: 13px 16px;
@@ -889,188 +1352,122 @@
       justify-content: center;
       gap: 8px;
     }
-
     .lists-item-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 4px;
+      padding: 13px 4px;
       cursor: pointer;
       min-width: 0;
     }
-
     .lists-item-row:active {
       background: var(--surface);
     }
-
-    .add-green-circle {
-      width: 44px;
-      height: 44px;
+    .lists-plus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .lists-plus-dot {
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: var(--green-bright);
       color: #fff;
-      display: flex;
+      font-size: 12px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
-      font-weight: 500;
-      flex-shrink: 0;
       line-height: 1;
     }
-
-    .favorite-member-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 4px;
+    .plus-promo-sheet {
+      background: linear-gradient(165deg, #f3ecff 0%, #ffffff 45%, #e6f6ec 100%);
     }
-
-    .favorite-remove-btn {
+    body.dark .plus-promo-sheet {
+      background: linear-gradient(165deg, #1d1830 0%, #111b21 50%, #0e261b 100%);
+    }
+    .plus-promo-cta {
+      width: 100%;
+      padding: 13px 18px;
       border: none;
-      background: var(--surface);
-      color: var(--danger);
       border-radius: 999px;
-      padding: 5px 11px;
+      background: var(--green-bright);
+      color: #072414;
       font-family: var(--font);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 15.5px;
+      font-weight: 700;
       cursor: pointer;
     }
-
-    .wa-modal-backdrop {
+    .confirm-dialog-backdrop {
       position: fixed;
       inset: 0;
       max-width: 480px;
       margin: 0 auto;
       background: rgba(0, 0, 0, 0.52);
-      z-index: 100;
+      z-index: 90;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
     }
-
-    .wa-modal-backdrop.open {
+    .confirm-dialog-backdrop.open {
       display: flex;
     }
-
-    .wa-modal-card {
+    .confirm-dialog-box {
       width: 100%;
       background: var(--bg);
       border-radius: 22px;
       padding: 22px 20px 18px;
       box-shadow: var(--shadow);
     }
-
-    .mute-option-row {
+    .focus-bottom-cta {
+      position: sticky;
+      bottom: 0;
+      background: var(--bg);
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .included-pill-card {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 11px 2px;
+      padding: 10px 4px;
       cursor: pointer;
-      font-size: 15.5px;
+      border-radius: 14px;
     }
-
-    .mute-radio {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid var(--muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .mute-radio.checked {
-      border-color: var(--green);
-    }
-
-    .mute-radio.checked::after {
-      content: "";
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-
-    .picker-section-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      padding: 12px 16px 6px;
-    }
-
-    .picker-contact-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 9px 16px;
-      cursor: pointer;
-    }
-
-    .picker-contact-row:active {
+    .included-pill-card:active {
       background: var(--surface);
     }
-
-    .picker-check-circle {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 2px solid var(--muted);
-      display: inline-flex;
+    .included-icon-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
+      font-size: 20px;
       flex-shrink: 0;
-    }
-
-    .picker-check-circle.selected {
-      background: var(--green-bright);
-      border-color: var(--green-bright);
-    }
-
-    .invite-pill-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--green-dark);
-      border-radius: 999px;
-      padding: 5px 14px;
-      font-family: var(--font);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .picker-fab-check {
-      position: absolute;
-      bottom: 22px;
-      left: 20px;
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      border: none;
-      background: var(--green-bright);
-      color: #fff;
-      font-size: 24px;
-      font-weight: 700;
-      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 25;
+      color: var(--text);
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
+    <input id="avatarFileInput" type="file" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event)" />
+
+    <div id="subsLoader" class="subs-loader">
+      <button class="icon-btn" style="position:fixed;top:10px;left:10px;" onclick="cancelSubsLoader()">✕</button>
+      <div class="subs-spinner"></div>
+      <div id="subsLoaderText" style="font-size:14.5px;color:var(--muted);font-weight:500;">قد يستغرق هذا ثواني معدودة...</div>
+    </div>
+
     <!-- MAIN SCREEN -->
     <div id="mainScreen" class="screen active">
       <div class="top-bar">
@@ -1212,8 +1609,8 @@
           <button class="icon-btn" title="بحث في الإعدادات" onclick="openSettingsSearch()">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </button>
-          <button class="icon-btn" title="مشاركة الملف الشخصي / QR" onclick="showToast('مشاركة الملف الشخصي')">⊞</button>
-          <button class="icon-btn" title="تعديل الملف الشخصي" onclick="showToast('الملف الشخصي')">✎</button>
+          <button class="icon-btn" title="مشاركة الملف الشخصي / QR" onclick="openQrScreen('share')">⊞</button>
+          <button class="icon-btn" title="تعديل الملف الشخصي" onclick="openProfileScreen()">✎</button>
         </div>
       </div>
 
@@ -1224,11 +1621,53 @@
       </div>
 
       <div class="scroll-area" id="settingsDefaultBody">
-        <div class="settings-profile-hero" onclick="showToast('الملف الشخصي')">
+        <div class="emoji-today-pill" onclick="openAboutScreen()">اليوم في رموز تعبيرية..</div>
+
+        <div class="settings-profile-hero" onclick="openProfileScreen()">
           <div class="settings-hero-avatar" id="settingsHeroAvatar"></div>
           <div class="settings-hero-name">
             <span id="settingsHeroName">kakashyalsdy</span>
             <span>⌄</span>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openSubscriptionsWithLoader()">
+          <div class="setting-left">
+            <div class="setting-icon">◇</div>
+            <div>
+              <div class="setting-title">الاشتراكات</div>
+              <div class="setting-sub">استكشاف مزايا مميزة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openLinkedDevicesScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">💻</div>
+            <div>
+              <div class="setting-title">الأجهزة المرتبطة</div>
+              <div class="setting-sub">استخدام واتساب على أجهزة أخرى</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openAccountScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">🔑</div>
+            <div>
+              <div class="setting-title">الحساب</div>
+              <div class="setting-sub" id="settingsAccountSub">إشعارات الأمان، تغيير الرقم</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="showToast('الخصوصية: الحسابات المحظورة، الرسائل ذاتية الاختفاء')">
+          <div class="setting-left">
+            <div class="setting-icon">🔒</div>
+            <div>
+              <div class="setting-title">الخصوصية</div>
+              <div class="setting-sub">الحسابات المحظورة، الرسائل ذاتية الاختفاء</div>
+            </div>
           </div>
         </div>
 
@@ -1256,30 +1695,1028 @@
       <div class="scroll-area" id="settingsSearchResults" style="display:none;padding:10px 16px;"></div>
     </div>
 
-    <!-- === LISTS SCREEN (القوائم - MATCHES VIDEO_2) === -->
+    <!-- ACCOUNT SCREEN -->
+    <div id="accountScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openSettingsScreen()">→</button>
+          <div class="sub-title">الحساب</div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" title="المزيد" onclick="toggleAccountMenu(event)">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="19" r="1.5" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="accountMoreMenu" class="dropdown-menu" onclick="event.stopPropagation()">
+        <button class="dropdown-item" onclick="closeAccountMenu(); openAccountInfoRequestScreen()">طلب معلومات الحساب</button>
+        <button class="dropdown-item" style="color:var(--danger);" onclick="closeAccountMenu(); showToast('حذف الحساب')">حذف الحساب</button>
+      </div>
+
+      <div class="scroll-area" style="padding-bottom:28px;">
+        <div class="setting-row" onclick="openAccountSwitcherSheet()">
+          <div class="setting-left">
+            <div class="setting-icon">👤+</div>
+            <div class="setting-title">إضافة حساب</div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-group-title">تسجيل الدخول والأمان</div>
+
+        <div class="setting-row" onclick="openPasskeysScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">🔑</div>
+            <div class="setting-title" id="passkeyRowTitle">مفاتيح المرور</div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openPasswordScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">•••</div>
+            <div class="setting-title" id="passwordRowTitle">كلمة السر</div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openAccountEmailScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">✉️</div>
+            <div class="setting-title">البريد الإلكتروني</div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openTwoStepScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">🔐</div>
+            <div class="setting-title" id="twoStepRowTitle">التحقق بخطوتين</div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openSecurityNotificationsScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">🛡️</div>
+            <div class="setting-title">إشعارات الأمان</div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-group-title">حسابك</div>
+
+        <div class="setting-row" onclick="openAccountUsernameScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">@</div>
+            <div>
+              <div class="setting-title">اسم المستخدم</div>
+              <div class="setting-sub" id="accountUsernameSub" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openChangeNumberScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">📱</div>
+            <div class="setting-title">تغيير رقم الهاتف</div>
+          </div>
+        </div>
+
+        <div class="setting-row" onclick="openAdPreferencesScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">🎚️</div>
+            <div class="setting-title">تفضيلات إعلانات الحالة والقنوات</div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="setting-row" onclick="showToast('تم تسجيل الخروج من الجلسة الحالية')">
+          <div class="setting-left">
+            <div class="setting-icon" style="color:var(--danger);">↪</div>
+            <div class="setting-title" style="color:var(--danger);">تسجيل الخروج</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASSKEYS SCREEN -->
+    <div id="passkeysScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">مفاتيح المرور</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:10px 20px 28px;">
+        <div style="text-align:center;margin:14px 0 22px;">
+          <div style="width:94px;height:94px;margin:0 auto;border-radius:26px;background:var(--green-tint);display:flex;align-items:center;justify-content:center;font-size:42px;">🔑</div>
+          <div style="font-size:21px;font-weight:700;margin-top:16px;">سجّل الدخول بأمان ووفر الحماية لحسابك</div>
+        </div>
+
+        <div class="meta-feature-item">
+          <span style="color:var(--green);font-weight:700;">✓</span>
+          <span>أنشئ رمز مرور لتسجيل الدخول إلى حسابك بطريقة سهلة وآمنة.</span>
+        </div>
+        <div class="meta-feature-item">
+          <span style="font-size:18px;">🪪</span>
+          <span>سجّل الدخول إلى واتساب ببيانات الوجه أو بصمة الإصبع أو قفل الشاشة.</span>
+        </div>
+        <div class="meta-feature-item">
+          <span style="font-size:18px;">🔑</span>
+          <span>يتم تخزين رمز المرور بأمان في مدير كلمات المرور لديك.</span>
+        </div>
+
+        <div id="passkeyCreatedBox" style="display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--green-tint);color:var(--green-dark);font-size:13.5px;font-weight:600;"></div>
+
+        <button class="linked-link-btn" style="margin-top:26px;" onclick="openPasskeyPromptSheet()">إنشاء رمز مرور</button>
+      </div>
+    </div>
+
+    <!-- CREATE PASSWORD SCREEN -->
+    <div id="createPasswordScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title" id="createPasswordHeaderTitle">إنشاء كلمة سر</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div class="wa-field-box">
+          <div class="wa-field-label">كلمة السر</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input id="waPassInput1" class="wa-field-input" type="password" placeholder="أدخل كلمة السر" oninput="validateWaPasswordInputs()" />
+            <button class="icon-btn" style="width:30px;height:30px;font-size:15px;" onclick="toggleInputVisibility('waPassInput1')">👁</button>
+          </div>
+        </div>
+
+        <div class="wa-field-box" style="border-color:var(--border);">
+          <div class="wa-field-label" style="color:var(--muted);">أعد إدخال كلمة السر</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input id="waPassInput2" class="wa-field-input" type="password" placeholder="أعد إدخال كلمة السر" oninput="validateWaPasswordInputs()" />
+            <button class="icon-btn" style="width:30px;height:30px;font-size:15px;" onclick="toggleInputVisibility('waPassInput2')">👁</button>
+          </div>
+        </div>
+
+        <div id="ruleLen" class="check-rule-row"><span>✓</span><span>٨ حروف على الأقل</span></div>
+        <div id="ruleMix" class="check-rule-row"><span>✓</span><span>حرف واحد (١) ورقم واحد (١) على الأقل</span></div>
+        <div id="ruleMatch" class="check-rule-row"><span>✓</span><span>كلمتا السر متطابقتان</span></div>
+
+        <button id="saveWaPasswordBtn" class="linked-link-btn" style="margin-top:24px;" disabled onclick="saveWaPassword()">حفظ</button>
+      </div>
+    </div>
+
+    <!-- ACCOUNT EMAIL SCREEN -->
+    <div id="accountEmailScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">البريد الإلكتروني</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div style="font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:22px;">
+          يساعدنا البريد الإلكتروني في التواصل معك بخصوص تسجيل الدخول أو الدعم أو تحديثات الحساب. ولا يظهر عنوان بريدك الإلكتروني للآخرين.
+          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات البريد الإلكتروني')">معرفة المزيد</span>
+        </div>
+
+        <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">البريد الإلكتروني</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div id="accountEmailDisplay" style="font-size:16px;font-weight:500;direction:ltr;text-align:right;">kakashyalsdy@gmail.com</div>
+          <button class="icon-btn" title="تعديل البريد الإلكتروني" onclick="editAccountEmailPrompt()">✎</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;color:var(--green-dark);font-weight:600;">
+          <span>✓</span>
+          <span>تم التحقق</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECURITY NOTIFICATIONS SCREEN -->
+    <div id="securityNotificationsScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">إشعارات الأمان</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div style="text-align:center;margin-bottom:18px;">
+          <div style="width:74px;height:74px;margin:0 auto 12px;border-radius:20px;background:var(--green-tint);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:34px;">🛡️</div>
+          <div style="font-size:15.5px;font-weight:700;line-height:1.45;">دردشاتك ومكالماتك تتم في خصوصية</div>
+        </div>
+
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.6;">
+          تحافظ خاصية التشفير التام بين الطرفين على خصوصية الرسائل الشخصية والمكالمات بينك وبين الأشخاص الذين تختارهم. لا يمكن لأي شخص آخر ليس طرفاً في الدردشة، حتى واتساب نفسها، قراءة الرسائل أو الاستماع إليها أو مشاركتها. ويشمل هذا:
+        </div>
+
+        <div class="meta-feature-item"><span>💬</span><span>الرسائل النصية والصوتية</span></div>
+        <div class="meta-feature-item"><span>📞</span><span>المكالمات الصوتية ومكالمات الفيديو</span></div>
+        <div class="meta-feature-item"><span>🖼️</span><span>الصور ومقاطع الفيديو والمستندات</span></div>
+        <div class="meta-feature-item"><span>📍</span><span>مشاركة الموقع</span></div>
+        <div class="meta-feature-item"><span>◎</span><span>الحالات الجديدة</span></div>
+
+        <div style="color:#0284c7;font-size:14px;font-weight:600;margin:8px 0 18px;cursor:pointer;" onclick="showToast('معلومات التشفير التام بين الطرفين')">معرفة المزيد</div>
+        <div class="section-divider"></div>
+
+        <div class="setting-row" style="padding:14px 2px;" onclick="toggleSecurityNotificationsSwitch()">
+          <div>
+            <div class="setting-title">إظهار إشعارات الأمان على هذا الجهاز</div>
+            <div class="setting-sub" style="line-height:1.5;margin-top:6px;">
+              يمكنك تلقي إشعارات بتغيّر رمز الأمان المستخدم مع هاتف إحدى جهات الاتصال في دردشة مشفرة تماماً بين الطرفين. إذا كانت لديك أجهزة متعددة، يجب تمكين هذا الإعداد على كل جهاز تريد تلقي الإشعارات عليه.
+              <span style="color:#0284c7;font-weight:600;">معرفة المزيد</span>
+            </div>
+          </div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="secNotifToggle" type="checkbox" checked onchange="onSecurityNotificationsChange(this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- TWO STEP VERIFICATION SCREEN -->
+    <div id="twoStepScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">التحقق بخطوتين</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div style="text-align:center;margin:8px 0 22px;">
+          <div style="width:84px;height:78px;margin:0 auto 12px;border-radius:18px;background:var(--green-tint);display:flex;align-items:center;justify-content:center;font-size:38px;">🔐</div>
+          <div style="font-size:14px;color:var(--muted);line-height:1.55;">
+            ساعد في حماية حسابك عن طريق إعدادات حماية إضافية.
+            <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات التحقق بخطوتين')">معرفة المزيد</span>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="toggleTwoStepRow()">
+          <div class="setting-left">
+            <div class="setting-icon">🔐</div>
+            <div class="setting-title">التحقق بخطوتين</div>
+          </div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="twoStepToggle" type="checkbox" onchange="onTwoStepToggleChange(this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="setting-row" style="padding:14px 2px;" onclick="openTrustedDevicesScreen()">
+          <div>
+            <div class="setting-title">الأجهزة الموثوق بها</div>
+            <div class="setting-sub">عرض قائمة الأجهزة الموثوق بها وإدارتها</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRUSTED DEVICES SCREEN -->
+    <div id="trustedDevicesScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openTwoStepScreen()">→</button>
+          <div class="sub-title">الأجهزة الموثوق بها</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:20px;">
+          عند تفعيل ميزة التحقق بخطوتين، يمكنك تسجيل الدخول بشكل أسرع على الأجهزة التي تثق بها.
+          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات الأجهزة الموثوق بها')">معرفة المزيد</span>
+        </div>
+
+        <div id="trustedDevicesList"></div>
+      </div>
+    </div>
+
+    <!-- RESERVE USERNAME SCREEN -->
+    <div id="accountUsernameScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">حجز اسم المستخدم</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div id="usernameLandingPanel">
+          <div style="text-align:center;margin:8px 0 22px;">
+            <div style="width:92px;height:86px;margin:0 auto 14px;border-radius:22px;background:var(--green-tint);display:flex;align-items:center;justify-content:center;font-size:40px;">@</div>
+            <div style="font-size:21px;font-weight:700;">ستتوفر أسماء المستخدم قريباً. احجز اسمك اليوم.</div>
+          </div>
+
+          <div class="meta-feature-item">
+            <span style="font-size:18px;">🪪</span>
+            <span>سيحافظ اسم المستخدم الخاص بك على خصوصية رقم هاتفك من الأشخاص الذين لا يعرفونه بالفعل.</span>
+          </div>
+          <div class="meta-feature-item">
+            <span style="font-size:18px;">💬</span>
+            <span>يمكنك إضافة مفتاح للتحكم في الأشخاص الذين يمكنهم التواصل معك من خلال اسم المستخدم الخاص بك. <span style="color:#0284c7;font-weight:600;">معرفة المزيد</span></span>
+          </div>
+
+          <button class="linked-link-btn" style="margin-top:24px;" onclick="openUsernameEditorPanel()">إنشاء اسم مستخدم</button>
+          <button class="meta-all-btn" onclick="claimSocialUsername('Instagram')">📷 استخدام اسم مستخدم على Instagram</button>
+          <button class="meta-all-btn" onclick="claimSocialUsername('فيسبوك')"><span style="color:#1877f2;font-weight:800;">f</span> استخدام اسم مستخدم على فيسبوك</button>
+        </div>
+
+        <div id="usernameEditorPanel" style="display:none;">
+          <div class="wa-field-box">
+            <div class="wa-field-label">اسم المستخدم</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input id="reserveUsernameInput" class="wa-field-input" type="text" placeholder="أدخل اسم المستخدم" oninput="toggleReserveUsernameBtn()" />
+              <span style="color:var(--muted);font-size:18px;font-weight:700;">@</span>
+            </div>
+          </div>
+
+          <button id="saveReservedUsernameBtn" class="linked-link-btn" style="margin-top:16px;" disabled onclick="saveReservedUsername()">حفظ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHANGE NUMBER SCREEN -->
+    <div id="changeNumberScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">تغيير الرقم</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:18px 18px 28px;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 22px;">
+          <div style="width:52px;height:64px;border-radius:10px;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;">☎</div>
+          <span style="color:var(--muted);font-size:18px;letter-spacing:3px;">•••</span>
+          <div style="width:52px;height:64px;border-radius:10px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;">☎</div>
+        </div>
+
+        <div style="font-size:14.5px;line-height:1.65;margin-bottom:14px;">
+          يؤدي تغيير رقم هاتفك إلى نقل معلومات حسابك والمجموعات والإعدادات إلى الرقم الجديد، وسلحذف.
+        </div>
+        <div style="font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:14px;">
+          قبل المتابعة، تأكد من إمكانية استلامك رسائل SMS أو مكالمات على رقمك الجديد.
+        </div>
+        <div style="font-size:14px;color:var(--muted);line-height:1.65;">
+          إذا حصلت على رقم هاتف جديد وجهاز جديد، غيّر رقم الهاتف أولاً على هاتفك القديم.
+        </div>
+
+        <button class="linked-link-btn" style="margin-top:28px;" onclick="proceedChangeNumber()">التالي</button>
+      </div>
+    </div>
+
+    <!-- AD PREFERENCES SCREEN -->
+    <div id="adPreferencesScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">تفضيلات الإعلانات</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div style="font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:14px;">
+          يمكنك عرض تفاصيل الإعلان وإخفاء أو إلغاء إخفاء المعلن. توجد الإعلانات في الحالة والقنوات فقط.
+          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات تفضيلات الإعلانات')">معرفة المزيد</span>
+        </div>
+
+        <div class="setting-row" style="padding:14px 2px;" onclick="showToast('أحدث نشاط إعلاني')">
+          <div class="setting-left">
+            <div class="setting-icon">🕒</div>
+            <div class="setting-title">أحدث نشاط إعلاني</div>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:14px 2px;" onclick="openAdvertisersVisitedScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">👤</div>
+            <div class="setting-title">المعلنون الذين شاهدت صفحاتهم</div>
+          </div>
+        </div>
+
+        <div class="section-divider" style="margin:14px 0;"></div>
+
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.55;">
+          🔒 رسائلك الشخصية ومكالماتك وحالاتك <strong>مشفرة تماماً بين الطرفين</strong> ولا يمكن استخدامها لعرض إعلانات عليك.
+        </div>
+      </div>
+    </div>
+
+    <!-- ADVERTISERS VISITED SCREEN -->
+    <div id="advertisersVisitedScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <div class="sub-title">المعلنون الذين شاهدت صفحاتهم</div>
+        </div>
+        <button class="icon-btn" onclick="openAdPreferencesScreen()">→</button>
+      </div>
+
+      <div id="advertisersLoadingBox" style="padding:60px 18px;display:flex;justify-content:center;">
+        <div class="wa-green-spinner"></div>
+      </div>
+
+      <div id="advertisersContentBox" class="scroll-area" style="display:none;padding:12px 18px 28px;">
+        <div style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">
+          اضغط على المعلن لعرضه أو إخفائه أو إلغاء إخفائه.
+        </div>
+        <div id="advertisersList"></div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT INFO REQUEST SCREEN -->
+    <div id="accountInfoRequestScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountScreen()">→</button>
+          <div class="sub-title">طلب معلومات الحساب</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 28px;">
+        <div id="accountInfoSentBox" style="margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:18px;">📄</span>
+            <div style="font-size:15.5px;font-weight:700;">تم إرسال الطلب</div>
+          </div>
+          <div style="font-size:13.5px;color:var(--muted);margin-top:4px;padding-right:30px;">
+            سيتوفر التقرير بتاريخ ١٣ ديسمبر ٢٠٢٦
+          </div>
+        </div>
+
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.6;">
+          سيتم توفير التقرير في ما يقارب ٣ أيام. يبقى التقرير متوفراً لبضعة أسابيع لتتمكن من تنزيله.
+        </div>
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:10px;">
+          يتم إلغاء طلبك إذا أجريت أي تعديلات على حسابك على غرار تغيير رقمك أو حذف حسابك.
+        </div>
+
+        <div class="setting-row" style="padding:14px 2px;" onclick="toggleInfoRow('autoAccountReport')">
+          <div class="setting-left">
+            <div class="setting-icon">🕒</div>
+            <div>
+              <div class="setting-title">إنشاء التقارير تلقائياً</div>
+              <div class="setting-sub">سيتم إنشاء تقرير جديد كل شهر. <span style="color:#0284c7;font-weight:600;" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</span></div>
+            </div>
+          </div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="autoAccountReport" type="checkbox" onchange="onInfoReportToggle('autoAccountReport', this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-group-title" style="padding-right:2px;">نشاط القنوات</div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="requestSpecificReport('نشاط القنوات')">
+          <div class="setting-left">
+            <div class="setting-icon">📄</div>
+            <div>
+              <div class="setting-title">طلب تقرير القنوات</div>
+              <div class="setting-sub" style="line-height:1.5;">أنشئ تقريراً بتحديثات قناتك ومعلوماتها، والذي يمكنك الوصول إليه أو نقله إلى تطبيق آخر. <span style="color:#0284c7;font-weight:600;" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="toggleInfoRow('autoChannelReport')">
+          <div class="setting-left">
+            <div class="setting-icon">🕒</div>
+            <div>
+              <div class="setting-title">إنشاء التقارير تلقائياً</div>
+              <div class="setting-sub">سيتم إنشاء تقرير جديد كل شهر.</div>
+            </div>
+          </div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="autoChannelReport" type="checkbox" onchange="onInfoReportToggle('autoChannelReport', this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-group-title" style="padding-right:2px;">معلومات الإعلانات من الحالة والقنوات</div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="requestSpecificReport('معلومات الإعلانات من الحالة والقنوات')">
+          <div class="setting-left">
+            <div class="setting-icon">📄</div>
+            <div>
+              <div class="setting-title">طلب تقرير الإعلانات</div>
+              <div class="setting-sub" style="line-height:1.5;">يمكنك إنشاء تقرير بمعلومات إعلاناتك من الحالة والقنوات. ويمكنك الوصول إليه أو نقله إلى تطبيق آخر. <span style="color:#0284c7;font-weight:600;" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="toggleInfoRow('autoAdsReport')">
+          <div class="setting-left">
+            <div class="setting-icon">🕒</div>
+            <div>
+              <div class="setting-title">إنشاء التقارير تلقائياً</div>
+              <div class="setting-sub">سيتم إنشاء تقرير جديد كل شهر.</div>
+            </div>
+          </div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="autoAdsReport" type="checkbox" onchange="onInfoReportToggle('autoAdsReport', this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-group-title" style="padding-right:2px;">نشاط المعالجة المراعية للخصوصية</div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="toggleInfoRow('privacyProcessingReport')">
+          <div>
+            <div class="setting-title">السماح بتقارير المعالجة المراعية للخصوصية</div>
+            <div class="setting-sub" style="line-height:1.5;margin-top:4px;">
+              يمكنك إنشاء تقارير على الجهاز عن الطلبات التي إرسالها لجهاز المعالجة المراعية للخصوصية.
+              <span style="color:#0284c7;font-weight:600;" onclick="event.stopPropagation(); openAccountInfoHelpScreen()">معرفة المزيد</span>
+            </div>
+          </div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="privacyProcessingReport" type="checkbox" onchange="onInfoReportToggle('privacyProcessingReport', this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT INFO HELP ARTICLE SCREEN -->
+    <div id="accountInfoHelpScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openAccountInfoRequestScreen()">→</button>
+          <div class="sub-title">مقالة للمساعدة</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:18px 18px 28px;">
+        <div style="font-size:21px;font-weight:700;margin-bottom:14px;">كيفية طلب معلومات الحساب</div>
+        <div style="font-size:14.5px;line-height:1.7;margin-bottom:14px;">
+          يمكنك استخدام خاصية طلب معلومات الحساب لطلب تقرير معلومات حسابك على واتساب وإعداده. لن يتضمن تقرير معلومات الحساب رسائلك الشخصية أو أي معلومات عن القنوات أو الإعلانات.
+        </div>
+        <div style="font-size:14.5px;line-height:1.7;margin-bottom:18px;">
+          <strong>ملاحظة:</strong> لا يمكنك طلب معلومات الحساب على واتساب لنظام التشغيل Windows أو Mac. يجب عليك الانتقال إلى جهازك الأساسي أو استخدام واتساب ويب.
+        </div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:10px;">طلب تقرير</div>
+        <div style="font-size:14px;color:var(--muted);line-height:1.7;">
+          ١. في واتساب، انتقل إلى <strong>الإعدادات</strong> &gt; اضغط على <strong>الحساب</strong> &gt; <strong>طلب معلومات الحساب</strong>.<br />
+          ٢. اضغط على <strong>طلب التقرير</strong>. سيتم تحديث الشاشة إلى حالة <strong>تم إرسال الطلب</strong>.<br />
+          عادةً ما يتوفر التقرير بعد ٣ أيام تقريباً من تاريخ طلبه.
+        </div>
+      </div>
+    </div>
+
+    <!-- LINKED DEVICES SCREEN -->
+    <div id="linkedDevicesScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openSettingsScreen()">→</button>
+          <div class="sub-title">الأجهزة المرتبطة</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:0 18px 24px;">
+        <div class="linked-hero-art">
+          <div class="linked-phone-mock">
+            <span style="color:var(--green);font-weight:700;font-size:15px;">☎</span>
+            <span style="width:24px;height:3px;border-radius:3px;background:#9ca3af;"></span>
+            <span style="width:32px;height:3px;border-radius:3px;background:#9ca3af;"></span>
+          </div>
+          <div class="linked-laptop-mock">
+            <span style="background:var(--green-soft);color:var(--green-dark);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;">♥</span>
+          </div>
+        </div>
+
+        <div style="text-align:center;font-size:22px;font-weight:500;line-height:1.35;margin-top:6px;">
+          استخدام واتساب<br />على أجهزة أخرى
+        </div>
+
+        <div style="text-align:center;font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:10px;">
+          يمكنك ربط الأجهزة الأخرى بهذا الحساب، بما في ذلك الأجهزة التي تعمل بأنظمة Windows وأجهزة Mac والويب.
+          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات الأجهزة المرتبطة')">معرفة المزيد</span>
+        </div>
+
+        <div style="height:1px;background:var(--border);margin:20px -18px 10px;"></div>
+
+        <div style="font-size:13px;color:var(--muted);font-weight:600;padding:4px 0;">الخدمات</div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="openLinkedCalendarsScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">📅</div>
+            <div class="setting-title">التقويمات المرتبطة</div>
+          </div>
+          <span style="color:var(--muted);font-size:18px;">‹</span>
+        </div>
+
+        <div style="margin-top:14px;">
+          <button class="linked-link-btn" onclick="openQrScanDeviceScreen()">ربط جهاز</button>
+        </div>
+
+        <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px;">
+          🔒 رسائلك الشخصية <strong>مشفرة تماما بين الطرفين</strong> على جميع أجهزتك.
+        </div>
+      </div>
+    </div>
+
+    <!-- LINKED CALENDARS SCREEN -->
+    <div id="linkedCalendarsScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openLinkedDevicesScreen()">→</button>
+          <div class="sub-title">التقويمات المرتبطة</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:16px 18px 24px;">
+        <div style="font-size:14.5px;color:var(--muted);line-height:1.55;">
+          يمكنك جدولة مكالمات واتساب مباشرة من تطبيق التقويم.
+          <span style="color:#0284c7;font-weight:600;cursor:pointer;" onclick="showToast('معلومات جدولة المكالمات من التقويم')">معرفة المزيد</span>
+        </div>
+
+        <div style="height:1px;background:var(--border);margin:16px -18px 14px;"></div>
+
+        <div style="font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px;">التقويمات التي يمكنك ربطها</div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="installCalendarPlugin('تقويم Google')">
+          <div class="setting-left">
+            <div style="width:28px;height:28px;border-radius:6px;background:#2563eb;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">31</div>
+            <div>
+              <div class="setting-title">تقويم Google</div>
+              <div class="setting-sub" id="gcalPluginStatus">تثبيت المكون الإضافي</div>
+            </div>
+          </div>
+          <span style="color:var(--muted);font-size:18px;">‹</span>
+        </div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="installCalendarPlugin('Microsoft Outlook')">
+          <div class="setting-left">
+            <div style="width:28px;height:28px;border-radius:6px;background:#0ea5e9;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">O</div>
+            <div>
+              <div class="setting-title">Microsoft Outlook</div>
+              <div class="setting-sub" id="outlookPluginStatus">تثبيت المكون الإضافي</div>
+            </div>
+          </div>
+          <span style="color:var(--muted);font-size:18px;">‹</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- QR SCAN DEVICE SCREEN -->
+    <div id="qrScanDeviceScreen" class="screen" style="background:#000;color:#fff;">
+      <div class="sub-header" style="background:#000;color:#fff;">
+        <div class="sub-header-right">
+          <button class="icon-btn" style="color:#fff;" onclick="openLinkedDevicesScreen()">→</button>
+          <div class="sub-title" style="color:#fff;">مسح ضوئي لرمز QR</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:12px 18px 24px;text-align:center;">
+        <div style="font-size:14.5px;color:#d1d5db;line-height:1.5;margin-bottom:14px;">
+          افتح web.whatsapp.com أو تطبيق الكمبيوتر، أو الأجهزة الأخرى.
+        </div>
+
+        <div class="qr-scan-guide-box">
+          <div class="qr-guide-pc">QR</div>
+          <div class="qr-guide-phone">
+            <div style="width:36px;height:36px;border:2px dashed #4ade80;border-radius:6px;"></div>
+          </div>
+        </div>
+
+        <button class="linked-link-btn" onclick="confirmDeviceQrScan()">موافق</button>
+
+        <div style="margin-top:26px;font-size:14px;color:#e5e7eb;cursor:pointer;" onclick="showToast('الربط برقم الهاتف')">
+          الربط برقم الهاتف بدلاً من ذلك
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBSCRIPTIONS SCREEN -->
+    <div id="subscriptionsScreen" class="screen subs-gradient-bg">
+      <div class="sub-header" style="background:transparent;">
+        <div class="sub-title" style="padding-right:6px;">الاشتراكات</div>
+        <button class="icon-btn" title="إغلاق" onclick="openSettingsScreen()">✕</button>
+      </div>
+
+      <div class="scroll-area" style="padding:4px 16px 24px;">
+        <div style="font-size:14px;color:var(--muted);line-height:1.5;margin-bottom:18px;">
+          يمكنك العثور على اشتراكاتك وإدارتها كلها في مكان واحد.
+        </div>
+
+        <div class="sub-plan-card" style="margin-bottom:12px;" onclick="openWhatsappPlusScreen()">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <div class="sub-badge-plus">★+</div>
+            <div style="min-width:0;">
+              <div style="font-size:16px;font-weight:700;">Whatsapp Plus</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:2px;">طرق أكثر لجعل واتساب يناسبك تماماً.</div>
+            </div>
+          </div>
+          <span style="color:var(--muted);font-size:18px;">‹</span>
+        </div>
+
+        <div class="sub-plan-card" onclick="openMetaOneWithLoader()">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <div class="sub-badge-meta">1</div>
+            <div style="min-width:0;">
+              <div style="font-size:16px;font-weight:700;">Meta One</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:2px;">المزيد من الميزات للتواصل وإنشاء المحتوى وتحقيق التميز.</div>
+            </div>
+          </div>
+          <span style="color:var(--muted);font-size:18px;">‹</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHATSAPP PLUS SCREEN -->
+    <div id="whatsappPlusScreen" class="screen subs-gradient-bg">
+      <div class="sub-header" style="background:transparent;">
+        <div class="sub-title" style="padding-right:6px;">Whatsapp Plus</div>
+        <button class="icon-btn" title="إغلاق" onclick="showScreen('subscriptionsScreen')">✕</button>
+      </div>
+
+      <div class="scroll-area" style="padding:8px 16px 24px;">
+        <div class="meta-tier-card">
+          <div style="font-size:20px;font-weight:700;margin-bottom:4px;">Whatsapp Plus</div>
+          <div style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">طرق أكثر لجعل واتساب يناسبك تماماً.</div>
+
+          <div class="meta-feature-item"><span>🎨</span><span>سمات وألوان مخصصة للدردشات والواجهة</span></div>
+          <div class="meta-feature-item"><span>📌</span><span>تثبيت عدد أكبر من الدردشات في الأعلى</span></div>
+          <div class="meta-feature-item"><span>🔔</span><span>نغمات وتنبيهات مخصصة لكل جهة اتصال</span></div>
+
+          <button class="meta-all-btn" onclick="showToast('جميع مزايا Whatsapp Plus مفعّلة للمعاينة')">عرض كل المزايا</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- META ONE SCREEN -->
+    <div id="metaOneScreen" class="screen subs-gradient-bg">
+      <div class="sub-header" style="background:transparent;">
+        <button class="icon-btn" title="إغلاق" onclick="showScreen('subscriptionsScreen')">✕</button>
+        <div style="width:38px;"></div>
+      </div>
+
+      <div class="scroll-area" style="padding:0 16px 28px;">
+        <div style="text-align:center;margin-bottom:18px;">
+          <div style="font-size:28px;font-weight:700;">Meta One</div>
+          <div style="font-size:14.5px;color:var(--muted);margin-top:4px;">المزيد من الميزات للتواصل وإنشاء المحتوى وتحقيق التميز</div>
+          <div style="font-size:14px;color:var(--muted);margin-top:2px;">اختيار خطتك</div>
+        </div>
+
+        <div class="meta-tier-card">
+          <div style="text-align:center;margin-bottom:14px;">
+            <div style="font-size:21px;font-weight:700;">Core</div>
+            <div style="font-size:13.5px;color:var(--muted);margin-top:2px;">عبر عن نفسك بطرق جديدة</div>
+          </div>
+
+          <div class="meta-feature-item">
+            <span style="color:#2563eb;font-size:18px;">✦</span>
+            <span>استخدام شهري أكثر للذكاء الاصطناعي</span>
+          </div>
+          <div class="meta-feature-item">
+            <span style="font-size:18px;">⊕</span>
+            <span>الحصول على تحسينات حصرية للقصص</span>
+          </div>
+          <div class="meta-feature-item">
+            <span style="font-size:18px;">💬</span>
+            <span>ترقية تجربة المراسلة الخاصة بك</span>
+          </div>
+          <div class="meta-feature-item">
+            <span style="font-size:18px;">🧩</span>
+            <span>تخصيص تطبيقاتك</span>
+          </div>
+
+          <button class="meta-all-btn" onclick="showMetaPlanFeatures('Core')">عرض كل المزايا</button>
+        </div>
+
+        <div class="meta-tier-card">
+          <div style="text-align:center;margin-bottom:14px;">
+            <div style="font-size:21px;font-weight:700;">Premium</div>
+            <div style="font-size:13.5px;color:var(--muted);margin-top:2px;">وسّع نطاق الإمكانات باستخدام Meta AI</div>
+          </div>
+
+          <div class="meta-feature-item">
+            <span style="color:#2563eb;font-size:18px;">✦</span>
+            <span>استخدام شهري موسّع للذكاء الاصطناعي</span>
+          </div>
+          <div class="meta-feature-item">
+            <span style="font-size:18px;">✓</span>
+            <span>كل مزايا Core</span>
+          </div>
+
+          <button class="meta-all-btn" onclick="showMetaPlanFeatures('Premium')">عرض كل المزايا</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE SCREEN -->
+    <div id="profileScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openSettingsScreen()">→</button>
+          <div class="sub-title">الملف الشخصي</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:0 16px 24px;">
+        <div class="profile-photo-wrap">
+          <div class="profile-photo-circle" id="profileBigAvatar" onclick="openPhotoSheet()"></div>
+          <button class="profile-cam-btn" title="تغيير صورة الملف الشخصي" onclick="openPhotoSheet()">📷</button>
+        </div>
+
+        <div class="setting-row" style="padding:14px 4px;" onclick="editProfileNamePrompt()">
+          <div class="setting-left">
+            <div class="setting-icon">👤</div>
+            <div>
+              <div class="setting-sub" style="margin-top:0;">الاسم</div>
+              <div class="setting-title" id="profileNameVal">kakashyalsdy</div>
+            </div>
+          </div>
+          <span style="color:var(--muted);">✎</span>
+        </div>
+
+        <div class="setting-row" style="padding:14px 4px;" onclick="openAboutScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">ⓘ</div>
+            <div>
+              <div class="setting-sub" style="margin-top:0;">حول</div>
+              <div class="setting-title" id="profileAboutVal">تعيين قسم "حول"</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:14px 4px;" onclick="openAccountUsernameScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">@</div>
+            <div>
+              <div class="setting-sub" style="margin-top:0;">اسم المستخدم</div>
+              <div class="setting-title" id="profileUsernameVal">حجز اسم مستخدم</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:14px 4px;" onclick="openChangeNumberScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">📞</div>
+            <div>
+              <div class="setting-sub" style="margin-top:0;">الهاتف</div>
+              <div class="setting-title" id="profilePhoneVal" style="direction:ltr;text-align:right;">+967 780 690 961</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row" style="padding:14px 4px;" onclick="openLinksScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">🔗</div>
+            <div>
+              <div class="setting-sub" style="margin-top:0;">روابط</div>
+              <div class="setting-title" id="profileLinksVal">إضافة روابط</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT SCREEN -->
+    <div id="aboutScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openProfileScreen()">→</button>
+          <div class="sub-title">حول</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:10px 16px 24px;">
+        <div class="about-box">
+          <span style="color:var(--muted);font-size:20px;">☺</span>
+          <input id="aboutInputField" type="text" placeholder="شارك ما تفعله..." />
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+          <button class="about-select-btn" id="aboutDurationBtn" onclick="openDurationSheet()">١ يوم ⌄</button>
+          <button class="about-select-btn" id="aboutAudienceBtn" onclick="openAudienceSheet()">جهات اتصالي ⌄</button>
+        </div>
+
+        <div style="font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:6px;">الاقتراحات</div>
+        <div id="aboutSuggestionsList"></div>
+
+        <button class="primary-pill-btn" onclick="saveAboutFromScreen()">✓ حفظ قسم "حول"</button>
+      </div>
+    </div>
+
+    <!-- LINKS SCREEN -->
+    <div id="linksScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openProfileScreen()">→</button>
+          <div class="sub-title">روابط</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:12px 16px 24px;">
+        <div style="font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:16px;">
+          تساعد إضافة الروابط إلى ملفك الشخصي في واتساب جهات الاتصال على زيارة ملفاتك الشخصية الأخرى بسهولة.
+        </div>
+
+        <div class="setting-row" style="padding:14px 4px;" onclick="addSocialLink('instagram', 'Instagram')">
+          <div class="setting-left">
+            <div class="setting-icon">📷</div>
+            <div>
+              <div class="setting-title">Instagram</div>
+              <div class="setting-sub" id="igLinkSub">غير مضاف</div>
+            </div>
+          </div>
+          <span style="font-size:22px;color:var(--text);">+</span>
+        </div>
+
+        <div class="setting-row" style="padding:14px 4px;" onclick="addSocialLink('facebook', 'فيسبوك')">
+          <div class="setting-left">
+            <div class="setting-icon" style="color:#1877f2;font-weight:700;font-size:20px;">f</div>
+            <div>
+              <div class="setting-title">فيسبوك</div>
+              <div class="setting-sub" id="fbLinkSub">غير مضاف</div>
+            </div>
+          </div>
+          <span style="font-size:22px;color:var(--text);">+</span>
+        </div>
+
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:16px;">
+          لإدارة من يستطيع رؤية روابطك، انتقل إلى <span style="font-weight:700;cursor:pointer;" onclick="showToast('إعدادات الخصوصية')">إعدادات الخصوصية</span>.
+        </div>
+      </div>
+    </div>
+
+    <!-- QR SHARE / SCAN SCREEN -->
+    <div id="qrScreen" class="screen">
+      <div class="sub-header">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openSettingsScreen()">→</button>
+          <div class="sub-title">مشاركة الملف الشخصي</div>
+        </div>
+      </div>
+
+      <div class="qr-tabs">
+        <button id="qrTabShare" class="qr-tab active" onclick="switchQrTab('share')">مشاركة الملف الشخصي</button>
+        <button id="qrTabScan" class="qr-tab" onclick="switchQrTab('scan')">مسح الرمز</button>
+      </div>
+
+      <div id="qrSharePanel" class="scroll-area" style="padding:20px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;">
+        <div style="background:#fff;padding:14px;border-radius:18px;box-shadow:var(--shadow);position:relative;">
+          <div id="qrMatrixBox" style="width:184px;height:184px;display:grid;grid-template-columns:repeat(13,1fr);gap:2px;background:#fff;"></div>
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:10px;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;border:3px solid #fff;">☎</div>
+        </div>
+
+        <div id="qrDisplayName" style="font-size:20px;font-weight:700;margin-top:14px;">kakashyalsdy</div>
+        <div id="qrLinkText" style="font-size:13.5px;color:var(--muted);margin-top:4px;direction:ltr;">wa.me/967780690961</div>
+
+        <div style="font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:12px;">
+          تتيح مشاركة رمز QR الخاص بك للآخرين إضافتك كجهة اتصال، ومشاركة رابط wa.me الخاص بك تتيح للآخرين بدء دردشة معك. <strong>معرفة المزيد</strong>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;margin-top:22px;">
+          <button class="chip" style="padding:10px 6px;" onclick="shareProfileLink()">📤 مشاركة</button>
+          <button class="chip" style="padding:10px 6px;" onclick="showToast('فتح رسائل SMS')">💬 SMS</button>
+          <button class="chip" style="padding:10px 6px;" onclick="copyProfileLink()">📋 نسخ</button>
+          <button class="chip" style="padding:10px 6px;" onclick="showToast('إرسال عبر البريد')">✉️ بريد</button>
+        </div>
+      </div>
+
+      <div id="qrScanPanel" class="scroll-area" style="display:none;padding:24px 18px;text-align:center;">
+        <div style="font-size:15px;color:var(--muted);margin-bottom:14px;">وجّه الكاميرا نحو رمز QR لجهة اتصال</div>
+        <div style="width:210px;height:210px;margin:0 auto 16px;border:3px solid var(--green-bright);border-radius:20px;display:flex;align-items:center;justify-content:center;background:var(--surface);">
+          <span>ماسح رمز QR</span>
+        </div>
+        <button class="primary-pill-btn" onclick="showToast('تم مسح رمز QR بنجاح')">محاكاة مسح رمز QR</button>
+      </div>
+    </div>
+
+    <!-- === LISTS SCREENS (MATCHING VIDEO_2 EXACT FLOW) === -->
+
+    <!-- LISTS SCREEN (القوائم) -->
     <div id="listsScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
-          <button class="icon-btn" onclick="openSettingsScreen()">←</button>
+          <button class="icon-btn" onclick="openSettingsScreen()">→</button>
           <div class="sub-title">القوائم</div>
         </div>
         <div class="top-actions">
-          <button class="icon-btn" title="تعديل القوائم" onclick="showToast('تعديل القوائم')">✎</button>
+          <button class="icon-btn" title="تعديل القوائم" onclick="openEditListsScreen()">✎</button>
         </div>
       </div>
 
       <div class="scroll-area" style="padding:6px 16px 32px;">
         <div class="lists-hero-badges">
-          <div class="lists-badge-sq">♥</div>
-          <div class="lists-badge-sq">💼</div>
-          <div class="lists-badge-sq">+</div>
+          <div class="lists-badge-circle">+</div>
+          <div class="lists-badge-circle">💼</div>
+          <div class="lists-badge-circle">💚</div>
         </div>
 
         <div style="text-align:center;font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:6px;">
           أي قائمة تنشئها تتحول إلى فلتر في أعلى علامة تبويب الدردشات لديك.
         </div>
 
-        <button class="lists-create-btn" onclick="showToast('إنشاء قائمة مخصصة')">
+        <button class="lists-create-btn" onclick="openNewListScreen()">
           <span>+</span>
           <span>إنشاء قائمة مخصصة</span>
         </button>
@@ -1298,113 +2735,338 @@
       </div>
     </div>
 
-    <!-- === FAVORITES / LIST DETAIL SCREEN (← المفضلة - MATCHES VIDEO_2 EXACTLY) === -->
+    <!-- LIST DETAIL SCREEN (Matches video_2: ← غير مقروءة / ← المجموعات / ← المجتمعات / إلخ) -->
     <div id="listDetailScreen" class="screen">
       <div class="sub-header" style="border-bottom:1px solid var(--border);">
         <div class="sub-header-right">
-          <button class="icon-btn" onclick="openListsScreen()">←</button>
-          <div class="sub-title" id="listDetailTitle">المفضلة</div>
+          <button class="icon-btn" onclick="openListsScreen()">→</button>
+          <div class="sub-title" id="listDetailTitle">غير مقروءة</div>
         </div>
         <div class="top-actions">
-          <button class="icon-btn" title="تعديل الترتيب" onclick="showToast('تم تفعيل وضع إعادة الترتيب')">✎</button>
+          <button class="icon-btn" title="حذف القائمة" onclick="promptDeleteFromListDetail()">🗑</button>
         </div>
       </div>
 
-      <div class="scroll-area" style="padding:14px 18px 32px;">
-        <div id="listDetailTopNote" style="font-size:14.5px;color:var(--muted);line-height:1.6;margin-bottom:22px;">
-          استخدم أيقونة القلم الرصاص لإعادة ترتيب كمية الظهور القوائم في علامة تبويب "الدردشات".
-        </div>
+      <div class="scroll-area" style="padding:16px 18px 32px;">
+        <div id="listDetailDescription" style="font-size:14.5px;color:var(--muted);line-height:1.6;margin-bottom:22px;"></div>
 
         <div class="section-group-title" style="padding:0 0 10px;">مضمنة</div>
+        <div id="listDetailIncludedList"></div>
+      </div>
+    </div>
 
-        <div class="lists-item-row" style="padding:8px 2px;" onclick="openAddToListScreen()">
-          <div style="display:flex;align-items:center;gap:14px;">
-            <div class="add-green-circle">+</div>
-            <div class="setting-title">إضافة أشخاص أو مجموعات</div>
+    <!-- NEW LIST SCREEN (قائمة جديدة) -->
+    <div id="newListScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openListsScreen()">✕</button>
+          <div class="sub-title">قائمة جديدة</div>
+        </div>
+        <div class="top-actions">
+          <button id="saveNewListHeaderBtn" class="icon-btn" style="color:var(--green);font-weight:700;" onclick="saveCustomList()" title="حفظ">✓</button>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 16px 32px;">
+        <div class="wa-field-box" style="display:flex;align-items:center;gap:10px;">
+          <button type="button" class="icon-btn" style="width:30px;height:30px;font-size:18px;" onclick="insertListEmoji()">☺</button>
+          <input id="newListNameInput" class="wa-field-input" type="text" placeholder="مثال: العمل، الأصدقاء" oninput="onNewListInput()" />
+        </div>
+
+        <div style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:14px;">
+          أي قائمة تنشئها تصير فلتر في أعلى علامة تبويب الدردشات لديك.
+        </div>
+
+        <div class="lists-plus-badge" onclick="openPlusPromoSheet('lists')">
+          <span class="lists-plus-dot">+</span>
+          <span>Whatsapp Plus</span>
+        </div>
+
+        <div class="setting-row" style="padding:12px 4px;" onclick="openFocusScheduleScreen()">
+          <div class="setting-left">
+            <div class="setting-icon">🔔</div>
+            <div>
+              <div class="setting-title">الجدول الزمني لوضع التركيز</div>
+              <div class="setting-sub" id="newListFocusSub"></div>
+            </div>
           </div>
         </div>
 
-        <div id="favoriteMembersContainer" style="margin-top:6px;"></div>
+        <div class="setting-row" style="padding:12px 4px;" onclick="openPlusPromoSheet('theme')">
+          <div class="setting-left">
+            <div class="setting-icon">🎨</div>
+            <div>
+              <div class="setting-title">السمة</div>
+              <div class="setting-sub" id="newListThemeSub"></div>
+            </div>
+          </div>
+        </div>
 
-        <div class="section-divider" style="margin:18px -18px 14px;"></div>
+        <div class="setting-row" style="padding:12px 4px;" onclick="openPlusPromoSheet('ringtone')">
+          <div class="setting-left">
+            <div class="setting-icon">🔔</div>
+            <div>
+              <div class="setting-title">نغمة الرنين</div>
+              <div class="setting-sub" id="newListRingtoneSub">افتراضي</div>
+            </div>
+          </div>
+        </div>
 
-        <div class="section-group-title" style="padding:0 0 6px;">الإشعارات</div>
+        <div class="setting-row" style="padding:12px 4px;" onclick="openPlusPromoSheet('notif')">
+          <div class="setting-left">
+            <div class="setting-icon">🔔</div>
+            <div>
+              <div class="setting-title">نغمة الإشعارات</div>
+              <div class="setting-sub" id="newListNotifSub">افتراضي</div>
+            </div>
+          </div>
+        </div>
 
-        <div class="setting-row" style="padding:10px 2px;" onclick="toggleMuteFavoritesSwitch()">
-          <div class="setting-title">كتم الإشعارات</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px;">
+          اشترك في Whatsapp Plus لتخصيص قوائمك، وتثبيت دردشات إضافية، وغير ذلك المزيد.
+          <span style="color:var(--green-dark);font-weight:700;cursor:pointer;" onclick="openPlusPromoSheet('explore')">استكشاف المزايا</span>
+        </div>
+
+        <button id="addPeopleOrGroupsBtn" class="primary-pill-btn" style="margin-top:26px;" disabled onclick="addPeopleToNewList()">إضافة أشخاص أو مجموعات</button>
+      </div>
+    </div>
+
+    <!-- EDIT LISTS SCREEN (تعديل القوائم) -->
+    <div id="editListsScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openListsScreen()">✕</button>
+          <div class="sub-title">تعديل القوائم</div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" style="color:var(--green);font-weight:700;" onclick="openListsScreen()" title="تم">✓</button>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:10px 14px 32px;">
+        <div style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:12px;">
+          يمكنك هنا تعديل القوائم والغائها أو إعادة ترتيب كمية ظهورها في علامة تبويب "الدردشات".
+        </div>
+
+        <div class="section-group-title" style="padding:6px 2px;">قوائمك</div>
+        <div id="editActiveListsContainer"></div>
+
+        <div id="editPresetsSection" style="display:none;margin-top:16px;">
+          <div class="section-divider" style="margin-bottom:10px;"></div>
+          <div class="section-group-title" style="padding:6px 2px;">التعيينات المسبقة المتوفرة</div>
+          <div style="font-size:13px;color:var(--muted);padding:0 2px 8px;line-height:1.5;">
+            إذا أزلت قائمة تم تعيينها مسبقاً، مثل قائمة "غير مقروءة" أو "المجموعات"، فستصير متوفرة هنا.
+          </div>
+          <div id="editAvailablePresetsContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOCUS SCHEDULE SCREEN (الجدول الزمني لوضع التركيز) -->
+    <div id="focusScheduleScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="showScreen('newListScreen')">→</button>
+          <div class="sub-title">الجدول الزمني لوضع التركيز</div>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:14px 18px 24px;">
+        <div class="setting-row" style="padding:10px 2px;" onclick="toggleFocusScheduleSwitch()">
+          <div class="setting-title">تشغيل الجدول الزمني</div>
           <label class="wa-switch" onclick="event.stopPropagation()">
-            <input id="muteFavoritesToggle" type="checkbox" onchange="onMuteFavoritesToggleChange(this.checked)" />
+            <input id="focusScheduleToggle" type="checkbox" onchange="onFocusScheduleToggle(this.checked)" />
             <span class="wa-slider"></span>
           </label>
         </div>
 
-        <div id="muteFavoritesStatusText" style="font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:8px;">
-          يمكنك هنا تعديل المفضلة أو إعادة ترتيب كيفية ظهور عناصرها في علامة تبويب المكالمات.
-        </div>
-      </div>
-    </div>
+        <div class="section-group-title" style="padding:14px 2px 6px;">الأوقات المسموح بها</div>
 
-    <!-- === ADD TO LIST SCREEN (← إضافة إلى القائمة - MATCHES VIDEO_2 EXACTLY) === -->
-    <div id="addToListScreen" class="screen">
-      <div id="addToListNormalHeader" class="sub-header" style="border-bottom:1px solid var(--border);">
-        <div class="sub-header-right">
-          <button class="icon-btn" onclick="openListDetailScreen('preset_fav')">←</button>
-          <div>
-            <div class="sub-title">إضافة إلى القائمة</div>
-            <div id="addToListSelectedCount" style="font-size:12px;color:var(--muted);"></div>
+        <div class="setting-row" style="padding:12px 2px;" onclick="editFocusScheduleSlot()">
+          <div class="setting-left">
+            <div class="setting-icon">🕒</div>
+            <div class="setting-title" id="focusScheduleTimeRange">الاثنين–الجمعة، ٩ ص - ٥م</div>
+          </div>
+          <span style="color:var(--muted);">✎</span>
+        </div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="addFocusScheduleSlot()">
+          <div class="setting-left">
+            <div class="setting-icon" style="font-size:20px;font-weight:700;">+</div>
+            <div class="setting-title">إضافة أوقات</div>
           </div>
         </div>
-        <div class="top-actions">
-          <button class="icon-btn" title="بحث" onclick="openPickerSearch()">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          </button>
+
+        <div class="section-group-title" style="padding:14px 2px 6px;">خارج الأوقات المسموح بها</div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="toggleFocusOptionRow('muteOutsideFocus')">
+          <div class="setting-title">كتم صوت هذه الدردشات</div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="muteOutsideFocus" type="checkbox" checked onchange="onFocusOptionChange('muteOutsideFocus', this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row" style="padding:12px 2px;" onclick="toggleFocusOptionRow('hideOutsideFocus')">
+          <div class="setting-title">إخفاء هذه الدردشات</div>
+          <label class="wa-switch" onclick="event.stopPropagation()">
+            <input id="hideOutsideFocus" type="checkbox" onchange="onFocusOptionChange('hideOutsideFocus', this.checked)" />
+            <span class="wa-slider"></span>
+          </label>
         </div>
       </div>
 
-      <div id="addToListSearchHeader" class="sub-header" style="display:none;border-bottom:1px solid var(--border);">
-        <button class="icon-btn" onclick="closePickerSearch()">←</button>
-        <input id="pickerSearchInput" class="sub-search-input" type="text" placeholder="بحث..." oninput="renderPickerContacts()" />
-        <button class="icon-btn" onclick="clearPickerSearch()">✕</button>
-      </div>
-
-      <div class="scroll-area" style="padding:0 0 90px;">
-        <div style="font-size:13.5px;color:var(--muted);line-height:1.55;padding:12px 16px 8px;">
-          أضف أشخاصاً أو مجموعات قدراً ما تشاء. ولا يمكن لأحد سواك رؤية العناصر المتضمنة في قوائمك.
+      <div class="focus-bottom-cta">
+        <div style="text-align:center;font-size:13px;color:var(--muted);margin-bottom:10px;">
+          عيّن جداول زمنية للتركيز من خلال Whatsapp Plus.
         </div>
-
-        <div id="pickerContactsContainer"></div>
+        <button class="plus-promo-cta" onclick="openPlusPromoSheet('focus')">
+          <span>✚</span>
+          <span>الحصول على Whatsapp Plus</span>
+        </button>
       </div>
-
-      <button type="button" class="picker-fab-check" title="حفظ المحددين" onclick="confirmAddContactsToFavorites()">✓</button>
     </div>
 
-    <!-- MUTE NOTIFICATIONS MODAL (كتم صوت إشعارات الرسائل - MATCHES VIDEO_2) -->
-    <div id="muteModalBackdrop" class="wa-modal-backdrop" onclick="cancelMuteDialog()">
-      <div class="wa-modal-card" onclick="event.stopPropagation()">
-        <div style="font-size:18.5px;font-weight:700;margin-bottom:12px;">كتم صوت إشعارات الرسائل</div>
-        <div style="font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:8px;">
-          لن يرى الأعضاء الآخرون أنك كتمت هذه الدردشات، وستظل تتلقى إشعارات إذا تم ذكرك.
-        </div>
-        <div style="font-size:14px;color:var(--muted);margin-bottom:14px;">
-          كتم صوت جميع الدردشات في المفضلة
+    <!-- ACCOUNT SWITCHER SHEET -->
+    <div id="accountSwitcherBackdrop" class="sheet-backdrop" onclick="closeSheets()">
+      <div class="bottom-sheet" onclick="event.stopPropagation()">
+        <div style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">
+          يمكنك إضافة حساب واتساب آخر للتبديل بين حساباتك بسهولة.
         </div>
 
-        <div class="mute-option-row" onclick="selectMuteDuration('8h')">
-          <span class="mute-radio" id="muteOpt_8h"></span>
-          <span>٨ ساعات</span>
-        </div>
-        <div class="mute-option-row" onclick="selectMuteDuration('1w')">
-          <span class="mute-radio" id="muteOpt_1w"></span>
-          <span>أسبوع</span>
-        </div>
-        <div class="mute-option-row" onclick="selectMuteDuration('always')">
-          <span class="mute-radio" id="muteOpt_always"></span>
-          <span>دائماً</span>
+        <div class="setting-row" style="padding:10px 4px;" onclick="closeSheets(); showToast('الحساب النشط حالياً')">
+          <div class="setting-left">
+            <div class="avatar-circle" id="switcherActiveAvatar" style="width:44px;height:44px;font-size:16px;"></div>
+            <div>
+              <div class="setting-title" id="switcherActiveName">kakashyalsdy</div>
+              <div class="setting-sub" id="switcherActivePhone" style="direction:ltr;text-align:right;">+967 780 690 961</div>
+            </div>
+          </div>
+          <span style="color:var(--green);font-size:20px;font-weight:700;">✓</span>
         </div>
 
-        <div style="display:flex;align-items:center;justify-content:flex-end;gap:24px;margin-top:18px;">
-          <button type="button" style="border:none;background:transparent;color:var(--green-dark);font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;" onclick="cancelMuteDialog()">إلغاء</button>
-          <button type="button" style="border:none;background:transparent;color:var(--green-dark);font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;" onclick="confirmMuteFavorites()">موافق</button>
+        <div class="setting-row" style="padding:12px 4px;" onclick="addExtraWhatsappAccount()">
+          <div class="setting-left">
+            <div class="avatar-circle" style="width:40px;height:40px;background:var(--surface);font-size:20px;color:var(--text);">+</div>
+            <div class="setting-title">إضافة حساب واتساب</div>
+          </div>
+        </div>
+
+        <div class="section-divider" style="margin:10px 0;"></div>
+        <div style="font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:8px;">ملفات شخصية أخرى</div>
+
+        <div class="setting-row" style="padding:10px 4px;" onclick="closeSheets(); showToast('إضافة ملف شخصي آخر')">
+          <div class="setting-left">
+            <div class="avatar-circle" style="width:40px;height:40px;background:var(--surface);font-size:20px;color:var(--text);">+</div>
+            <div class="setting-title">إضافة ملف شخصي آخر</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASSKEY PROMPT SHEET -->
+    <div id="passkeyPromptBackdrop" class="sheet-backdrop" onclick="closeSheets()">
+      <div class="bottom-sheet" onclick="event.stopPropagation()">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;">
+            <span style="color:var(--green);font-size:20px;">☎</span>
+            <span>واتساب</span>
+          </div>
+          <button class="icon-btn" onclick="closeSheets()">✕</button>
+        </div>
+
+        <div style="font-size:18px;font-weight:700;line-height:1.4;margin-bottom:8px;">
+          هل تريد إنشاء مفتاح مرور لتسجيل الدخول إلى "واتساب"؟
+        </div>
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:14px;">
+          سيتم حفظ مفتاح المرور هذا في "مدير كلمات المرور في Google" ضمن الحساب <span id="passkeyGoogleAccount">kakashyalsdy@gmail.com</span>. يمكنك استخدامه على الأجهزة الأخرى، وسيتم استخدام قفل الشاشة لتشعير بياناتك.
+        </div>
+
+        <div style="padding:12px;border-radius:14px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div>
+            <div style="font-weight:700;font-size:14.5px;direction:ltr;text-align:right;">0961*********</div>
+            <div style="font-size:12.5px;color:var(--muted);">مفتاح مرور</div>
+          </div>
+          <span style="font-size:20px;">🔑</span>
+        </div>
+
+        <button class="linked-link-btn" onclick="confirmCreatePasskey()">متابعة</button>
+      </div>
+    </div>
+
+    <!-- PHOTO SHEET -->
+    <div id="photoSheetBackdrop" class="sheet-backdrop" onclick="closePhotoSheet()">
+      <div class="bottom-sheet" onclick="event.stopPropagation()">
+        <div class="sheet-header">
+          <button class="icon-btn" style="color:var(--danger);" title="حذف الصورة" onclick="deleteProfilePhoto()">🗑️</button>
+          <div class="sheet-title">صورة الملف الشخصي</div>
+          <button class="icon-btn" onclick="closePhotoSheet()">✕</button>
+        </div>
+        <div class="sheet-option" onclick="closePhotoSheet(); showToast('تشغيل الكاميرا')"><span>الكاميرا</span><span>📷</span></div>
+        <div class="sheet-option" onclick="closePhotoSheet(); document.getElementById('avatarFileInput').click()"><span>المعرض</span><span>🖼️</span></div>
+        <div class="sheet-option" onclick="closePhotoSheet(); showToast('استيراد من فيسبوك')"><span>استيراد من فيسبوك</span><span>f</span></div>
+        <div class="sheet-option" onclick="closePhotoSheet(); generateAiAvatar()"><span>صور الذكاء الاصطناعي</span><span>✨</span></div>
+      </div>
+    </div>
+
+    <!-- DURATION SHEET -->
+    <div id="durationSheetBackdrop" class="sheet-backdrop" onclick="closeSheets()">
+      <div class="bottom-sheet" onclick="event.stopPropagation()">
+        <div class="sheet-title" style="text-align:center;margin-bottom:12px;">المدة</div>
+        <div id="durationOptionsList"></div>
+        <button class="primary-pill-btn" onclick="closeSheets()">تحديد</button>
+      </div>
+    </div>
+
+    <!-- AUDIENCE SHEET -->
+    <div id="audienceSheetBackdrop" class="sheet-backdrop" onclick="closeSheets()">
+      <div class="bottom-sheet" onclick="event.stopPropagation()">
+        <div class="sheet-title" style="text-align:center;margin-bottom:12px;">من يمكنه رؤية قسم "حول" الخاص بي</div>
+        <div id="audienceOptionsList"></div>
+        <button class="primary-pill-btn" onclick="closeSheets()">تم</button>
+      </div>
+    </div>
+
+    <!-- WHATSAPP PLUS PROMO SHEET -->
+    <div id="plusPromoBackdrop" class="sheet-backdrop" onclick="closeSheets()">
+      <div class="bottom-sheet plus-promo-sheet" onclick="event.stopPropagation()">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <button class="icon-btn" onclick="closeSheets()">✕</button>
+          <div style="width:38px;"></div>
+        </div>
+
+        <div style="text-align:center;margin-bottom:14px;">
+          <div style="width:66px;height:66px;margin:0 auto 10px;border-radius:18px;background:var(--green-tint);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;">☎+</div>
+          <div style="font-size:21px;font-weight:700;line-height:1.35;">جرّب Whatsapp Plus</div>
+          <div style="font-size:15.5px;font-weight:600;color:var(--muted);margin-top:2px;">مجاناً لمدة شهر واحد</div>
+          <div style="font-size:13.5px;color:var(--muted);margin-top:4px;">طرق أكثر لجعل واتساب يناسبك تماماً</div>
+        </div>
+
+        <div id="plusPromoFeaturesBox" style="background:rgba(255,255,255,0.72);border-radius:16px;padding:10px 14px;margin-bottom:14px;">
+          <div class="meta-feature-item"><span>🎨</span><span>تغيير سمة تطبيقك</span></div>
+          <div class="meta-feature-item"><span>🔔</span><span>الحصول على نغمات رنين حصرية</span></div>
+          <div class="meta-feature-item"><span>📌</span><span>تثبيت دردشات إضافية</span></div>
+          <div class="meta-feature-item"><span>☺</span><span>اختيار انفعالاتك الافتراضية</span></div>
+          <div class="meta-feature-item"><span>⏰</span><span>تعيين الجداول الزمنية للتركيز</span></div>
+        </div>
+
+        <div style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-bottom:12px;">
+          بالمتابعة، فإنك توافق على شروط الخدمة وسياسة الخصوصية من Meta. يُجدد اشتراك Meta هذا حتى يُلغى. تعرف على المزيد
+        </div>
+
+        <button class="plus-promo-cta" onclick="activatePlusTrialFromSheet()">تجربة مقابل 0,00 US$</button>
+        <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px;">يمكنك الإلغاء في أي وقت.</div>
+      </div>
+    </div>
+
+    <!-- CONFIRM DELETE LIST DIALOG -->
+    <div id="confirmDeleteListBackdrop" class="confirm-dialog-backdrop" onclick="closeDeleteListDialog()">
+      <div class="confirm-dialog-box" onclick="event.stopPropagation()">
+        <div id="confirmDeleteListTitle" style="font-size:19px;font-weight:700;margin-bottom:10px;">هل تريد حذف القائمة؟</div>
+        <div id="confirmDeleteListBody" style="font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px;"></div>
+        <div style="display:flex;align-items:center;justify-content:flex-end;gap:22px;">
+          <button type="button" style="border:none;background:transparent;color:var(--green-dark);font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;" onclick="closeDeleteListDialog()">إلغاء</button>
+          <button type="button" style="border:none;background:transparent;color:var(--danger);font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;" onclick="confirmDeleteListAction()">حذف</button>
         </div>
       </div>
     </div>
@@ -1413,40 +3075,95 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "whatsapp_video2_match_v1";
+    const STORAGE_KEY = "whatsapp_match_video1_v1";
 
-    const PICKER_CONTACTS = [
-      { id: "meta_ai", name: "Meta AI", sub: "", section: "frequent", verified: true, badge: "AI", bg: "#e0f2fe", fg: "#0284c7" },
-      { id: "um_nada", name: "ام نداء", sub: "", section: "frequent", avatar: "ن" },
-      { id: "um_abdelhakim", name: "ام عبدالحكيم", sub: "", section: "frequent", avatar: "ع" },
-      { id: "wathiqa", name: "الواثقة بالله", sub: "", section: "recent", avatar: "و" },
-      { id: "um_tawfiq", name: "ام توفيق", sub: "", section: "recent", avatar: "ت" },
-      { id: "ahmed", name: "ahmed", sub: "", section: "recent", avatar: "A" },
-      { id: "ibrahim", name: "ابراهيم", sub: "", section: "recent", avatar: "إ" },
-      { id: "nasser", name: "ناصر خالد 78", sub: "", section: "recent", avatar: "ن" },
-      { id: "mohammed_khaled", name: "محمد خالد", sub: "", section: "recent", avatar: "م" },
-      { id: "nasser_bro", name: "ناصر اخي", sub: "", section: "recent", avatar: "ن" },
-      { id: "um_ahmed", name: "ام احمد", sub: "", section: "recent", avatar: "أ" },
-      { id: "amal", name: "أمل", sub: "", section: "recent", avatar: "أ" },
-      { id: "nada", name: "نداء", sub: "", section: "recent", avatar: "ن" },
-      { id: "qadriya", name: "قدريه", sub: "", section: "recent", avatar: "ق" },
-      { id: "um_taha", name: "ام طه", sub: "", section: "recent", avatar: "ط" },
-      { id: "bro_yahya", name: "اخي يحيى", sub: "", section: "recent", avatar: "ي" },
-      { id: "yasmin", name: "ياسمين", sub: "", section: "recent", avatar: "ي" },
-      { id: "marwa_1", name: "مروى", sub: "", section: "recent", avatar: "م" },
-      { id: "marwa_2", name: "مروى", sub: "", section: "recent", avatar: "م" },
-      { id: "abu_mohammed", name: "أبو محمد", sub: "", section: "recent", avatar: "أ" },
-      { id: "hourieh_mobile", name: "حوريه موبايل", sub: "", section: "invite", avatar: "ح" },
-      { id: "mareb", name: "مارب", sub: "", section: "invite", avatar: "م" }
+    const ABOUT_SUGGESTIONS = [
+      { emoji: "🌙", text: "غير متاح، أترك رسالة" },
+      { emoji: "🥳", text: "نائم" },
+      { emoji: "💼", text: "في العمل" },
+      { emoji: "✈️", text: "مسافر" },
+      { emoji: "💪", text: "في النادي الرياضي" },
+      { emoji: "", text: "أرض الأمل" }
     ];
+
+    const DURATION_OPTS = ["١ ساعة", "٨ ساعات", "١ يوم", "٢ يومان", "١ أسبوع", "مخصص"];
+    const AUDIENCE_OPTS = ["الكل", "جهات اتصالي", "جهات اتصالي باستثناء...", "لا أحد"];
+
+    const SETTINGS_SEARCH_INDEX = [
+      { title: "إضافة حساب", section: "الحساب", action: "openAccountScreen()" },
+      { title: "مفاتيح المرور", section: "الحساب", action: "openPasskeysScreen()" },
+      { title: "كلمة السر", section: "الحساب", action: "openPasswordScreen()" },
+      { title: "البريد الإلكتروني", section: "الحساب", action: "openAccountEmailScreen()" },
+      { title: "التحقق بخطوتين", section: "الحساب", action: "openTwoStepScreen()" },
+      { title: "إشعارات الأمان", section: "الحساب", action: "openSecurityNotificationsScreen()" },
+      { title: "اسم المستخدم", section: "الحساب", action: "openAccountUsernameScreen()" },
+      { title: "تغيير رقم الهاتف", section: "الحساب", action: "openChangeNumberScreen()" },
+      { title: "تفضيلات إعلانات الحالة والقنوات", section: "الحساب", action: "openAdPreferencesScreen()" },
+      { title: "المعلنون الذين شاهدت صفحاتهم", section: "الحساب", action: "openAdvertisersVisitedScreen()" },
+      { title: "طلب معلومات الحساب", section: "الحساب", action: "openAccountInfoRequestScreen()" },
+      { title: "حذف الحساب", section: "الحساب", action: "showToast('إعدادات حذف الحساب')" },
+      { title: "تسجيل الخروج", section: "الحساب", action: "showToast('تسجيل الخروج')" },
+      { title: "الاشتراكات", section: "الاشتراكات", action: "openSubscriptionsWithLoader()" },
+      { title: "Whatsapp Plus", section: "الاشتراكات", action: "openWhatsappPlusScreen()" },
+      { title: "Meta One", section: "الاشتراكات", action: "openMetaOneWithLoader()" },
+      { title: "الأجهزة المرتبطة", section: "الأجهزة المرتبطة", action: "openLinkedDevicesScreen()" },
+      { title: "التقويمات المرتبطة", section: "الأجهزة المرتبطة", action: "openLinkedCalendarsScreen()" },
+      { title: "القوائم", section: "الإعدادات", action: "openListsScreen()" },
+      { title: "إنشاء قائمة مخصصة", section: "القوائم", action: "openNewListScreen()" },
+      { title: "تعديل القوائم", section: "القوائم", action: "openEditListsScreen()" },
+      { title: "الجدول الزمني لوضع التركيز", section: "القوائم", action: "openFocusScheduleScreen()" },
+      { title: "حول", section: "الملف الشخصي", action: "openAboutScreen()" },
+      { title: "روابط", section: "الملف الشخصي", action: "openLinksScreen()" }
+    ];
+
+    function makeDefaultAvatarDataUrl() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f2027"/><stop offset="100%" stop-color="#2c5364"/></linearGradient></defs>
+        <rect width="240" height="240" fill="url(#g)"/>
+        <circle cx="195" cy="48" r="14" fill="#fff3b0" opacity="0.9"/>
+        <rect x="75" y="108" width="90" height="82" rx="6" fill="#181a1b"/>
+        <rect x="95" y="82" width="50" height="26" rx="4" fill="#181a1b"/>
+        <path d="M92 146h56v44H92z" fill="#f5c542" opacity="0.85"/>
+        <rect x="0" y="190" width="240" height="50" fill="#d8d3c8"/>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
 
     const defaultState = {
       activeTab: "chats",
       filter: "all",
       darkMode: false,
       activeChatId: "ahmed",
+      linkedCalendars: { gcal: false, outlook: false },
+      accountSecurity: {
+        passkeyEnabled: false,
+        passwordSet: false,
+        email: "kakashyalsdy@gmail.com",
+        securityNotifications: true,
+        twoStepEnabled: false,
+        trustedDevices: ["Xiaomi-M2006C3LC"],
+        reservedUsername: "",
+        autoAccountReport: false,
+        autoChannelReport: false,
+        autoAdsReport: false,
+        privacyProcessingReport: false,
+        advertisers: [
+          { id: "adv1", name: "Hijazi Apartments", badge: "H", bg: "#111827", fg: "#d4af37", hidden: false },
+          { id: "adv2", name: "Lost Dutchman Leather Goods", badge: "LD", bg: "#1f2937", fg: "#f3f4f6", hidden: false },
+          { id: "adv3", name: "كوتش أحمد القدسي | تسويق وذكاء اصطناعي", badge: "AI", bg: "#7f1d1d", fg: "#ffffff", hidden: false },
+          { id: "adv4", name: "مركز حور العين للتجميل", badge: "✦", bg: "#fdf2f8", fg: "#9d174d", hidden: false },
+          { id: "adv5", name: "الصادق للاثاث الملكي", badge: "♛", bg: "#fefce8", fg: "#854d0e", hidden: false }
+        ]
+      },
       profile: {
-        name: "kakashyalsdy"
+        name: "kakashyalsdy",
+        about: 'تعيين قسم "حول"',
+        aboutDuration: "١ يوم",
+        aboutAudience: "جهات اتصالي",
+        username: "حجز اسم مستخدم",
+        phone: "+967 780 690 961",
+        avatarUrl: makeDefaultAvatarDataUrl(),
+        links: { instagram: "", facebook: "" }
       },
       statuses: [
         { id: "st1", author: "حالتي", isMe: true, unseen: false, text: "إضافة حالة" },
@@ -1528,21 +3245,27 @@
       ],
       listsFeature: {
         items: [
-          { id: "preset_unread", name: "غير مقروءة", subtitle: "تعيين مسبق", isPreset: true },
-          { id: "preset_fav", name: "المفضلة", subtitle: "إضافة أشخاص أو مجموعات", isPreset: true },
-          { id: "preset_groups", name: "المجموعات", subtitle: "تعيين مسبق", isPreset: true },
-          { id: "preset_people", name: "الأشخاص", subtitle: "تعيين مسبق", isPreset: true },
-          { id: "preset_communities", name: "المجتمعات", subtitle: "تعيين مسبق", isPreset: true }
+          { id: "preset_unread", name: "غير مقروءة", subtitle: "تعيين مسبق", isPreset: true, custom: false },
+          { id: "preset_fav", name: "المفضلة", subtitle: "إضافة أشخاص أو مجموعات", isPreset: true, custom: false },
+          { id: "preset_groups", name: "المجموعات", subtitle: "تعيين مسبق", isPreset: true, custom: false },
+          { id: "preset_people", name: "الأشخاص", subtitle: "تعيين مسبق", isPreset: true, custom: false },
+          { id: "preset_communities", name: "المجتمعات", subtitle: "تعيين مسبق", isPreset: true, custom: false }
         ],
-        favoriteIds: [],
-        mutedFavorites: false,
-        muteDuration: "8h"
+        focusSchedule: {
+          enabled: false,
+          timeRange: "الاثنين–الجمعة، ٩ ص - ٥م",
+          muteOutside: true,
+          hideOutside: false
+        },
+        plusTrialActive: false
       }
     };
 
     let state = loadState();
-    let tempMuteDuration = state.listsFeature.muteDuration || "8h";
-    let tempSelectedIds = new Set(state.listsFeature.favoriteIds || []);
+    let subsLoaderTimer = null;
+    let passwordModeContext = "password";
+    let pendingDeleteListId = null;
+    let activeInspectedListId = null;
 
     function loadState() {
       try {
@@ -1552,11 +3275,32 @@
         return {
           ...structuredClone(defaultState),
           ...p,
-          profile: { ...structuredClone(defaultState.profile), ...(p.profile || {}) },
+          linkedCalendars: { ...structuredClone(defaultState.linkedCalendars), ...(p.linkedCalendars || {}) },
+          accountSecurity: {
+            ...structuredClone(defaultState.accountSecurity),
+            ...(p.accountSecurity || {}),
+            trustedDevices: Array.isArray(p.accountSecurity?.trustedDevices)
+              ? p.accountSecurity.trustedDevices
+              : structuredClone(defaultState.accountSecurity.trustedDevices),
+            advertisers: Array.isArray(p.accountSecurity?.advertisers)
+              ? p.accountSecurity.advertisers
+              : structuredClone(defaultState.accountSecurity.advertisers)
+          },
+          profile: {
+            ...structuredClone(defaultState.profile),
+            ...(p.profile || {}),
+            links: { ...structuredClone(defaultState.profile.links), ...((p.profile && p.profile.links) || {}) }
+          },
           listsFeature: {
             ...structuredClone(defaultState.listsFeature),
             ...(p.listsFeature || {}),
-            favoriteIds: Array.isArray(p.listsFeature?.favoriteIds) ? p.listsFeature.favoriteIds : []
+            items: Array.isArray(p.listsFeature?.items)
+              ? p.listsFeature.items
+              : structuredClone(defaultState.listsFeature.items),
+            focusSchedule: {
+              ...structuredClone(defaultState.listsFeature.focusSchedule),
+              ...((p.listsFeature && p.listsFeature.focusSchedule) || {})
+            }
           }
         };
       } catch {
@@ -1575,12 +3319,426 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 1700);
+      el._t = setTimeout(() => el.classList.remove("show"), 1650);
     }
 
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
+    }
+
+    function toggleAccountMenu(e) {
+      e.stopPropagation();
+      document.getElementById("accountMoreMenu").classList.toggle("open");
+    }
+
+    function closeAccountMenu() {
+      document.getElementById("accountMoreMenu").classList.remove("open");
+    }
+
+    function openAccountScreen() {
+      closeAccountMenu();
+      syncAccountSecurityUI();
+      showScreen("accountScreen");
+    }
+
+    function syncAccountSecurityUI() {
+      const sec = state.accountSecurity;
+      document.getElementById("passkeyRowTitle").textContent = sec.passkeyEnabled ? "مفاتيح المرور • مفعّل" : "مفاتيح المرور";
+      document.getElementById("passwordRowTitle").textContent = sec.passwordSet ? "كلمة السر • معيّنة" : "كلمة السر";
+      document.getElementById("twoStepRowTitle").textContent = sec.twoStepEnabled ? "التحقق بخطوتين • مفعّل" : "التحقق بخطوتين";
+      document.getElementById("accountEmailDisplay").textContent = sec.email || "kakashyalsdy@gmail.com";
+      document.getElementById("passkeyGoogleAccount").textContent = sec.email || "kakashyalsdy@gmail.com";
+
+      const uSub = document.getElementById("accountUsernameSub");
+      if (sec.reservedUsername) {
+        uSub.style.display = "block";
+        uSub.textContent = `@${sec.reservedUsername}`;
+        state.profile.username = `@${sec.reservedUsername}`;
+      } else {
+        uSub.style.display = "none";
+      }
+    }
+
+    function openAccountSwitcherSheet() {
+      const av = document.getElementById("switcherActiveAvatar");
+      if (state.profile.avatarUrl) {
+        av.innerHTML = `<img src="${state.profile.avatarUrl}" alt="الحساب" />`;
+      } else {
+        av.textContent = (state.profile.name || "ك")[0];
+      }
+      document.getElementById("switcherActiveName").textContent = state.profile.name;
+      document.getElementById("switcherActivePhone").textContent = state.profile.phone;
+      document.getElementById("accountSwitcherBackdrop").classList.add("open");
+    }
+
+    function addExtraWhatsappAccount() {
+      closeSheets();
+      const num = prompt("أدخل رقم الهاتف لإضافة حساب واتساب آخر:", "+967 ");
+      if (num && num.trim()) {
+        showToast(`تمت إضافة جلسة للحساب ${num.trim()}`);
+      }
+    }
+
+    function openPasskeysScreen() {
+      syncAccountSecurityUI();
+      const box = document.getElementById("passkeyCreatedBox");
+      box.style.display = state.accountSecurity.passkeyEnabled ? "block" : "none";
+      box.textContent = "✓ تم إنشاء مفتاح المرور وحفظه في مدير كلمات المرور";
+      showScreen("passkeysScreen");
+    }
+
+    function openPasskeyPromptSheet() {
+      document.getElementById("passkeyPromptBackdrop").classList.add("open");
+    }
+
+    function confirmCreatePasskey() {
+      state.accountSecurity.passkeyEnabled = true;
+      saveState();
+      closeSheets();
+      syncAccountSecurityUI();
+      openPasskeysScreen();
+      showToast("تم إنشاء مفتاح المرور بنجاح");
+    }
+
+    function openPasswordScreen(fromTwoStep = false) {
+      passwordModeContext = fromTwoStep ? "twostep" : "password";
+      document.getElementById("createPasswordHeaderTitle").textContent = fromTwoStep
+        ? "إنشاء كلمة سر للتحقق بخطوتين"
+        : "إنشاء كلمة سر";
+      document.getElementById("waPassInput1").value = "";
+      document.getElementById("waPassInput2").value = "";
+      validateWaPasswordInputs();
+      showScreen("createPasswordScreen");
+    }
+
+    function toggleInputVisibility(id) {
+      const inp = document.getElementById(id);
+      if (!inp) return;
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function validateWaPasswordInputs() {
+      const p1 = document.getElementById("waPassInput1").value || "";
+      const p2 = document.getElementById("waPassInput2").value || "";
+      const hasLen = p1.length >= 8;
+      const hasMix = /[A-Za-z\u0621-\u064A]/.test(p1) && /[0-9\u0660-\u0669]/.test(p1);
+      const isMatch = p1.length > 0 && p1 === p2;
+
+      document.getElementById("ruleLen").classList.toggle("ok", hasLen);
+      document.getElementById("ruleMix").classList.toggle("ok", hasMix);
+      document.getElementById("ruleMatch").classList.toggle("ok", isMatch);
+      document.getElementById("saveWaPasswordBtn").disabled = !(hasLen && hasMix && isMatch);
+    }
+
+    function saveWaPassword() {
+      if (passwordModeContext === "twostep") {
+        state.accountSecurity.twoStepEnabled = true;
+        saveState();
+        syncAccountSecurityUI();
+        openTwoStepScreen();
+        showToast("تم تفعيل التحقق بخطوتين");
+      } else {
+        state.accountSecurity.passwordSet = true;
+        saveState();
+        syncAccountSecurityUI();
+        openAccountScreen();
+        showToast("تم حفظ كلمة السر بنجاح");
+      }
+    }
+
+    function openAccountEmailScreen() {
+      syncAccountSecurityUI();
+      showScreen("accountEmailScreen");
+    }
+
+    function editAccountEmailPrompt() {
+      const val = prompt("أدخل البريد الإلكتروني:", state.accountSecurity.email || "");
+      if (val && val.trim()) {
+        state.accountSecurity.email = val.trim();
+        saveState();
+        syncAccountSecurityUI();
+        showToast("تم تحديث البريد الإلكتروني");
+      }
+    }
+
+    function openSecurityNotificationsScreen() {
+      document.getElementById("secNotifToggle").checked = !!state.accountSecurity.securityNotifications;
+      showScreen("securityNotificationsScreen");
+    }
+
+    function toggleSecurityNotificationsSwitch() {
+      const el = document.getElementById("secNotifToggle");
+      el.checked = !el.checked;
+      onSecurityNotificationsChange(el.checked);
+    }
+
+    function onSecurityNotificationsChange(checked) {
+      state.accountSecurity.securityNotifications = !!checked;
+      saveState();
+      showToast(checked ? "تم تفعيل إشعارات الأمان" : "تم إيقاف إشعارات الأمان");
+    }
+
+    function openTwoStepScreen() {
+      document.getElementById("twoStepToggle").checked = !!state.accountSecurity.twoStepEnabled;
+      showScreen("twoStepScreen");
+    }
+
+    function toggleTwoStepRow() {
+      const el = document.getElementById("twoStepToggle");
+      el.checked = !el.checked;
+      onTwoStepToggleChange(el.checked);
+    }
+
+    function onTwoStepToggleChange(checked) {
+      if (checked && !state.accountSecurity.twoStepEnabled) {
+        document.getElementById("twoStepToggle").checked = false;
+        openPasswordScreen(true);
+      } else {
+        state.accountSecurity.twoStepEnabled = !!checked;
+        saveState();
+        syncAccountSecurityUI();
+        showToast(checked ? "تم تفعيل التحقق بخطوتين" : "تم إيقاف التحقق بخطوتين");
+      }
+    }
+
+    function renderTrustedDevices() {
+      const box = document.getElementById("trustedDevicesList");
+      const list = state.accountSecurity.trustedDevices || ["Xiaomi-M2006C3LC"];
+      box.innerHTML = list.map((dev, idx) => `
+        <div class="setting-row" style="padding:12px 2px;" onclick="showToast('الجهاز ${dev} موثوق')">
+          <div class="setting-left">
+            <div class="setting-icon">📱</div>
+            <div>
+              <div class="setting-title" style="direction:ltr;text-align:right;">${dev}</div>
+              <div class="setting-sub">${idx === 0 ? "هذا الجهاز" : "جهاز موثوق"}</div>
+            </div>
+          </div>
+          ${idx === 0 ? `<span style="color:#0284c7;font-weight:700;font-size:14.5px;cursor:pointer;" onclick="event.stopPropagation(); addTrustedDevicePrompt()">إضافة</span>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function openTrustedDevicesScreen() {
+      renderTrustedDevices();
+      showScreen("trustedDevicesScreen");
+    }
+
+    function addTrustedDevicePrompt() {
+      const name = prompt("أدخل اسم الجهاز الموثوق الجديد:", "Galaxy S24 Ultra");
+      if (name && name.trim()) {
+        state.accountSecurity.trustedDevices.push(name.trim());
+        saveState();
+        renderTrustedDevices();
+        showToast("تمت إضافة الجهاز الموثوق");
+      }
+    }
+
+    function openAccountUsernameScreen() {
+      document.getElementById("usernameLandingPanel").style.display = "block";
+      document.getElementById("usernameEditorPanel").style.display = "none";
+      showScreen("accountUsernameScreen");
+    }
+
+    function openUsernameEditorPanel() {
+      document.getElementById("usernameLandingPanel").style.display = "none";
+      document.getElementById("usernameEditorPanel").style.display = "block";
+      const inp = document.getElementById("reserveUsernameInput");
+      inp.value = state.accountSecurity.reservedUsername || "";
+      toggleReserveUsernameBtn();
+      inp.focus();
+    }
+
+    function toggleReserveUsernameBtn() {
+      const val = (document.getElementById("reserveUsernameInput").value || "").trim();
+      document.getElementById("saveReservedUsernameBtn").disabled = val.length < 2;
+    }
+
+    function saveReservedUsername() {
+      const raw = (document.getElementById("reserveUsernameInput").value || "").trim().replace(/^@+/, "");
+      if (!raw) return;
+      state.accountSecurity.reservedUsername = raw;
+      state.profile.username = `@${raw}`;
+      saveState();
+      syncProfileUI();
+      syncAccountSecurityUI();
+      openAccountScreen();
+      showToast(`تم حجز اسم المستخدم @${raw}`);
+    }
+
+    function claimSocialUsername(platform) {
+      const handle = (state.profile.name || "kakashyalsdy").toLowerCase().replace(/[^a-z0-9_]/g, "") || "kakashyalsdy";
+      state.accountSecurity.reservedUsername = handle;
+      state.profile.username = `@${handle}`;
+      saveState();
+      syncProfileUI();
+      syncAccountSecurityUI();
+      openAccountScreen();
+      showToast(`تم استخدام اسم المستخدم @${handle} من ${platform}`);
+    }
+
+    function openChangeNumberScreen() {
+      showScreen("changeNumberScreen");
+    }
+
+    function proceedChangeNumber() {
+      const nextNum = prompt("أدخل رقم الهاتف الجديد:", "+967 ");
+      if (nextNum && nextNum.trim()) {
+        state.profile.phone = nextNum.trim();
+        saveState();
+        syncProfileUI();
+        openAccountScreen();
+        showToast("تم تحديث رقم الهاتف");
+      }
+    }
+
+    function openAdPreferencesScreen() {
+      showScreen("adPreferencesScreen");
+    }
+
+    function openAdvertisersVisitedScreen() {
+      showScreen("advertisersVisitedScreen");
+      document.getElementById("advertisersLoadingBox").style.display = "flex";
+      document.getElementById("advertisersContentBox").style.display = "none";
+      setTimeout(() => {
+        if (document.getElementById("advertisersVisitedScreen").classList.contains("active")) {
+          document.getElementById("advertisersLoadingBox").style.display = "none";
+          document.getElementById("advertisersContentBox").style.display = "block";
+          renderAdvertisersList();
+        }
+      }, 450);
+    }
+
+    function renderAdvertisersList() {
+      const box = document.getElementById("advertisersList");
+      box.innerHTML = (state.accountSecurity.advertisers || []).map((a) => `
+        <div class="setting-row" style="padding:12px 2px;opacity:${a.hidden ? "0.55" : "1"};" onclick="toggleAdvertiserHidden('${a.id}')">
+          <div class="setting-left">
+            <div class="avatar-circle" style="width:42px;height:42px;font-size:13px;background:${a.bg};color:${a.fg};">${a.badge}</div>
+            <div>
+              <div class="setting-title" style="direction:ltr;text-align:right;">${a.name}</div>
+              ${a.hidden ? `<div class="setting-sub">مخفي</div>` : ""}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleAdvertiserHidden(id) {
+      const item = (state.accountSecurity.advertisers || []).find((x) => x.id === id);
+      if (!item) return;
+      item.hidden = !item.hidden;
+      saveState();
+      renderAdvertisersList();
+      showToast(item.hidden ? `تم إخفاء ${item.name}` : `تم إلغاء إخفاء ${item.name}`);
+    }
+
+    function openAccountInfoRequestScreen() {
+      const sec = state.accountSecurity;
+      document.getElementById("autoAccountReport").checked = !!sec.autoAccountReport;
+      document.getElementById("autoChannelReport").checked = !!sec.autoChannelReport;
+      document.getElementById("autoAdsReport").checked = !!sec.autoAdsReport;
+      document.getElementById("privacyProcessingReport").checked = !!sec.privacyProcessingReport;
+      showScreen("accountInfoRequestScreen");
+    }
+
+    function toggleInfoRow(key) {
+      const inp = document.getElementById(key);
+      if (!inp) return;
+      inp.checked = !inp.checked;
+      onInfoReportToggle(key, inp.checked);
+    }
+
+    function onInfoReportToggle(key, checked) {
+      state.accountSecurity[key] = !!checked;
+      saveState();
+      if (checked) {
+        openSubsLoader("الرجاء الانتظار لحظة", () => {
+          showToast("تم تفعيل الإعداد");
+        }, 650);
+      } else {
+        showToast("تم إيقاف الإعداد");
+      }
+    }
+
+    function requestSpecificReport(reportTitle) {
+      openSubsLoader("الرجاء الانتظار لحظة", () => {
+        showToast(`تم إرسال طلب ${reportTitle}`);
+      }, 650);
+    }
+
+    function openAccountInfoHelpScreen() {
+      showScreen("accountInfoHelpScreen");
+    }
+
+    function openLinkedDevicesScreen() {
+      showScreen("linkedDevicesScreen");
+    }
+
+    function openLinkedCalendarsScreen() {
+      document.getElementById("gcalPluginStatus").textContent = state.linkedCalendars.gcal ? "مثبّت" : "تثبيت المكون الإضافي";
+      document.getElementById("outlookPluginStatus").textContent = state.linkedCalendars.outlook ? "مثبّت" : "تثبيت المكون الإضافي";
+      showScreen("linkedCalendarsScreen");
+    }
+
+    function installCalendarPlugin(name) {
+      if (name.includes("Google")) {
+        state.linkedCalendars.gcal = !state.linkedCalendars.gcal;
+        document.getElementById("gcalPluginStatus").textContent = state.linkedCalendars.gcal ? "مثبّت" : "تثبيت المكون الإضافي";
+        showToast(state.linkedCalendars.gcal ? "تم تثبيت مكون تقويم Google" : "تم إلغاء مكون تقويم Google");
+      } else {
+        state.linkedCalendars.outlook = !state.linkedCalendars.outlook;
+        document.getElementById("outlookPluginStatus").textContent = state.linkedCalendars.outlook ? "مثبّت" : "تثبيت المكون الإضافي";
+        showToast(state.linkedCalendars.outlook ? "تم تثبيت مكون Microsoft Outlook" : "تم إلغاء مكون Microsoft Outlook");
+      }
+      saveState();
+    }
+
+    function openQrScanDeviceScreen() {
+      showScreen("qrScanDeviceScreen");
+    }
+
+    function confirmDeviceQrScan() {
+      showToast("وجّه الكاميرا نحو رمز QR في web.whatsapp.com");
+    }
+
+    function openSubsLoader(text, callback, delayMs = 650) {
+      clearTimeout(subsLoaderTimer);
+      document.getElementById("subsLoaderText").textContent = text || "قد يستغرق هذا ثواني معدودة...";
+      document.getElementById("subsLoader").classList.add("open");
+      subsLoaderTimer = setTimeout(() => {
+        document.getElementById("subsLoader").classList.remove("open");
+        if (typeof callback === "function") callback();
+      }, delayMs);
+    }
+
+    function cancelSubsLoader() {
+      clearTimeout(subsLoaderTimer);
+      document.getElementById("subsLoader").classList.remove("open");
+    }
+
+    function openSubscriptionsWithLoader() {
+      openSubsLoader("قد يستغرق هذا ثواني معدودة...", () => {
+        showScreen("subscriptionsScreen");
+      }, 650);
+    }
+
+    function openWhatsappPlusScreen() {
+      showScreen("whatsappPlusScreen");
+    }
+
+    function openMetaOneWithLoader() {
+      openSubsLoader("", () => {
+        showScreen("metaOneScreen");
+      }, 550);
+    }
+
+    function showMetaPlanFeatures(planName) {
+      if (planName === "Core") {
+        showToast("Core: ذكاء اصطناعي أكثر، تحسينات للقصص، مراسلة وتخصيص");
+      } else {
+        showToast("Premium: استخدام موسّع لـ Meta AI + كل مزايا Core");
+      }
     }
 
     function toggleMainMenu(e) {
@@ -1592,7 +3750,10 @@
       document.getElementById("mainMenu").classList.remove("open");
     }
 
-    document.addEventListener("click", () => closeMainMenu());
+    document.addEventListener("click", () => {
+      closeMainMenu();
+      closeAccountMenu();
+    });
 
     function switchTab(tab, btn) {
       state.activeTab = tab;
@@ -1613,15 +3774,55 @@
       renderChats();
     }
 
+    function renderAvatarContent(el, name) {
+      if (!el) return;
+      if (state.profile.avatarUrl) {
+        el.innerHTML = `<img src="${state.profile.avatarUrl}" alt="صورة الملف الشخصي" />`;
+      } else {
+        el.textContent = (name || "ك").trim()[0] || "ك";
+      }
+    }
+
+    function syncProfileUI() {
+      document.body.classList.toggle("dark", !!state.darkMode);
+      document.getElementById("darkModeSub").textContent = state.darkMode
+        ? "سجل الدردشة، نسخة احتياطية • الوضع الداكن"
+        : "سجل الدردشة، نسخة احتياطية • الوضع الفاتح";
+
+      document.getElementById("settingsHeroName").textContent = state.profile.name;
+      renderAvatarContent(document.getElementById("settingsHeroAvatar"), state.profile.name);
+
+      document.getElementById("profileNameVal").textContent = state.profile.name;
+      document.getElementById("profileAboutVal").textContent = state.profile.about;
+      document.getElementById("profileUsernameVal").textContent = state.profile.username;
+      document.getElementById("profilePhoneVal").textContent = state.profile.phone;
+      renderAvatarContent(document.getElementById("profileBigAvatar"), state.profile.name);
+
+      const hasIg = !!state.profile.links.instagram;
+      const hasFb = !!state.profile.links.facebook;
+      document.getElementById("profileLinksVal").textContent = (hasIg || hasFb) ? "تمت إضافة روابط" : "إضافة روابط";
+      document.getElementById("igLinkSub").textContent = state.profile.links.instagram || "غير مضاف";
+      document.getElementById("fbLinkSub").textContent = state.profile.links.facebook || "غير مضاف";
+
+      const cleanPhone = (state.profile.phone || "").replace(/[^\d]/g, "");
+      document.getElementById("qrDisplayName").textContent = state.profile.name;
+      document.getElementById("qrLinkText").textContent = `wa.me/${cleanPhone || "967780690961"}`;
+      syncAccountSecurityUI();
+    }
+
     function renderStatusStrip() {
       const strip = document.getElementById("statusStrip");
       const firstChar = (state.profile.name || "ك").trim()[0] || "ك";
+      const avatarInner = state.profile.avatarUrl
+        ? `<img src="${state.profile.avatarUrl}" alt="حالتي" />`
+        : firstChar;
+
       strip.innerHTML = state.statuses.map((s) => {
         if (s.isMe) {
           return `
             <div class="strip-item" onclick="showToast('إضافة حالة جديدة')">
               <div class="avatar-ring">
-                <div class="avatar-ph">${firstChar}</div>
+                <div class="avatar-ph">${avatarInner}</div>
                 <span class="plus-badge">+</span>
               </div>
               <div class="strip-label">حالتي</div>
@@ -1642,10 +3843,9 @@
     function renderChats() {
       const q = (document.getElementById("mainSearchInput")?.value || "").trim().toLowerCase();
       const box = document.getElementById("chatsList");
-      const favSet = new Set(state.listsFeature.favoriteIds || []);
       const list = state.chats.filter((c) => {
         if (state.filter === "unread" && !(c.unread > 0)) return false;
-        if (state.filter === "fav" && !(c.fav || favSet.has(c.id))) return false;
+        if (state.filter === "fav" && !c.fav) return false;
         if (state.filter === "groups" && !c.isGroup) return false;
         if (q && !c.name.toLowerCase().includes(q) && !c.snippet.toLowerCase().includes(q)) return false;
         return true;
@@ -1722,19 +3922,14 @@
 
     function openSettingsScreen() {
       closeSettingsSearch();
-      document.body.classList.toggle("dark", !!state.darkMode);
-      document.getElementById("settingsHeroName").textContent = state.profile.name;
-      document.getElementById("settingsHeroAvatar").textContent = (state.profile.name || "ك")[0];
-      document.getElementById("darkModeSub").textContent = state.darkMode
-        ? "سجل الدردشة، نسخة احتياطية • الوضع الداكن"
-        : "سجل الدردشة، نسخة احتياطية • الوضع الفاتح";
+      syncProfileUI();
       showScreen("settingsScreen");
     }
 
     function toggleDarkModeQuick() {
       state.darkMode = !state.darkMode;
       saveState();
-      openSettingsScreen();
+      syncProfileUI();
       showToast(state.darkMode ? "تم تفعيل الوضع الداكن" : "تم تفعيل الوضع الفاتح");
     }
 
@@ -1769,20 +3964,225 @@
     function renderSettingsSearchResults() {
       const q = (document.getElementById("settingsSearchInput")?.value || "").trim();
       const box = document.getElementById("settingsSearchResults");
-      const items = [
-        { title: "القوائم", sub: "إدارة الأشخاص والمجموعات", fn: "openListsScreen()" },
-        { title: "المفضلة", sub: "إضافة أشخاص أو مجموعات", fn: "openListDetailScreen('preset_fav')" },
-        { title: "إضافة إلى القائمة", sub: "اختيار الأشخاص أو المجموعات", fn: "openAddToListScreen()" }
-      ];
-      const matches = q ? items.filter((i) => i.title.includes(q) || i.sub.includes(q)) : items;
+      if (!q) {
+        box.innerHTML = `<div style="color:var(--muted);font-size:13.5px;padding:12px 4px;">اكتب للبحث داخل الإعدادات...</div>`;
+        return;
+      }
+      const matches = SETTINGS_SEARCH_INDEX.filter((item) => item.title.includes(q) || item.section.includes(q));
+      if (!matches.length) {
+        box.innerHTML = `<div style="text-align:center;color:var(--muted);padding:32px 12px;font-size:14.5px;">لم يتم العثور على نتائج في صفحة الإعدادات</div>`;
+        return;
+      }
       box.innerHTML = matches.map((m) => `
-        <div class="setting-row" style="padding:12px 4px;" onclick="${m.fn}">
+        <div class="setting-row" style="padding:12px 4px;" onclick="${m.action}">
           <div>
             <div class="setting-title">${m.title}</div>
-            <div class="setting-sub">${m.sub}</div>
+            <div class="setting-sub">${m.section}</div>
           </div>
         </div>
       `).join("");
+    }
+
+    function openProfileScreen() {
+      syncProfileUI();
+      showScreen("profileScreen");
+    }
+
+    function openPhotoSheet() {
+      document.getElementById("photoSheetBackdrop").classList.add("open");
+    }
+
+    function closePhotoSheet() {
+      document.getElementById("photoSheetBackdrop").classList.remove("open");
+    }
+
+    function deleteProfilePhoto() {
+      state.profile.avatarUrl = "";
+      saveState();
+      syncProfileUI();
+      renderStatusStrip();
+      closePhotoSheet();
+      showToast("تم حذف صورة الملف الشخصي");
+    }
+
+    function handleAvatarFileChange(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.profile.avatarUrl = reader.result;
+        saveState();
+        syncProfileUI();
+        renderStatusStrip();
+        showToast("تم تحديث صورة الملف الشخصي");
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+
+    function generateAiAvatar() {
+      const colors = ["#0f766e", "#1d4ed8", "#7e22ce", "#be123c"];
+      const c = colors[Math.floor(Math.random() * colors.length)];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><rect width="240" height="240" fill="${c}"/><circle cx="120" cy="120" r="68" fill="#ffffff" fill-opacity="0.18"/><text x="120" y="136" text-anchor="middle" fill="#ffffff" font-size="64" font-family="sans-serif">✦</text></svg>`;
+      state.profile.avatarUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      saveState();
+      syncProfileUI();
+      renderStatusStrip();
+      showToast("تم إنشاء صورة بالذكاء الاصطناعي");
+    }
+
+    function editProfileNamePrompt() {
+      const val = prompt("أدخل الاسم:", state.profile.name);
+      if (val && val.trim()) {
+        state.profile.name = val.trim();
+        saveState();
+        syncProfileUI();
+        showToast("تم حفظ الاسم");
+      }
+    }
+
+    function openAboutScreen() {
+      const cur = state.profile.about === 'تعيين قسم "حول"' ? "" : state.profile.about;
+      document.getElementById("aboutInputField").value = cur;
+      document.getElementById("aboutDurationBtn").textContent = `${state.profile.aboutDuration} ⌄`;
+      document.getElementById("aboutAudienceBtn").textContent = `${state.profile.aboutAudience} ⌄`;
+      renderAboutSuggestions();
+      showScreen("aboutScreen");
+    }
+
+    function renderAboutSuggestions() {
+      document.getElementById("aboutSuggestionsList").innerHTML = ABOUT_SUGGESTIONS.map((s) => `
+        <div class="suggestion-row" onclick="applyAboutSuggestion('${s.text}')">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:24px;text-align:center;">${s.emoji}</span>
+            <span>${s.text}</span>
+          </div>
+          <span style="color:var(--muted);">⋮</span>
+        </div>
+      `).join("");
+    }
+
+    function applyAboutSuggestion(txt) {
+      document.getElementById("aboutInputField").value = txt;
+      state.profile.about = txt;
+      saveState();
+      syncProfileUI();
+      showToast(`تم تعيين: ${txt}`);
+    }
+
+    function saveAboutFromScreen() {
+      const val = document.getElementById("aboutInputField").value.trim();
+      state.profile.about = val || 'تعيين قسم "حول"';
+      saveState();
+      syncProfileUI();
+      openProfileScreen();
+      showToast('تم حفظ قسم "حول"');
+    }
+
+    function openDurationSheet() {
+      document.getElementById("durationOptionsList").innerHTML = DURATION_OPTS.map((op) => `
+        <div class="sheet-option" onclick="selectDurationOpt('${op}')">
+          <span>${op}</span>
+          <span style="color:${state.profile.aboutDuration === op ? "var(--green)" : "var(--muted)"};">${state.profile.aboutDuration === op ? "◉" : "○"}</span>
+        </div>
+      `).join("");
+      document.getElementById("durationSheetBackdrop").classList.add("open");
+    }
+
+    function selectDurationOpt(op) {
+      state.profile.aboutDuration = op;
+      saveState();
+      document.getElementById("aboutDurationBtn").textContent = `${op} ⌄`;
+      openDurationSheet();
+    }
+
+    function openAudienceSheet() {
+      document.getElementById("audienceOptionsList").innerHTML = AUDIENCE_OPTS.map((op) => `
+        <div class="sheet-option" onclick="selectAudienceOpt('${op}')">
+          <span>${op}</span>
+          <span style="color:${state.profile.aboutAudience === op ? "var(--green)" : "var(--muted)"};">${state.profile.aboutAudience === op ? "◉" : "○"}</span>
+        </div>
+      `).join("");
+      document.getElementById("audienceSheetBackdrop").classList.add("open");
+    }
+
+    function selectAudienceOpt(op) {
+      state.profile.aboutAudience = op;
+      saveState();
+      document.getElementById("aboutAudienceBtn").textContent = `${op} ⌄`;
+      openAudienceSheet();
+    }
+
+    function closeSheets() {
+      document.getElementById("durationSheetBackdrop").classList.remove("open");
+      document.getElementById("audienceSheetBackdrop").classList.remove("open");
+      document.getElementById("accountSwitcherBackdrop").classList.remove("open");
+      document.getElementById("passkeyPromptBackdrop").classList.remove("open");
+      document.getElementById("plusPromoBackdrop").classList.remove("open");
+    }
+
+    function openLinksScreen() {
+      syncProfileUI();
+      showScreen("linksScreen");
+    }
+
+    function addSocialLink(key, label) {
+      const cur = state.profile.links[key] || "";
+      const val = prompt(`أدخل رابط أو اسم حساب ${label}:`, cur);
+      if (val !== null) {
+        state.profile.links[key] = val.trim();
+        saveState();
+        syncProfileUI();
+        showToast(val.trim() ? `تم حفظ رابط ${label}` : `تم إزالة رابط ${label}`);
+      }
+    }
+
+    function buildQrMatrix() {
+      const box = document.getElementById("qrMatrixBox");
+      if (!box) return;
+      const seed = (state.profile.name + state.profile.phone).split("").reduce((a, ch) => a + ch.charCodeAt(0), 0);
+      let cells = "";
+      for (let r = 0; r < 13; r++) {
+        for (let c = 0; c < 13; c++) {
+          const isCorner = (r < 3 && c < 3) || (r < 3 && c > 9) || (r > 9 && c < 3);
+          const isCenter = r >= 5 && r <= 7 && c >= 5 && c <= 7;
+          const dark = !isCenter && (isCorner || ((r * 13 + c + seed) % 3 === 0));
+          cells += `<span style="display:block;background:${dark ? "#111b21" : "transparent"};border-radius:1px;"></span>`;
+        }
+      }
+      box.innerHTML = cells;
+    }
+
+    function openQrScreen(tab = "share") {
+      syncProfileUI();
+      buildQrMatrix();
+      switchQrTab(tab);
+      showScreen("qrScreen");
+    }
+
+    function switchQrTab(tab) {
+      const isShare = tab === "share";
+      document.getElementById("qrTabShare").classList.toggle("active", isShare);
+      document.getElementById("qrTabScan").classList.toggle("active", !isShare);
+      document.getElementById("qrSharePanel").style.display = isShare ? "flex" : "none";
+      document.getElementById("qrScanPanel").style.display = isShare ? "none" : "block";
+    }
+
+    function copyProfileLink() {
+      const txt = document.getElementById("qrLinkText").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText("https://" + txt).catch(() => {});
+      }
+      showToast("تم نسخ رابط الملف الشخصي");
+    }
+
+    function shareProfileLink() {
+      const txt = "https://" + document.getElementById("qrLinkText").textContent;
+      if (navigator.share) {
+        navigator.share({ title: state.profile.name, url: txt }).catch(() => {});
+      } else {
+        copyProfileLink();
+      }
     }
 
     function renderUpdatesAndCalls() {
@@ -1802,25 +4202,88 @@
       `).join("");
     }
 
-    /* === LISTS & FAVORITES FLOW (EXACT VIDEO_2 BEHAVIOR) === */
+    /* === LISTS, DETAIL & EDIT JS (MATCHING VIDEO_2 EXACTLY) === */
+    const DEFAULT_PRESET_LISTS = [
+      { id: "preset_unread", name: "غير مقروءة", subtitle: "تعيين مسبق", isPreset: true, custom: false },
+      { id: "preset_fav", name: "المفضلة", subtitle: "إضافة أشخاص أو مجموعات", isPreset: true, custom: false },
+      { id: "preset_groups", name: "المجموعات", subtitle: "تعيين مسبق", isPreset: true, custom: false },
+      { id: "preset_people", name: "الأشخاص", subtitle: "تعيين مسبق", isPreset: true, custom: false },
+      { id: "preset_communities", name: "المجتمعات", subtitle: "تعيين مسبق", isPreset: true, custom: false }
+    ];
+
+    function getListMetaConfig(item) {
+      if (item.id === "preset_unread") {
+        return {
+          desc: "يتم تحديث هذه القائمة لك بكل الدردشات التي تتضمن رسائل غير مقروءة.",
+          included: [{ icon: "💬!", label: "دردشات غير مقروءة" }]
+        };
+      }
+      if (item.id === "preset_groups") {
+        return {
+          desc: "يتم تحديث هذه القائمة لك بجميع دردشات المجموعة.",
+          included: [{ icon: "👥", label: "دردشات جماعية" }]
+        };
+      }
+      if (item.id === "preset_communities") {
+        return {
+          desc: "يتم تحديث هذه القائمة لك تلقائياً بجميع المجتمعات.",
+          included: [{ icon: "👥", label: "المجتمعات" }]
+        };
+      }
+      if (item.id === "preset_fav") {
+        return {
+          desc: "تظهر هنا الدردشات والأشخاص والمجموعات التي أضفتها إلى المفضلة.",
+          included: [{ icon: "♡", label: "دردشات المفضلة" }]
+        };
+      }
+      if (item.id === "preset_people") {
+        return {
+          desc: "يتم تحديث هذه القائمة لك بجميع الدردشات الفردية مع الأشخاص.",
+          included: [{ icon: "👤", label: "دردشات الأشخاص" }]
+        };
+      }
+      return {
+        desc: `قائمة مخصصة "${item.name}" لتصفية دردشاتك بسهولة في أعلى علامة التبويب.`,
+        included: [{ icon: "📋", label: item.name }]
+      };
+    }
+
+    function getMissingPresetLists() {
+      const currentIds = new Set((state.listsFeature.items || []).map((x) => x.id));
+      return DEFAULT_PRESET_LISTS.filter((p) => !currentIds.has(p.id));
+    }
+
     function renderListsScreen() {
-      const box = document.getElementById("activeListsContainer");
+      const activeBox = document.getElementById("activeListsContainer");
       const items = state.listsFeature.items || [];
-      const favCount = (state.listsFeature.favoriteIds || []).length;
-      box.innerHTML = items.map((item) => {
-        const sub = item.id === "preset_fav" && favCount > 0
-          ? `${favCount} من الأشخاص أو المجموعات`
-          : item.subtitle;
-        return `
-          <div class="lists-item-row" onclick="openListDetailScreen('${item.id}')">
-            <div>
-              <div class="setting-title">${item.name}</div>
-              <div class="setting-sub">${sub}</div>
-            </div>
-            <span style="color:var(--muted);font-size:18px;">‹</span>
+      activeBox.innerHTML = items.map((item) => `
+        <div class="lists-item-row" onclick="openListDetailScreen('${item.id}')">
+          <div>
+            <div class="setting-title">${item.name}</div>
+            <div class="setting-sub">${item.subtitle || (item.custom ? "قائمة مخصصة" : "تعيين مسبق")}</div>
           </div>
-        `;
-      }).join("");
+          <span style="color:var(--muted);font-size:18px;">‹</span>
+        </div>
+      `).join("");
+
+      const missing = getMissingPresetLists();
+      const presetsSec = document.getElementById("availablePresetsSection");
+      const presetsBox = document.getElementById("availablePresetsContainer");
+      if (missing.length > 0) {
+        presetsSec.style.display = "block";
+        presetsBox.innerHTML = missing.map((p) => `
+          <div class="lists-item-row" onclick="restorePresetList('${p.id}')">
+            <div>
+              <div class="setting-title">${p.name}</div>
+              <div class="setting-sub">${p.subtitle}</div>
+            </div>
+            <span style="color:var(--green-dark);font-weight:700;font-size:14px;">+ إضافة</span>
+          </div>
+        `).join("");
+      } else {
+        presetsSec.style.display = "none";
+        presetsBox.innerHTML = "";
+      }
     }
 
     function openListsScreen() {
@@ -1829,204 +4292,256 @@
     }
 
     function openListDetailScreen(id) {
-      const item = (state.listsFeature.items || []).find((x) => x.id === id) || state.listsFeature.items[1];
+      const item = (state.listsFeature.items || []).find((x) => x.id === id);
+      if (!item) return;
+      activeInspectedListId = id;
+      const cfg = getListMetaConfig(item);
       document.getElementById("listDetailTitle").textContent = item.name;
-      document.getElementById("listDetailTopNote").textContent =
-        'استخدم أيقونة القلم الرصاص لإعادة ترتيب كمية الظهور القوائم في علامة تبويب "الدردشات".';
-
-      const favIds = state.listsFeature.favoriteIds || [];
-      const favContainer = document.getElementById("favoriteMembersContainer");
-      if (favIds.length === 0) {
-        favContainer.innerHTML = "";
-      } else {
-        favContainer.innerHTML = favIds.map((cid) => {
-          const c = PICKER_CONTACTS.find((x) => x.id === cid);
-          if (!c) return "";
-          return `
-            <div class="favorite-member-row">
-              <div style="display:flex;align-items:center;gap:12px;">
-                <div class="avatar-circle" style="width:42px;height:42px;font-size:16px;">${c.avatar || c.badge || c.name[0]}</div>
-                <div class="setting-title">${c.name}</div>
-              </div>
-              <button type="button" class="favorite-remove-btn" onclick="removeFavoriteMember('${c.id}')">إزالة</button>
-            </div>
-          `;
-        }).join("");
-      }
-
-      const toggle = document.getElementById("muteFavoritesToggle");
-      toggle.checked = !!state.listsFeature.mutedFavorites;
-      updateMuteFavoritesStatusText();
+      document.getElementById("listDetailDescription").textContent = cfg.desc;
+      document.getElementById("listDetailIncludedList").innerHTML = cfg.included.map((inc) => `
+        <div class="included-pill-card" onclick="showToast('${inc.label}')">
+          <div class="included-icon-circle">${inc.icon}</div>
+          <div class="setting-title">${inc.label}</div>
+        </div>
+      `).join("");
       showScreen("listDetailScreen");
     }
 
-    function removeFavoriteMember(cid) {
-      state.listsFeature.favoriteIds = (state.listsFeature.favoriteIds || []).filter((x) => x !== cid);
+    function promptDeleteFromListDetail() {
+      if (!activeInspectedListId) return;
+      promptDeleteList(activeInspectedListId);
+    }
+
+    function restorePresetList(presetId) {
+      const preset = DEFAULT_PRESET_LISTS.find((p) => p.id === presetId);
+      if (!preset) return;
+      state.listsFeature.items.push({ ...preset });
       saveState();
-      renderChats();
-      openListDetailScreen("preset_fav");
-      showToast("تمت الإزالة من المفضلة");
+      renderListsScreen();
+      showToast(`تمت إضافة "${preset.name}" إلى قوائمك`);
     }
 
-    function toggleMuteFavoritesSwitch() {
-      const el = document.getElementById("muteFavoritesToggle");
-      el.checked = !el.checked;
-      onMuteFavoritesToggleChange(el.checked);
+    function openNewListScreen() {
+      document.getElementById("newListNameInput").value = "";
+      updateNewListSubtexts();
+      onNewListInput();
+      showScreen("newListScreen");
     }
 
-    function onMuteFavoritesToggleChange(checked) {
-      if (checked) {
-        tempMuteDuration = state.listsFeature.muteDuration || "8h";
-        syncMuteDialogRadios();
-        document.getElementById("muteModalBackdrop").classList.add("open");
-      } else {
-        state.listsFeature.mutedFavorites = false;
-        saveState();
-        updateMuteFavoritesStatusText();
-        showToast("تم إلغاء كتم إشعارات المفضلة");
-      }
-    }
-
-    function selectMuteDuration(key) {
-      tempMuteDuration = key;
-      syncMuteDialogRadios();
-    }
-
-    function syncMuteDialogRadios() {
-      ["8h", "1w", "always"].forEach((k) => {
-        const el = document.getElementById("muteOpt_" + k);
-        if (el) el.classList.toggle("checked", tempMuteDuration === k);
-      });
-    }
-
-    function cancelMuteDialog() {
-      document.getElementById("muteModalBackdrop").classList.remove("open");
-      document.getElementById("muteFavoritesToggle").checked = !!state.listsFeature.mutedFavorites;
-    }
-
-    function confirmMuteFavorites() {
-      state.listsFeature.mutedFavorites = true;
-      state.listsFeature.muteDuration = tempMuteDuration;
-      saveState();
-      document.getElementById("muteModalBackdrop").classList.remove("open");
-      document.getElementById("muteFavoritesToggle").checked = true;
-      updateMuteFavoritesStatusText();
-      const labels = { "8h": "٨ ساعات", "1w": "أسبوع", "always": "دائماً" };
-      showToast(`تم كتم الإشعارات لمدة: ${labels[tempMuteDuration] || "٨ ساعات"}`);
-    }
-
-    function updateMuteFavoritesStatusText() {
-      const labels = { "8h": "٨ ساعات", "1w": "أسبوع", "always": "دائماً" };
-      const el = document.getElementById("muteFavoritesStatusText");
-      if (state.listsFeature.mutedFavorites) {
-        el.textContent = `إشعارات المفضلة مكتومة (${labels[state.listsFeature.muteDuration] || "٨ ساعات"}). يمكنك هنا تعديل المفضلة أو إعادة ترتيب كيفية ظهور عناصرها في علامة تبويب المكالمات.`;
-      } else {
-        el.textContent = 'يمكنك هنا تعديل المفضلة أو إعادة ترتيب كيفية ظهور عناصرها في علامة تبويب المكالمات.';
-      }
-    }
-
-    /* === ADD TO LIST SCREEN (← إضافة إلى القائمة - EXACT VIDEO_2) === */
-    function openAddToListScreen() {
-      tempSelectedIds = new Set(state.listsFeature.favoriteIds || []);
-      closePickerSearch();
-      updatePickerSelectedCount();
-      renderPickerContacts();
-      showScreen("addToListScreen");
-    }
-
-    function openPickerSearch() {
-      document.getElementById("addToListNormalHeader").style.display = "none";
-      document.getElementById("addToListSearchHeader").style.display = "flex";
-      const inp = document.getElementById("pickerSearchInput");
-      inp.value = "";
+    function insertListEmoji() {
+      const inp = document.getElementById("newListNameInput");
+      inp.value = (inp.value || "") + " ⭐";
+      onNewListInput();
       inp.focus();
-      renderPickerContacts();
     }
 
-    function closePickerSearch() {
-      document.getElementById("addToListNormalHeader").style.display = "flex";
-      document.getElementById("addToListSearchHeader").style.display = "none";
+    function onNewListInput() {
+      const val = (document.getElementById("newListNameInput").value || "").trim();
+      document.getElementById("addPeopleOrGroupsBtn").disabled = val.length === 0;
     }
 
-    function clearPickerSearch() {
-      const inp = document.getElementById("pickerSearchInput");
-      if (inp.value.trim()) {
-        inp.value = "";
-        renderPickerContacts();
-      } else {
-        closePickerSearch();
+    function updateNewListSubtexts() {
+      const fs = state.listsFeature.focusSchedule;
+      document.getElementById("newListFocusSub").textContent = fs.enabled ? fs.timeRange : "";
+      document.getElementById("newListThemeSub").textContent = state.listsFeature.plusTrialActive ? "سمة مخصصة" : "";
+      document.getElementById("newListRingtoneSub").textContent = "افتراضي";
+      document.getElementById("newListNotifSub").textContent = "افتراضي";
+    }
+
+    function saveCustomList() {
+      const val = (document.getElementById("newListNameInput").value || "").trim();
+      if (!val) {
+        showToast("اكتب اسم القائمة أولاً");
+        return;
       }
+      state.listsFeature.items.unshift({
+        id: "custom_" + Date.now(),
+        name: val,
+        subtitle: "قائمة مخصصة",
+        isPreset: false,
+        custom: true
+      });
+      saveState();
+      openListsScreen();
+      showToast(`تم إنشاء القائمة "${val}"`);
     }
 
-    function updatePickerSelectedCount() {
-      const el = document.getElementById("addToListSelectedCount");
-      const n = tempSelectedIds.size;
-      el.textContent = n > 0 ? `تم تحديد ${n}` : "";
+    function addPeopleToNewList() {
+      const val = (document.getElementById("newListNameInput").value || "").trim();
+      if (!val) return;
+      state.listsFeature.items.unshift({
+        id: "custom_" + Date.now(),
+        name: val,
+        subtitle: "أشخاص ومجموعات مخصصة",
+        isPreset: false,
+        custom: true
+      });
+      saveState();
+      openListsScreen();
+      showToast(`تم حفظ "${val}" وإضافة الأشخاص والمجموعات`);
     }
 
-    function togglePickerSelection(id) {
-      if (tempSelectedIds.has(id)) tempSelectedIds.delete(id);
-      else tempSelectedIds.add(id);
-      updatePickerSelectedCount();
-      renderPickerContacts();
-    }
-
-    function renderPickerContacts() {
-      const q = (document.getElementById("pickerSearchInput")?.value || "").trim().toLowerCase();
-      const box = document.getElementById("pickerContactsContainer");
-      const filtered = q
-        ? PICKER_CONTACTS.filter((c) => c.name.toLowerCase().includes(q))
-        : PICKER_CONTACTS;
-
-      const frequent = filtered.filter((c) => c.section === "frequent");
-      const recent = filtered.filter((c) => c.section === "recent");
-      const invite = filtered.filter((c) => c.section === "invite");
-
-      function renderRow(c, isInvite = false) {
-        const checked = tempSelectedIds.has(c.id);
-        const av = c.badge
-          ? `<div class="avatar-circle" style="width:44px;height:44px;font-size:13px;background:${c.bg};color:${c.fg};">${c.badge}</div>`
-          : `<div class="avatar-circle" style="width:44px;height:44px;font-size:16px;">${c.avatar || c.name[0]}</div>`;
-        return `
-          <div class="picker-contact-row" onclick="${isInvite ? `showToast('تم إرسال دعوة إلى ${c.name}')` : `togglePickerSelection('${c.id}')`}">
-            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-              ${av}
-              <div class="setting-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                ${c.name} ${c.verified ? `<span style="color:#0284c7;font-size:14px;">✔</span>` : ""}
-              </div>
-            </div>
-            ${isInvite
-              ? `<button type="button" class="invite-pill-btn" onclick="event.stopPropagation(); showToast('تم إرسال دعوة إلى ${c.name}')">دعوة</button>`
-              : `<span class="picker-check-circle ${checked ? "selected" : ""}">${checked ? "✓" : ""}</span>`
-            }
-          </div>
+    function openPlusPromoSheet(contextKey) {
+      const box = document.getElementById("plusPromoFeaturesBox");
+      if (contextKey === "focus") {
+        box.innerHTML = `
+          <div class="meta-feature-item"><span>⏰</span><span>تعيين الجداول الزمنية للتركيز</span></div>
+          <div class="meta-feature-item"><span>✉</span><span>إرسال ملصقات حصرية</span></div>
+          <div class="meta-feature-item"><span>🧩</span><span>اختيار أيقونة تطبيق مخصصة</span></div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="meta-feature-item"><span>🎨</span><span>تغيير سمة تطبيقك</span></div>
+          <div class="meta-feature-item"><span>🔔</span><span>الحصول على نغمات رنين حصرية</span></div>
+          <div class="meta-feature-item"><span>📌</span><span>تثبيت دردشات إضافية</span></div>
+          <div class="meta-feature-item"><span>☺</span><span>اختيار انفعالاتك الافتراضية</span></div>
+          <div class="meta-feature-item"><span>⏰</span><span>تعيين الجداول الزمنية للتركيز</span></div>
         `;
       }
-
-      let html = "";
-      if (frequent.length) {
-        html += `<div class="picker-section-title">تتواصل معهم باستمرار</div>` + frequent.map((c) => renderRow(c)).join("");
-      }
-      if (recent.length) {
-        html += `<div class="picker-section-title">الدردشات الحديثة</div>` + recent.map((c) => renderRow(c)).join("");
-      }
-      if (invite.length) {
-        html += `<div class="picker-section-title">دعوة لاستخدام واتساب</div>` + invite.map((c) => renderRow(c, true)).join("");
-      }
-      if (!html) {
-        html = `<div style="text-align:center;color:var(--muted);padding:32px 16px;font-size:14.5px;">لا توجد نتائج مطابقة</div>`;
-      }
-      box.innerHTML = html;
+      document.getElementById("plusPromoBackdrop").classList.add("open");
     }
 
-    function confirmAddContactsToFavorites() {
-      state.listsFeature.favoriteIds = Array.from(tempSelectedIds);
+    function activatePlusTrialFromSheet() {
+      state.listsFeature.plusTrialActive = true;
       saveState();
-      renderChats();
-      openListDetailScreen("preset_fav");
-      showToast(`تم حفظ ${state.listsFeature.favoriteIds.length} في المفضلة`);
+      closeSheets();
+      updateNewListSubtexts();
+      showToast("تم تفعيل تجربة Whatsapp Plus المجانية لمدة شهر");
     }
 
+    function openEditListsScreen() {
+      renderEditListsScreen();
+      showScreen("editListsScreen");
+    }
+
+    function renderEditListsScreen() {
+      const box = document.getElementById("editActiveListsContainer");
+      const items = state.listsFeature.items || [];
+      box.innerHTML = items.map((item) => `
+        <div class="lists-item-row" style="cursor:default;">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
+            <span style="color:var(--muted);font-size:18px;flex-shrink:0;">=</span>
+            <div style="min-width:0;">
+              <div class="setting-title">${item.name}</div>
+              <div class="setting-sub">${item.subtitle || (item.custom ? "قائمة مخصصة" : "تعيين مسبق")}</div>
+            </div>
+          </div>
+          <button type="button" class="icon-btn" style="color:var(--muted);flex-shrink:0;" title="حذف ${item.name}" onclick="promptDeleteList('${item.id}')">🗑</button>
+        </div>
+      `).join("");
+
+      const missing = getMissingPresetLists();
+      const presetsSec = document.getElementById("editPresetsSection");
+      const presetsBox = document.getElementById("editAvailablePresetsContainer");
+      if (missing.length > 0) {
+        presetsSec.style.display = "block";
+        presetsBox.innerHTML = missing.map((p) => `
+          <div class="lists-item-row" onclick="restorePresetList('${p.id}'); renderEditListsScreen();">
+            <div>
+              <div class="setting-title">${p.name}</div>
+              <div class="setting-sub">${p.subtitle}</div>
+            </div>
+            <span style="color:var(--green-dark);font-weight:700;font-size:14px;">+ استعادة</span>
+          </div>
+        `).join("");
+      } else {
+        presetsSec.style.display = "none";
+        presetsBox.innerHTML = "";
+      }
+    }
+
+    function promptDeleteList(id) {
+      const item = (state.listsFeature.items || []).find((x) => x.id === id);
+      if (!item) return;
+      pendingDeleteListId = id;
+      document.getElementById("confirmDeleteListTitle").textContent = `هل تريد حذف ${item.name}؟`;
+      document.getElementById("confirmDeleteListBody").textContent = item.isPreset
+        ? `سيؤدي حذف هذه القائمة مسبقة التعيين إلى إخفائها عن العرض. ولن يتم حذف دردشاتك مع الأفراد والمجموعات. لإضافة هذه القائمة مرة أخرى، انتقل إلى "القوائم" من الإعدادات.`
+        : `سيؤدي حذف هذه القائمة المخصصة إلى إزالتها من فلاتر الدردشات ولن يتم حذف أي دردشات.`;
+      document.getElementById("confirmDeleteListBackdrop").classList.add("open");
+    }
+
+    function closeDeleteListDialog() {
+      pendingDeleteListId = null;
+      document.getElementById("confirmDeleteListBackdrop").classList.remove("open");
+    }
+
+    function confirmDeleteListAction() {
+      if (!pendingDeleteListId) return;
+      const deletedId = pendingDeleteListId;
+      state.listsFeature.items = (state.listsFeature.items || []).filter((x) => x.id !== deletedId);
+      saveState();
+      closeDeleteListDialog();
+      renderEditListsScreen();
+      renderListsScreen();
+      if (document.getElementById("listDetailScreen").classList.contains("active") && activeInspectedListId === deletedId) {
+        activeInspectedListId = null;
+        openListsScreen();
+      }
+      showToast("تم حذف القائمة");
+    }
+
+    function openFocusScheduleScreen() {
+      const fs = state.listsFeature.focusSchedule;
+      document.getElementById("focusScheduleToggle").checked = !!fs.enabled;
+      document.getElementById("focusScheduleTimeRange").textContent = fs.timeRange || "الاثنين–الجمعة، ٩ ص - ٥م";
+      document.getElementById("muteOutsideFocus").checked = !!fs.muteOutside;
+      document.getElementById("hideOutsideFocus").checked = !!fs.hideOutside;
+      showScreen("focusScheduleScreen");
+    }
+
+    function toggleFocusScheduleSwitch() {
+      const el = document.getElementById("focusScheduleToggle");
+      el.checked = !el.checked;
+      onFocusScheduleToggle(el.checked);
+    }
+
+    function onFocusScheduleToggle(checked) {
+      state.listsFeature.focusSchedule.enabled = !!checked;
+      saveState();
+      updateNewListSubtexts();
+      showToast(checked ? "تم تشغيل الجدول الزمني لوضع التركيز" : "تم إيقاف الجدول الزمني لوضع التركيز");
+    }
+
+    function editFocusScheduleSlot() {
+      const cur = state.listsFeature.focusSchedule.timeRange || "الاثنين–الجمعة، ٩ ص - ٥م";
+      const next = prompt("عدل الأوقات المسموح بها لوضع التركيز:", cur);
+      if (next && next.trim()) {
+        state.listsFeature.focusSchedule.timeRange = next.trim();
+        document.getElementById("focusScheduleTimeRange").textContent = next.trim();
+        saveState();
+        updateNewListSubtexts();
+        showToast("تم تحديث الأوقات المسموح بها");
+      }
+    }
+
+    function addFocusScheduleSlot() {
+      const extra = prompt("أضف فترة زمنية إضافية (مثال: السبت، ١٠ ص - ٢ م):", "السبت، ١٠ ص - ٢ م");
+      if (extra && extra.trim()) {
+        const cur = state.listsFeature.focusSchedule.timeRange;
+        const combined = `${cur} • ${extra.trim()}`;
+        state.listsFeature.focusSchedule.timeRange = combined;
+        document.getElementById("focusScheduleTimeRange").textContent = combined;
+        saveState();
+        updateNewListSubtexts();
+        showToast("تمت إضافة فترة زمنية جديدة");
+      }
+    }
+
+    function toggleFocusOptionRow(key) {
+      const el = document.getElementById(key);
+      if (!el) return;
+      el.checked = !el.checked;
+      onFocusOptionChange(key, el.checked);
+    }
+
+    function onFocusOptionChange(key, checked) {
+      state.listsFeature.focusSchedule[key] = !!checked;
+      saveState();
+      showToast(checked ? "تم التفعيل" : "تم الإيقاف");
+    }
+
+    syncProfileUI();
     renderStatusStrip();
     renderChats();
     renderUpdatesAndCalls();
