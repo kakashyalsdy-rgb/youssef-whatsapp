@@ -161,6 +161,7 @@
     .scroll-area {
       flex: 1;
       overflow-y: auto;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
       padding-bottom: 110px;
@@ -1313,7 +1314,7 @@
       opacity: 1;
     }
 
-    /* === ADDED MODULAR STYLES FOR VIDEO_1 LISTS SCREEN === */
+    /* === MODULAR STYLES FOR VIDEO_1 / VIDEO_2 LISTS, DETAIL & EDIT === */
     .lists-hero-badges {
       display: flex;
       align-items: center;
@@ -1355,9 +1356,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 13px 6px;
+      gap: 10px;
+      padding: 13px 4px;
       cursor: pointer;
+      min-width: 0;
     }
     .lists-item-row:active {
       background: var(--surface);
@@ -1430,6 +1432,29 @@
       background: var(--bg);
       padding: 12px 18px 16px;
       border-top: 1px solid var(--border);
+    }
+    .included-pill-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 4px;
+      cursor: pointer;
+      border-radius: 14px;
+    }
+    .included-pill-card:active {
+      background: var(--surface);
+    }
+    .included-icon-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      color: var(--text);
     }
   </style>
 </head>
@@ -2666,7 +2691,7 @@
       </div>
     </div>
 
-    <!-- === ADDED MODULAR SCREENS FOR VIDEO_1 LISTS FEATURE === -->
+    <!-- === LISTS SCREENS (MATCHING VIDEO_2 EXACT FLOW) === -->
 
     <!-- LISTS SCREEN (القوائم) -->
     <div id="listsScreen" class="screen">
@@ -2707,6 +2732,26 @@
           </div>
           <div id="availablePresetsContainer"></div>
         </div>
+      </div>
+    </div>
+
+    <!-- LIST DETAIL SCREEN (Matches video_2: ← غير مقروءة / ← المجموعات / ← المجتمعات / إلخ) -->
+    <div id="listDetailScreen" class="screen">
+      <div class="sub-header" style="border-bottom:1px solid var(--border);">
+        <div class="sub-header-right">
+          <button class="icon-btn" onclick="openListsScreen()">→</button>
+          <div class="sub-title" id="listDetailTitle">غير مقروءة</div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" title="حذف القائمة" onclick="promptDeleteFromListDetail()">🗑</button>
+        </div>
+      </div>
+
+      <div class="scroll-area" style="padding:16px 18px 32px;">
+        <div id="listDetailDescription" style="font-size:14.5px;color:var(--muted);line-height:1.6;margin-bottom:22px;"></div>
+
+        <div class="section-group-title" style="padding:0 0 10px;">مضمنة</div>
+        <div id="listDetailIncludedList"></div>
       </div>
     </div>
 
@@ -2798,7 +2843,7 @@
         </div>
       </div>
 
-      <div class="scroll-area" style="padding:10px 16px 32px;">
+      <div class="scroll-area" style="padding:10px 14px 32px;">
         <div style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:12px;">
           يمكنك هنا تعديل القوائم والغائها أو إعادة ترتيب كمية ظهورها في علامة تبويب "الدردشات".
         </div>
@@ -2981,8 +3026,6 @@
         <button class="primary-pill-btn" onclick="closeSheets()">تم</button>
       </div>
     </div>
-
-    <!-- === ADDED MODULAR SHEET & DIALOG FOR VIDEO_1 PLUS PROMO & DELETE CONFIRM === -->
 
     <!-- WHATSAPP PLUS PROMO SHEET -->
     <div id="plusPromoBackdrop" class="sheet-backdrop" onclick="closeSheets()">
@@ -3222,6 +3265,7 @@
     let subsLoaderTimer = null;
     let passwordModeContext = "password";
     let pendingDeleteListId = null;
+    let activeInspectedListId = null;
 
     function loadState() {
       try {
@@ -4158,7 +4202,7 @@
       `).join("");
     }
 
-    /* === ADDED MODULAR JS FOR VIDEO_1 LISTS, FOCUS SCHEDULE, PLUS PROMO & EDIT/DELETE === */
+    /* === LISTS, DETAIL & EDIT JS (MATCHING VIDEO_2 EXACTLY) === */
     const DEFAULT_PRESET_LISTS = [
       { id: "preset_unread", name: "غير مقروءة", subtitle: "تعيين مسبق", isPreset: true, custom: false },
       { id: "preset_fav", name: "المفضلة", subtitle: "إضافة أشخاص أو مجموعات", isPreset: true, custom: false },
@@ -4166,6 +4210,43 @@
       { id: "preset_people", name: "الأشخاص", subtitle: "تعيين مسبق", isPreset: true, custom: false },
       { id: "preset_communities", name: "المجتمعات", subtitle: "تعيين مسبق", isPreset: true, custom: false }
     ];
+
+    function getListMetaConfig(item) {
+      if (item.id === "preset_unread") {
+        return {
+          desc: "يتم تحديث هذه القائمة لك بكل الدردشات التي تتضمن رسائل غير مقروءة.",
+          included: [{ icon: "💬!", label: "دردشات غير مقروءة" }]
+        };
+      }
+      if (item.id === "preset_groups") {
+        return {
+          desc: "يتم تحديث هذه القائمة لك بجميع دردشات المجموعة.",
+          included: [{ icon: "👥", label: "دردشات جماعية" }]
+        };
+      }
+      if (item.id === "preset_communities") {
+        return {
+          desc: "يتم تحديث هذه القائمة لك تلقائياً بجميع المجتمعات.",
+          included: [{ icon: "👥", label: "المجتمعات" }]
+        };
+      }
+      if (item.id === "preset_fav") {
+        return {
+          desc: "تظهر هنا الدردشات والأشخاص والمجموعات التي أضفتها إلى المفضلة.",
+          included: [{ icon: "♡", label: "دردشات المفضلة" }]
+        };
+      }
+      if (item.id === "preset_people") {
+        return {
+          desc: "يتم تحديث هذه القائمة لك بجميع الدردشات الفردية مع الأشخاص.",
+          included: [{ icon: "👤", label: "دردشات الأشخاص" }]
+        };
+      }
+      return {
+        desc: `قائمة مخصصة "${item.name}" لتصفية دردشاتك بسهولة في أعلى علامة التبويب.`,
+        included: [{ icon: "📋", label: item.name }]
+      };
+    }
 
     function getMissingPresetLists() {
       const currentIds = new Set((state.listsFeature.items || []).map((x) => x.id));
@@ -4176,7 +4257,7 @@
       const activeBox = document.getElementById("activeListsContainer");
       const items = state.listsFeature.items || [];
       activeBox.innerHTML = items.map((item) => `
-        <div class="lists-item-row" onclick="showToast('فلتر القائمة: ${item.name}')">
+        <div class="lists-item-row" onclick="openListDetailScreen('${item.id}')">
           <div>
             <div class="setting-title">${item.name}</div>
             <div class="setting-sub">${item.subtitle || (item.custom ? "قائمة مخصصة" : "تعيين مسبق")}</div>
@@ -4208,6 +4289,27 @@
     function openListsScreen() {
       renderListsScreen();
       showScreen("listsScreen");
+    }
+
+    function openListDetailScreen(id) {
+      const item = (state.listsFeature.items || []).find((x) => x.id === id);
+      if (!item) return;
+      activeInspectedListId = id;
+      const cfg = getListMetaConfig(item);
+      document.getElementById("listDetailTitle").textContent = item.name;
+      document.getElementById("listDetailDescription").textContent = cfg.desc;
+      document.getElementById("listDetailIncludedList").innerHTML = cfg.included.map((inc) => `
+        <div class="included-pill-card" onclick="showToast('${inc.label}')">
+          <div class="included-icon-circle">${inc.icon}</div>
+          <div class="setting-title">${inc.label}</div>
+        </div>
+      `).join("");
+      showScreen("listDetailScreen");
+    }
+
+    function promptDeleteFromListDetail() {
+      if (!activeInspectedListId) return;
+      promptDeleteList(activeInspectedListId);
     }
 
     function restorePresetList(presetId) {
@@ -4317,14 +4419,14 @@
       const items = state.listsFeature.items || [];
       box.innerHTML = items.map((item) => `
         <div class="lists-item-row" style="cursor:default;">
-          <div style="display:flex;align-items:center;gap:14px;">
-            <span style="color:var(--muted);font-size:18px;cursor:grab;">=</span>
-            <div>
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
+            <span style="color:var(--muted);font-size:18px;flex-shrink:0;">=</span>
+            <div style="min-width:0;">
               <div class="setting-title">${item.name}</div>
               <div class="setting-sub">${item.subtitle || (item.custom ? "قائمة مخصصة" : "تعيين مسبق")}</div>
             </div>
           </div>
-          <button type="button" class="icon-btn" style="color:var(--muted);" title="حذف ${item.name}" onclick="promptDeleteList('${item.id}')">🗑</button>
+          <button type="button" class="icon-btn" style="color:var(--muted);flex-shrink:0;" title="حذف ${item.name}" onclick="promptDeleteList('${item.id}')">🗑</button>
         </div>
       `).join("");
 
@@ -4366,11 +4468,16 @@
 
     function confirmDeleteListAction() {
       if (!pendingDeleteListId) return;
-      state.listsFeature.items = (state.listsFeature.items || []).filter((x) => x.id !== pendingDeleteListId);
+      const deletedId = pendingDeleteListId;
+      state.listsFeature.items = (state.listsFeature.items || []).filter((x) => x.id !== deletedId);
       saveState();
       closeDeleteListDialog();
       renderEditListsScreen();
       renderListsScreen();
+      if (document.getElementById("listDetailScreen").classList.contains("active") && activeInspectedListId === deletedId) {
+        activeInspectedListId = null;
+        openListsScreen();
+      }
       showToast("تم حذف القائمة");
     }
 
